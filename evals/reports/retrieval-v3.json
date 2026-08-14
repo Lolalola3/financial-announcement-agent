@@ -1,0 +1,17 @@
+{
+  "report_version": "retrieval_v3",
+  "strategy": "hybrid",
+  "query_set": "evals\\retrieval\\query_set_v2.json",
+  "query_set_sha256": "2fbf6818e93ee877e86397e4f1fddf71cc3a226e7ad273e736ce6277e4ffdb98",
+  "index_database": "data\\retrieval\\retrieval_v1.db",
+  "index_database_sha256": "de4ead8181698d41a8c4b0dcd2dd87539bd2bd5409b5cf798b282364944395fe",
+  "query_count": 20,
+  "recall_at_5": 0.8888888888888888,
+  "mrr": 0.6990740740740741,
+  "metadata_filter_accuracy": 1.0,
+  "citation_precision": 0.5,
+  "returned_hits": 76,
+  "cited_hits": 20,
+  "no_answer_accuracy": 0.0,
+  "history_isolation_accuracy": 1.0
+}

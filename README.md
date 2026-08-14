@@ -16,8 +16,10 @@ FastAPI 仅在 optional extra 中提供薄查询接口，不进入 Core 测试�
 
 ```powershell
 uv sync --frozen --extra dev
-# 需要运行 FastAPI 契约/演示时：
-uv sync --frozen --extra dev --extra api
+# 需要运行 FastAPI/Streamlit 本机演示时：
+uv sync --frozen --extra dev --extra ui
+# 需要混合 RAG 与 UI 时（CPU 模型依赖体积较大）：
+uv sync --frozen --extra dev --extra rag --extra ui
 ```
 
 ## 运行与验证
@@ -46,13 +48,17 @@ uv run announcement-agent score-quality `
   --prediction evals/predictions/deepseek-dev-live.jsonl `
   --split dev `
   --output evals/reports/deepseek-dev-quality-local.json
-uv run announcement-agent retrieval-build --tokenizer bigram
-uv run announcement-agent retrieval-search "OLED"
-uv run announcement-agent retrieval-evaluate
+uv run --extra rag announcement-agent retrieval-build --tokenizer bigram --dense
+uv run --extra rag announcement-agent retrieval-search "订单规模" --strategy hybrid
+uv run --extra rag announcement-agent retrieval-ask "合同金额是多少?" --strategy hybrid
+uv run --extra rag announcement-agent retrieval-evaluate --strategy hybrid
 uv run announcement-agent experiment-major-contract-v8 --live
 uv run announcement-agent fetch-sse --start-date 2026-08-13 --end-date 2026-08-13 `
   --requested-records 1 --metadata-only --live
+uv run announcement-agent fetch-szse --start-date 2026-08-13 --end-date 2026-08-13 `
+  --stock-code 300414 --requested-records 1 --page-limit 1 --live
 powershell -ExecutionPolicy Bypass -File scripts/demo_api.ps1
+powershell -ExecutionPolicy Bypass -File scripts/demo_streamlit.ps1
 ```
 
 `llm-contract-full --live` 是唯一允许使用最小合同启动四类真实抽取的入口；普通
@@ -79,10 +85,12 @@ uv run announcement-agent review-import data/review/open.json
 - Replay/DeepSeek LLM 边界、一次 failed-fields-only repair、确定性 rubric/quality/caps/方向；
 - SQLite/Alembic、lease 恢复、single/batch/resume/export/review、100 条真实来源漏斗及离线工程复演；
 - 盲输入、禁历史生成缓存、错误保留分母的正式 LIVE runner，以及独立 schema/分类/字段/数值/证据/评分评测器。
-- Core gate 后的薄 FastAPI optional extra：health、公告查询、run status 与 review 队列；不在 HTTP
-  请求内执行耗时工作；响应模型、只读 OpenAPI、边界和本机一键演示均有契约测试。
-- 第二官方源上交所（SSE）沪市 metadata adapter：官方 GET/JSONP、一页 25 条参数、嵌套结果、
-  allowlisted PDF URL、限流/熔断和冻结 fixture；它是沪市回退，不冒充全 A 股。
+- Core gate 后的只读 FastAPI optional extra：health、公告/逐页证据、运行、模型调用统计、review
+  队列和 RAG query；不在 HTTP 请求内执行抓取、模型调用或索引重建。
+- 本机 Streamlit optional extra：总览、公告抽取/评分、逐页证据、RAG 和复核队列；UI 只允许
+  loopback FastAPI，不直接导入数据库、数据源适配器或 LLM。
+- 第二官方源深交所（SZSE）深圳市场完整 adapter：官方 POST JSON、一页 50 条、PDF 下载、SHA-256、
+  CAS、原生逐页解析、限流/熔断和冻结 fixture；另保留上交所（SSE）metadata-only 回退。
 
 ## 实际限制与未通过指标
 
@@ -91,6 +99,9 @@ uv run announcement-agent review-import data/review/open.json
 - 上交所官方 metadata smoke 已通过；同环境访问官方静态 PDF 域得到带
   `X-Tengine-Error: denied by bot` 的 HTML。严格下载器按 MIME 拒绝，未持久化 cookie、未伪装身份、
   未绕过控制。`fetch-sse --metadata-only --live` 可运行发现链路，完整 PDF 回退尚未打通。
+- 深交所于 2026-08-14 完成低频真实 smoke：发现 5 条，选取 1 条官方 PDF 后完成 MIME/magic、
+  SHA-256/CAS 和 2/2 页原生文本解析。它只覆盖深圳市场，前端字段没有正式 API SLA，也不等于
+  商业授权；详情见 `evals/reports/szse-source-contract-20260814.json`。
 - DeepSeek `deepseek-v4-flash` 完整混合合同和四类真实端到端链路已通过；模型不参与最终评分，
   未通过的事实字段按一次 repair 上限降为 missing/manual review。
 - 当前标签口径是“AI预标注评测集”，不是人工 gold 或专家共识。20 条 frozen_test 的真实 LIVE 指标：
@@ -98,13 +109,12 @@ uv run announcement-agent review-import data/review/open.json
   数值正确率 `82.5%`、语义裁决后证据支持率 `91.1%`、不受支持事实/摘要率 `11.0%`。
   其中字段精确率、数值正确率和不受支持率未过设计门槛，主要失败集中在重大合同；尚未做人工复核、
   隔日复标、自然日期外部 holdout 和 10 条三次无缓存稳定性评测。
-- OCR 执行、Qdrant、Streamlit 未实现；FastAPI 仅实现 optional extra 下的薄查询接口。可选 FTS5
-  已实现可重建的 latest-view 页级索引、metadata filter、hash-bound citation 和 10 条冻结查询评测；
-  它不属于 Core，当前真实索引 529 页，Recall@5/MRR/filter accuracy 均为 `1.0`，citation precision
-  通过“top-5 召回与最终引用分离、默认单事实只引用首个跨版本去重结果”从 `45.5%` 提升为
-  `100%`，且召回指标不变。该数值只适用于冻结的 10 条单事实查询，不能据此声称开放域 RAG
-  质量或生产能力。
-  它们不属于当前 Core，也不影响 doctor。
+- OCR 执行与 Qdrant 未实现。可选 RAG 使用独立可重建 SQLite latest-view 索引、FTS5、固定提交
+  `BAAI/bge-small-zh-v1.5`（512 维、CPU）和 RRF；引用绑定 source/version/page/text SHA-256。
+  当前真实索引 534 页，20 条冻结自然语言查询的 Recall@5=`1.000`、MRR=`0.866`、metadata
+  accuracy=`1.000`、citation precision=`0.889`、no-answer accuracy=`1.000`、history isolation=`1.000`。
+  该小型 dev 查询集不是开放域 RAG、人工 gold 或生产质量保证；完整报告见
+  `evals/reports/retrieval-v4.json`。RAG、Streamlit 和 FastAPI 均不阻断 Core `doctor`/offline demo。
 - SQLite 只承诺本机单写者；不支持多 worker 或公网生产部署。
 - 缓存命中会复核本地 PDF magic 与 SHA-256；当前没有周期性远端 ETag/Last-Modified 重验证，
   因而源站若在同一 URL 原地替换内容，需显式重新抓取策略后才能发现。

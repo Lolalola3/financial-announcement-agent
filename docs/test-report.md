@@ -6,7 +6,7 @@
 - 空 SQLite 从零迁移到 `0004_experiment_execution`；现有真实库升级后 171 条 provider-call
   与 15 条 RubricProposal 审计行保持不变。
 - `ruff check .`、strict `mypy app` 通过。
-- `pytest -q`：209 passed，1 个显式 LIVE DeepSeek contract 默认跳过。
+- `pytest -q`：257 passed，1 个显式 LIVE DeepSeek contract 默认跳过。
 - `announcement-agent doctor`：`core_ok=true`。
 - `announcement-agent demo --offline`：四类完成；重复运行 4/4 cache hit，Replay 读取为 0。
 
@@ -14,6 +14,8 @@
 
 - 已处理 100 条真实 CNINFO 候选，四类各 25；原 PDF、来源响应、SHA-256、manifest、分页
   与断点恢复链路已保存。
+- 第二官方源 SZSE 已真实低频完成 metadata→官方 PDF→SHA-256/CAS→2/2 页原生解析；SSE
+  保持 metadata-only，因为官方静态 PDF 域在本环境返回 bot-denied HTML，未绕过。
 - exact `deepseek/deepseek-v4-flash` 的完整合同报告冻结于
   `evals/reports/deepseek-contract-live-v6.json`。
 - 20 条 frozen_test 仅运行一次；AI 预标一致性结果：schema-valid 100%、Macro-F1 1.0、
@@ -47,17 +49,22 @@
 - Pro 仅通过 schema 与分类 gate，未达到整体门槛；默认仍为 `deepseek-v4-flash`。机器报告：
   `evals/reports/deepseek-v4-pro-vs-flash-dev-v1.json`。
 
-## 可选 FTS5
+## 可选 Hybrid RAG 与 Streamlit
 
-- 从 Core 最新版本构建独立、可重建的 529 页索引。
-- 冻结 10 条真实中文 query：Recall@5=1.0、MRR=1.0、metadata filter accuracy=1.0、
-  原 v1 citation precision=45.5%，说明候选召回集中但不应把 top-5 全部展示为引用。v2 将
-  top-5 候选用于 Recall/MRR、最终引用另做首位与版本去重选择；同一冻结集 citation precision
-  为100%，Recall@5/MRR/filter accuracy 仍均为100%。该结果仅覆盖10条单事实查询。
-- 该结果不是开放域 RAG 准确率；无来源与时点基准时拒绝“超预期/不及预期”。
+- 从 Core 最新版本构建独立、可重建的 534 页索引；FTS5 bigram 与固定
+  `BAAI/bge-small-zh-v1.5@7999e1d...` 512维 CPU 向量通过 RRF 融合，默认隔离历史版本。
+- 首轮未门控 v3 的 Recall@5=0.889、citation precision=0.500、no-answer=0.000；报告保留未覆盖。
+  加入双路一致门、短查询门和数字锚点引用重排后才生成下述 v4，未反向修改查询集。
+- 冻结 20 条自然语言 query（18 answerable + 2 no-answer）：Recall@5=1.000、MRR=0.866、
+  metadata filter accuracy=1.000、citation precision=0.889、no-answer accuracy=1.000、
+  history isolation=1.000。报告为 `evals/reports/retrieval-v4.json`。
+- “月球采矿合同”实测返回 `no_evidence`；精确分红金额问题引用正确公告第1页。没有来源与时点
+  基准时仍拒绝“超预期/不及预期”。该结果不是开放域 RAG 或人工 gold 准确率。
+- Streamlit/FastAPI 一键脚本已实测离线启动、健康检查和进程清理；UI 只读且仅接受 loopback API。
 
 ## 未完成或不作声明
 
 - 无人工 gold、隔日人工复标或专家一致性；所有正式质量数字仅是 AI 预标一致性。
-- 无晋级候选的稳定性、自然日期 holdout；无 OCR 执行、Qdrant、Streamlit 或公网投产。
+- 无晋级候选的稳定性、自然日期 holdout；无 OCR 执行、Qdrant 或公网投产。Streamlit 仅是
+  本机单 worker 演示，不等于生产 UI。
 - 巨潮最小非商业技术样本不等于商业抓取或再分发授权。

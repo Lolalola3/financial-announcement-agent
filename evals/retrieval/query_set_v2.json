@@ -1,0 +1,127 @@
+{
+  "version": "retrieval_query_set_v2",
+  "scope": "20 frozen dev-only natural-language queries: 18 answerable paraphrases and 2 no-answer controls; no answer LLM",
+  "cases": [
+    {
+      "query_id": "q01_earnings_business_reason",
+      "query": "哪份业绩公告把福建地区相关业务增长列为利润改善原因？",
+      "relevant_identities": ["cninfo:1225436137@94225041-07ae-4044-8d9f-96f3ea597e8f#page=2"],
+      "filters": {"category": "earnings_forecast"}
+    },
+    {
+      "query_id": "q02_earnings_impairment",
+      "query": "哪家公司因新增工程项目发生设计变化而确认减值损失？",
+      "relevant_identities": ["cninfo:1225085879@62bfb9fa-2011-483c-a604-58a18849561a#page=2"],
+      "filters": {"issuer_code": "920964"}
+    },
+    {
+      "query_id": "q03_contract_oled",
+      "query": "TCL华星印刷OLED产线的洁净工程合同对应什么项目？",
+      "relevant_identities": ["cninfo:1225385228@de7e8cc2-afc1-4465-b9b2-3c41d840b93a#page=3"],
+      "filters": {"category": "major_contract"}
+    },
+    {
+      "query_id": "q04_contract_grid",
+      "query": "哪份中标公告涉及特高压工程的第三次材料采购？",
+      "relevant_identities": ["cninfo:1225429232@b56d2e49-61b5-4fa4-8717-9f4f5c6315e2#page=1"],
+      "filters": {"issuer_code": "300265"}
+    },
+    {
+      "query_id": "q05_dividend_cash",
+      "query": "以五亿两千八百万股为基数、每十股派七角五分的分红公告是哪份？",
+      "relevant_identities": ["cninfo:1225460462@54331408-a422-40ab-8823-7ff58a8b0c15#page=1"],
+      "filters": {"category": "dividend_distribution"}
+    },
+    {
+      "query_id": "q06_dividend_base",
+      "query": "哪家公司按约一点九九七亿股的可分配股数每十股派一元？",
+      "relevant_identities": ["cninfo:1225413519@73ad2da2-e101-4154-8ef5-05197090abac#page=1"],
+      "filters": {"issuer_code": "920639"}
+    },
+    {
+      "query_id": "q07_ownership_plan",
+      "query": "丁振红计划出售多少公司股份？",
+      "relevant_identities": ["cninfo:1225463946@1f31804c-7754-4911-9686-86936ea6bb83#page=1"],
+      "filters": {"category": "ownership_change"}
+    },
+    {
+      "query_id": "q08_ownership_people",
+      "query": "王文学、赵威等管理层人员的增持结果在哪一页披露？",
+      "relevant_identities": ["cninfo:1225468698@e01b2b28-82e3-4fe3-93b3-fee47caed376#page=3"],
+      "filters": {"issuer_code": "600340"}
+    },
+    {
+      "query_id": "q09_contract_shipping",
+      "query": "西芒杜矿石运输安排约定了多长的合作期限？",
+      "relevant_identities": ["cninfo:1225434474@49b9c09a-a2c7-49fd-9569-4c70f5785395#page=2"],
+      "filters": {"category": "major_contract"}
+    },
+    {
+      "query_id": "q10_dividend_buyback",
+      "query": "哪份利润分配方案从总股本中扣除了回购专户股份？",
+      "relevant_identities": ["cninfo:1225463845@e6d5dd3c-93be-49f6-8a34-71c092d4fd2b#page=1"],
+      "filters": {"issuer_code": "688700"}
+    },
+    {
+      "query_id": "q11_earnings_reason_paraphrase",
+      "query": "寻找披露真真老老品牌和福建业务扩张影响业绩的公告",
+      "relevant_identities": ["cninfo:1225436137@94225041-07ae-4044-8d9f-96f3ea597e8f#page=2"],
+      "filters": {"category": "earnings_forecast"}
+    },
+    {
+      "query_id": "q12_impairment_paraphrase",
+      "query": "工程增量变更造成资产价值下调的业绩修正说明",
+      "relevant_identities": ["cninfo:1225085879@62bfb9fa-2011-483c-a604-58a18849561a#page=2"],
+      "filters": {"issuer_code": "920964"}
+    },
+    {
+      "query_id": "q13_oled_paraphrase",
+      "query": "印刷显示面板生产线洁净包项目的合同标的",
+      "relevant_identities": ["cninfo:1225385228@de7e8cc2-afc1-4465-b9b2-3c41d840b93a#page=3"],
+      "filters": {"category": "major_contract"}
+    },
+    {
+      "query_id": "q14_grid_paraphrase",
+      "query": "电网特高压设备企业收到材料招标采购中标通知",
+      "relevant_identities": ["cninfo:1225429232@b56d2e49-61b5-4fa4-8717-9f4f5c6315e2#page=1"],
+      "filters": {"issuer_code": "300265"}
+    },
+    {
+      "query_id": "q15_cash_paraphrase",
+      "query": "查找每十股现金分配零点七五元且基数为52800万股的方案",
+      "relevant_identities": ["cninfo:1225460462@54331408-a422-40ab-8823-7ff58a8b0c15#page=1"],
+      "filters": {"category": "dividend_distribution"}
+    },
+    {
+      "query_id": "q16_holder_paraphrase",
+      "query": "股东丁振红的股份变动数量上限是多少？",
+      "relevant_identities": ["cninfo:1225463946@1f31804c-7754-4911-9686-86936ea6bb83#page=1"],
+      "filters": {"category": "ownership_change"}
+    },
+    {
+      "query_id": "q17_shipping_paraphrase",
+      "query": "矿石产品长期海运服务协议的履约年限",
+      "relevant_identities": ["cninfo:1225434474@49b9c09a-a2c7-49fd-9569-4c70f5785395#page=2"],
+      "filters": {"category": "major_contract"}
+    },
+    {
+      "query_id": "q18_buyback_paraphrase",
+      "query": "分红计算基数排除公司回购账户的公告",
+      "relevant_identities": ["cninfo:1225463845@e6d5dd3c-93be-49f6-8a34-71c092d4fd2b#page=1"],
+      "filters": {"issuer_code": "688700"}
+    },
+    {
+      "query_id": "q19_no_answer_moon",
+      "query": "哪家公司签署了月球采矿基地建设合同？",
+      "relevant_identities": [],
+      "expect_no_answer": true,
+      "filters": {"category": "major_contract"}
+    },
+    {
+      "query_id": "q20_no_answer_mars",
+      "query": "公告中哪家公司披露了火星城市客运项目？",
+      "relevant_identities": [],
+      "expect_no_answer": true
+    }
+  ]
+}

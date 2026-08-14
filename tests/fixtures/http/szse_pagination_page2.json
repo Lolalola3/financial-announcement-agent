@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "announcementId": "szse-40003",
+      "attachPath": "disc/disk01/finalpage/2026-08-13/page-two-003.PDF",
+      "title": "股东减持计划公告三",
+      "publishTime": "2026-08-13 10:00:00",
+      "secCode": "000006",
+      "secName": "第三页公司"
+    },
+    {
+      "announcementId": "szse-40004",
+      "attachPath": "disc/disk01/finalpage/2026-08-13/page-two-004.PDF",
+      "title": "股东减持计划公告四",
+      "publishTime": "2026-08-13 10:05:00",
+      "secCode": "000007",
+      "secName": "第四页公司"
+    }
+  ],
+  "announceCount": 4
+}

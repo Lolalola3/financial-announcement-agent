@@ -31,16 +31,28 @@ uv run announcement-agent show
 专家共识或生产准确率。V4-Pro 虽通过完整模型合同，但关键字段质量和成本/延迟综合结果未达到
 替换 V4-Flash 的门槛。
 
-## 3. 可选 FTS5 演示
+## 3. 可选 Hybrid RAG 演示
 
 ```powershell
-uv run announcement-agent retrieval-build --tokenizer bigram
-uv run announcement-agent retrieval-search "TCL华星 第8.6代 印刷OLED 洁净2包"
-uv run announcement-agent retrieval-evaluate
+uv sync --frozen --extra rag --extra ui
+uv run --extra rag announcement-agent retrieval-build --tokenizer bigram --dense
+uv run --extra rag announcement-agent retrieval-search "印刷显示面板生产线洁净包项目" --strategy hybrid
+uv run --extra rag announcement-agent retrieval-ask "哪家公司签署了月球采矿基地建设合同?" --strategy hybrid
+uv run --extra rag announcement-agent retrieval-evaluate --strategy hybrid
 ```
 
 索引来自 SQLite 中不可变的逐页文本，默认只含 latest version；引用绑定 source、version、页码
-和 text SHA-256。没有带 `source` 与 `as_of` 的外部基准时，不回答“超预期/不及预期”。
+和 text SHA-256。冻结 20 条报告见 `evals/reports/retrieval-v4.json`；无证据问题应返回
+`no_evidence`。没有带 `source` 与 `as_of` 的外部基准时，不回答“超预期/不及预期”。
+
+本机 UI 演示：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/demo_streamlit.ps1
+```
+
+脚本离线生成四类数据、构建词法索引、启动 loopback FastAPI/Streamlit、完成健康检查并清理进程。
+UI 只读，不直接访问 SQLite、数据源或模型。
 
 ## 4. 人工复核闭环
 
@@ -57,4 +69,4 @@ uv run announcement-agent review-import data/review/open.json
 - 不声称 v7 已通过稳定性或自然日期 holdout；它未晋级，相关 gate 为 pending/not run。
 - 不声称 LLM 计算最终分数；模型只能提出证据绑定的有限语义 anchor，代码负责验证与计分。
 - 不声称巨潮公开访问等于商业授权。
-- 不声称 OCR、向量库、Streamlit 或公网投产已经完成。
+- 不声称 OCR、Qdrant 或公网投产已经完成；Streamlit 仅是本机只读演示，不是生产部署。

@@ -59,11 +59,11 @@ def _check_sqlite() -> tuple[DoctorCheck, DoctorCheck]:
         )
         try:
             connection.execute("create virtual table probe_fts using fts5(text)")
-            retrieval_report = PROJECT_ROOT / "evals" / "reports" / "retrieval-v2.json"
+            retrieval_report = PROJECT_ROOT / "evals" / "reports" / "retrieval-v4.json"
             if retrieval_report.is_file():
                 fts_detail = (
-                    "FTS5 available; optional Chinese page retrieval has a frozen "
-                    "10-query evaluation report"
+                    "FTS5 available; optional Chinese hybrid page retrieval has a frozen "
+                    "20-query evaluation report"
                 )
                 fts_status = "available"
             else:
@@ -214,6 +214,12 @@ def run_doctor(settings: AppSettings | None = None) -> DoctorReport:
         _check_migration(settings),
         fts,
         _extra_probe("fastapi", "fastapi_extra", "Day 5+ extra; never blocks Core"),
+        _extra_probe("streamlit", "streamlit_extra", "local read-only UI; never blocks Core"),
+        _extra_probe(
+            "sentence_transformers",
+            "rag_embedding_extra",
+            "optional CPU hybrid retrieval; never blocks Core",
+        ),
         _extra_probe("paddleocr", "ocr_extra", "optional OCR execution; never blocks Core"),
         source,
         llm,

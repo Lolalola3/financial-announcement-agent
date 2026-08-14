@@ -15,8 +15,29 @@ from app.extras.retrieval import (
     evaluate_query_set,
     fts5_available,
     search,
+    select_citation_hits,
     tokenize_chinese,
 )
+
+
+class FakeEmbeddingProvider:
+    model_id = "fake-zh-embedding"
+    revision = "revision-1"
+    dimension = 3
+
+    def encode_documents(self, texts: tuple[str, ...]) -> tuple[tuple[float, ...], ...]:
+        return tuple(self._vector(text) for text in texts)
+
+    def encode_query(self, text: str) -> tuple[float, ...]:
+        return self._vector(text)
+
+    @staticmethod
+    def _vector(text: str) -> tuple[float, ...]:
+        if any(term in text for term in ("合同", "订单", "采购")):
+            return (0.0, 1.0, 0.0)
+        if any(term in text for term in ("利润", "业绩", "盈利")):
+            return (1.0, 0.0, 0.0)
+        return (0.0, 0.0, 1.0)
 
 
 def _hash(value: str) -> str:
@@ -262,3 +283,106 @@ def test_default_index_build_does_not_store_history() -> None:
 def test_search_snippet_removes_pdf_private_use_characters() -> None:
     snippet = _short_snippet("\uf06c鍏徃绛剧讲閲嶅ぇ鍚堝悓", ("鍚堝悓",))
     assert "\uf06c" not in snippet
+
+
+def test_hybrid_retrieval_recovers_semantic_paraphrase_without_lexical_overlap() -> None:
+    if not fts5_available():
+        pytest.skip("optional SQLite FTS5 is unavailable; Core is unaffected")
+    connection = sqlite3.connect(":memory:")
+    provider = FakeEmbeddingProvider()
+    try:
+        build_index(
+            connection,
+            [
+                _page(
+                    "contract",
+                    "v-contract",
+                    "公司签署重大合同, 协议金额为五亿元。",
+                    category="major_contract",
+                    issuer_code="000002",
+                ),
+                _page(
+                    "earnings",
+                    "v-earnings",
+                    "归属于上市公司股东的净利润同比增长。",
+                    category="earnings_forecast",
+                    issuer_code="000001",
+                ),
+            ],
+            tokenizer="bigram",
+            embedding_provider=provider,
+        )
+        assert search(connection, "订单规模", strategy="lexical") == ()
+        hits = search(
+            connection,
+            "订单规模",
+            strategy="hybrid",
+            embedding_provider=provider,
+            minimum_dense_score=0.9,
+        )
+        assert hits[0].source_id == "contract"
+        assert hits[0].lexical_rank is None
+        assert hits[0].dense_rank == 1
+        assert hits[0].fusion_score is not None
+    finally:
+        connection.close()
+
+
+def test_hybrid_retrieval_rejects_provider_index_mismatch() -> None:
+    if not fts5_available():
+        pytest.skip("optional SQLite FTS5 is unavailable; Core is unaffected")
+    connection = sqlite3.connect(":memory:")
+    provider = FakeEmbeddingProvider()
+    try:
+        build_index(
+            connection,
+            [
+                _page(
+                    "contract",
+                    "v-contract",
+                    "重大合同",
+                    category="major_contract",
+                    issuer_code="000002",
+                )
+            ],
+            tokenizer="bigram",
+            embedding_provider=provider,
+        )
+        mismatched = FakeEmbeddingProvider()
+        mismatched.revision = "revision-2"
+        with pytest.raises(RuntimeError, match="contract mismatch"):
+            search(
+                connection,
+                "订单",
+                strategy="hybrid",
+                embedding_provider=mismatched,
+            )
+    finally:
+        connection.close()
+
+
+def test_numeric_anchor_prefers_lexical_candidate_for_final_citation(
+    index_connection: sqlite3.Connection,
+) -> None:
+    lexical = search(index_connection, "合同金额", limit=2)
+    assert len(lexical) == 2
+    dense_first = lexical[1]
+    lexical_first = lexical[0]
+    ranked = (
+        dense_first.__class__(
+            **{
+                **dense_first.__dict__,
+                "lexical_rank": 2,
+                "dense_rank": 1,
+            }
+        ),
+        lexical_first.__class__(
+            **{
+                **lexical_first.__dict__,
+                "lexical_rank": 1,
+                "dense_rank": 8,
+            }
+        ),
+    )
+    selected = select_citation_hits(ranked, limit=1, query="合同金额为5亿元")
+    assert selected[0].identity == lexical_first.identity

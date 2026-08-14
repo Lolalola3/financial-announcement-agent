@@ -139,6 +139,8 @@ OCR extra 建议至少 16 GB RAM 和额外模型磁盘。CPU 只承诺能够运�
 - FTS5 中文检索必须用真实中文 query set 验证，建表成功不等于召回有效；
 - Qdrant、RRF 和漂亮 UI 不是本题核心价值；
 - 所有 extras 都必须可关闭且不阻断 offline demo。
+- 当前可选 RAG 已实现 SQLite FTS5 + 固定 BGE CPU 向量 + RRF，当前 Streamlit 已实现为只调用
+  loopback FastAPI 的只读演示；两者依然不是 Core，不承诺 GPU、Qdrant、鉴权或公网部署。
 - “可执行文件”以 `uv sync --frozen` 后的一键 CLI 与 `run_demo.ps1` 交付；PyInstaller 和 Docker 不在 Core。
 
 ## 11. 明示声明

@@ -21,6 +21,7 @@ class StorageSettings(BaseModel):
     raw_dir: Path = PROJECT_ROOT / "data" / "raw"
     cas_dir: Path = PROJECT_ROOT / "data" / "cas"
     review_dir: Path = PROJECT_ROOT / "data" / "review"
+    retrieval_database: Path = PROJECT_ROOT / "data" / "retrieval" / "retrieval_v1.db"
 
 
 class SourceSettings(BaseModel):
@@ -33,6 +34,11 @@ class SourceSettings(BaseModel):
     allowed_hosts: tuple[str, ...] = (
         "www.cninfo.com.cn",
         "static.cninfo.com.cn",
+    )
+    szse_allowed_hosts: tuple[str, ...] = (
+        "www.szse.cn",
+        "disc.static.szse.cn",
+        "docs.static.szse.cn",
     )
     user_agent: str = "financial-announcement-agent/0.1 (research MVP; contact configurable)"
     metadata_requests_per_second: float = Field(default=1.0, gt=0, le=1.0)
@@ -97,6 +103,12 @@ class AppSettings(BaseModel):
             raw_dir=data_dir / "raw",
             cas_dir=data_dir / "cas",
             review_dir=data_dir / "review",
+            retrieval_database=Path(
+                os.environ.get(
+                    "ANNOUNCEMENT_AGENT_RETRIEVAL_DB",
+                    data_dir / "retrieval" / "retrieval_v1.db",
+                )
+            ),
         )
         source_enabled = os.environ.get("ANNOUNCEMENT_AGENT_SOURCE_ENABLED", "0") == "1"
         mode_value = os.environ.get("ANNOUNCEMENT_AGENT_LLM_MODE", "replay").lower()
@@ -119,5 +131,6 @@ class AppSettings(BaseModel):
             self.storage.raw_dir,
             self.storage.cas_dir,
             self.storage.review_dir,
+            self.storage.retrieval_database.parent,
         ):
             path.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "id": "szse-20001",
+      "attachPath": "disc/disk03/finalpage/2026-08-13/042c3dd8-8f49-452c-ab80-2d5f1862d32f.PDF",
+      "title": "关于签订重大合同的公告",
+      "publishTime": "2026-08-13 16:00:00",
+      "secCode": ["000001"],
+      "secName": ["平安银行"]
+    },
+    {
+      "id": "szse-20002",
+      "psAddress": "disc/disk01/finalpage/2026-08-13/b5b612b5-c1b6-4711-8c18-a4e49845ac29.PDF",
+      "announcementTitle": "2026年半年度业绩预告",
+      "secPubDate": "2026-08-12",
+      "secCode": "000002",
+      "secName": "万科A"
+    }
+  ],
+  "announceCount": 2
+}
