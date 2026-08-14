@@ -16,6 +16,19 @@
   1 req/s、无 Cookie/身份伪装、有限重试执行。它不是商业复用授权；
 - 常规 CI 仅使用明确标为 synthetic 的冻结 HTTP fixture。
 
+## 2026-08-14 深交所第二官方源记录
+
+- 官方公告页当前前端脚本确认 metadata endpoint 为
+  `www.szse.cn/api/disc/announcement/annList`，POST JSON、1-based pagination、每页 50 条，
+  `channelCode=listedNotice_disc`；fixture 冻结 `data`/`announceCount` 及数组型证券代码字段；
+- 低频 LIVE smoke 发现 5 条，下载 1 条 `disc.static.szse.cn` 官方 PDF，SHA-256 为
+  `730a5983bd655047c91c8513b3e5cca44b54986a575e2a27b33227b58d34baea`，2/2 页原生文本可用；
+- 适配器只覆盖深圳市场，不替代巨潮三市场主源；稳定可识别 UA、TLS 校验、无 cookie、无代理或
+  身份轮换，失败时按 allowlist/MIME/magic/大小/熔断规则关闭；
+- 深交所法律声明允许在遵守法律与声明前提下非商业浏览、下载；商业抓取、出售或传播仍需许可。
+  本次只是低频工程 smoke，不代表官方 API SLA 或商业授权；
+- 脱敏技术记录见 `evals/reports/szse-source-contract-20260814.json`。
+
 ## 2026-08-14 上交所回退源记录
 
 - 官方上市公司公告页与当前前端脚本确认 metadata endpoint 为

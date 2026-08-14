@@ -12,10 +12,17 @@ from app.adapters.sources.cninfo import (
     SourceAnnouncement,
 )
 from app.adapters.sources.sse import SSE_SOURCE_CONTRACT, SseAdapter, SseDiscoveryResult, SseQuery
+from app.adapters.sources.szse import (
+    SZSE_SOURCE_CONTRACT,
+    SzseAdapter,
+    SzseDiscoveryResult,
+    SzseQuery,
+)
 
 __all__ = [
     "CNINFO_SOURCE_CONTRACT",
     "SSE_SOURCE_CONTRACT",
+    "SZSE_SOURCE_CONTRACT",
     "CninfoAdapter",
     "CninfoQuery",
     "DiscoveryResult",
@@ -23,4 +30,7 @@ __all__ = [
     "SseAdapter",
     "SseDiscoveryResult",
     "SseQuery",
+    "SzseAdapter",
+    "SzseDiscoveryResult",
+    "SzseQuery",
 ]

@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "announcementId": "szse-40001",
+      "attachPath": "disc/disk01/finalpage/2026-08-13/page-one-001.PDF",
+      "title": "分红派息实施公告一",
+      "publishTime": "2026-08-13 09:00:00",
+      "secCode": "000004",
+      "secName": "第一页公司"
+    },
+    {
+      "announcementId": "szse-40002",
+      "attachPath": "disc/disk01/finalpage/2026-08-13/page-one-002.PDF",
+      "title": "分红派息实施公告二",
+      "publishTime": "2026-08-13 09:05:00",
+      "secCode": "000005",
+      "secName": "第二页公司"
+    }
+  ],
+  "announceCount": 4
+}

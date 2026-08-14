@@ -1,0 +1,41 @@
+{
+  "report_version": "szse_source_contract_v1",
+  "tested_at": "2026-08-14T17:22:00+08:00",
+  "scope": "noncommercial research sample; Shenzhen listed-company announcements only",
+  "official_announcement_page": "https://www.szse.cn/disclosure/listed/notice/index.html",
+  "legal_statement": "https://www.szse.cn/application/laws/",
+  "official_frontend_script": "https://res.szse.cn/modules/disclosure/js/modules/listedAnnoun.min.js",
+  "official_frontend_script_sha256": "5bd15a98f014ec4215a8453272d7fa839b492cf6de8ee4bc5b920f7268c6df22",
+  "metadata": {
+    "status": "passed",
+    "transport": "POST JSON",
+    "endpoint": "https://www.szse.cn/api/disc/announcement/annList",
+    "pagination": "one-based; official frontend page size 50",
+    "channel_code": "listedNotice_disc",
+    "observed_result_shape": "records in data; total in announceCount; secCode/secName are one-element arrays",
+    "live_run_id": "53a51326-5123-4d4f-ab9f-4faae69312e0",
+    "records_discovered": 5
+  },
+  "pdf": {
+    "status": "passed",
+    "source_announcement_id": "c6404ff7-6285-4cb3-a01c-0953740bb2e0",
+    "content_sha256": "730a5983bd655047c91c8513b3e5cca44b54986a575e2a27b33227b58d34baea",
+    "downloaded": true,
+    "cache_hit": false,
+    "page_count": 2,
+    "usable_native_text_pages": 2,
+    "classified_category": "other"
+  },
+  "safety": {
+    "tls_verification": true,
+    "redirects_followed": false,
+    "cookies_persisted": false,
+    "proxy_or_identity_rotation": false,
+    "secrets_or_fulltext_in_report": false
+  },
+  "limitations": [
+    "This is a low-frequency engineering smoke, not an official API SLA or commercial authorization.",
+    "The adapter covers Shenzhen only and does not replace the CNINFO three-market source.",
+    "The exchange may change undocumented frontend fields; frozen fixtures fail closed on drift."
+  ]
+}

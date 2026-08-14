@@ -11,14 +11,18 @@ from __future__ import annotations
 
 import importlib
 import json
+import math
 import re
 import sqlite3
+import struct
 import unicodedata
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Literal
+
+from app.extras.embeddings import EmbeddingProvider
 
 _HASH_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 _CJK_RUN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]+")
@@ -26,6 +30,14 @@ _WORD_OR_CJK_RUN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]+|[A-Za-z0-9]+")
 _EXPECTATION_LANGUAGE = re.compile(
     r"超预期|不及预期|高于预期|低于预期|超出预期|未达预期|好于预期|差于预期"
 )
+_NUMERIC_ANCHOR = re.compile(
+    r"\d|[零一二三四五六七八九十百千万亿点两〇○]+(?:元|股|万|亿|%|年|月|日|角|分)"
+)
+_MIN_LEXICAL_TOKEN_COVERAGE = 0.10
+_MIN_SHORT_QUERY_TOKEN_COVERAGE = 0.60
+_HYBRID_LEXICAL_AGREEMENT_RANK = 2
+_HYBRID_DENSE_AGREEMENT_RANK = 4
+_DENSE_ONLY_CONFIDENCE = 0.80
 _FILTER_COLUMNS = {
     "source": "p.source",
     "source_id": "p.source_id",
@@ -38,6 +50,7 @@ _FILTER_COLUMNS = {
 }
 
 TokenizerMode = Literal["auto", "jieba", "bigram"]
+SearchStrategy = Literal["lexical", "hybrid"]
 
 
 class FTS5UnavailableError(RuntimeError):
@@ -93,6 +106,11 @@ class SearchHit:
     published_at: str | None
     revision_relation: str
     metadata: Mapping[str, Any]
+    lexical_rank: int | None = None
+    dense_rank: int | None = None
+    lexical_score: float | None = None
+    dense_score: float | None = None
+    fusion_score: float | None = None
 
     @property
     def identity(self) -> str:
@@ -113,22 +131,39 @@ class Benchmark:
 
 
 @dataclass(frozen=True)
+class GroundedFact:
+    statement: str
+    snippet: str
+    citations: tuple[str, ...]
+    supported: bool = True
+    refusal_code: str | None = None
+
+
+@dataclass(frozen=True)
 class QAResult:
     answer: str
     citations: tuple[str, ...]
     refused: bool
     refusal_code: str | None = None
+    facts: tuple[GroundedFact, ...] = ()
 
 
 @dataclass(frozen=True)
 class RetrievalQueryCase:
-    """One frozen retrieval judgment for a 10--20 query optional evaluation."""
+    """One frozen retrieval judgment for a 10--40 query optional evaluation.
+
+    ``relevant_identities`` are pages that must appear in the top-k results.
+    ``excluded_identities`` (revision-isolation cases) must NOT appear unless
+    ``include_history`` is explicitly enabled.
+    """
 
     query_id: str
     query: str
     relevant_identities: frozenset[str]
     filters: Mapping[str, str | int | bool | None] = field(default_factory=dict)
     include_history: bool = False
+    excluded_identities: frozenset[str] = frozenset()
+    expect_no_answer: bool = False
 
 
 @dataclass(frozen=True)
@@ -140,6 +175,24 @@ class RetrievalMetrics:
     citation_precision: float
     returned_hits: int
     cited_hits: int
+    no_answer_accuracy: float = 1.0
+    history_isolation_accuracy: float = 1.0
+
+
+def retrieval_policy() -> dict[str, str | float | bool]:
+    """Return the exact confidence contract recorded in evaluation reports."""
+
+    return {
+        "minimum_lexical_token_coverage": _MIN_LEXICAL_TOKEN_COVERAGE,
+        "minimum_short_query_token_coverage": _MIN_SHORT_QUERY_TOKEN_COVERAGE,
+        "hybrid_agreement": (
+            f"lexical_rank<={_HYBRID_LEXICAL_AGREEMENT_RANK} and "
+            f"dense_rank<={_HYBRID_DENSE_AGREEMENT_RANK}"
+        ),
+        "dense_only_minimum_cosine": _DENSE_ONLY_CONFIDENCE,
+        "numeric_anchor_citation_rerank": True,
+        "latest_view_default": True,
+    }
 
 
 def fts5_available(connection: sqlite3.Connection | None = None) -> bool:
@@ -226,6 +279,12 @@ def initialize_index(connection: sqlite3.Connection) -> None:
             ON retrieval_page (is_latest, source, category, issuer_code);
         CREATE VIRTUAL TABLE IF NOT EXISTS retrieval_page_fts
             USING fts5(tokens, tokenize='unicode61');
+        CREATE TABLE IF NOT EXISTS retrieval_embedding (
+            rowid INTEGER PRIMARY KEY,
+            dimension INTEGER NOT NULL CHECK (dimension > 0),
+            vector BLOB NOT NULL,
+            FOREIGN KEY (rowid) REFERENCES retrieval_page(rowid) ON DELETE CASCADE
+        );
         """
     )
 
@@ -236,6 +295,7 @@ def build_index(
     *,
     include_history: bool = False,
     tokenizer: TokenizerMode = "auto",
+    embedding_provider: EmbeddingProvider | None = None,
 ) -> int:
     """Atomically replace the optional index; latest view is the safe default."""
 
@@ -244,6 +304,7 @@ def build_index(
     selected = [page for page in pages if include_history or page.is_latest]
     try:
         connection.execute("BEGIN")
+        connection.execute("DELETE FROM retrieval_embedding")
         connection.execute("DELETE FROM retrieval_page_fts")
         connection.execute("DELETE FROM retrieval_page")
         connection.execute("DELETE FROM retrieval_config")
@@ -254,7 +315,17 @@ def build_index(
             "INSERT INTO retrieval_config(key, value) VALUES ('includes_history', ?)",
             ("1" if include_history else "0",),
         )
+        if embedding_provider is not None:
+            for key, value in (
+                ("embedding_model", embedding_provider.model_id),
+                ("embedding_revision", embedding_provider.revision),
+                ("embedding_dimension", str(embedding_provider.dimension)),
+            ):
+                connection.execute(
+                    "INSERT INTO retrieval_config(key, value) VALUES (?, ?)", (key, value)
+                )
         inserted = 0
+        embedded_rows: list[tuple[int, str]] = []
         for page in selected:
             if not page.text.strip():
                 continue
@@ -290,7 +361,19 @@ def build_index(
             connection.execute(
                 "INSERT INTO retrieval_page_fts(rowid, tokens) VALUES (?, ?)", (rowid, tokens)
             )
+            embedded_rows.append((rowid, page.text))
             inserted += 1
+        if embedding_provider is not None and embedded_rows:
+            vectors = embedding_provider.encode_documents(
+                tuple(text for _, text in embedded_rows)
+            )
+            if len(vectors) != len(embedded_rows):
+                raise RuntimeError("embedding provider returned an incomplete document batch")
+            for (rowid, _), vector in zip(embedded_rows, vectors, strict=True):
+                connection.execute(
+                    "INSERT INTO retrieval_embedding(rowid, dimension, vector) VALUES (?, ?, ?)",
+                    (rowid, embedding_provider.dimension, _pack_vector(vector)),
+                )
         connection.commit()
         return inserted
     except Exception:
@@ -304,6 +387,7 @@ def build_index_from_core(
     *,
     include_history: bool = False,
     tokenizer: TokenizerMode = "auto",
+    embedding_provider: EmbeddingProvider | None = None,
 ) -> int:
     """Read Core immutably and rebuild a separate optional retrieval database."""
 
@@ -319,10 +403,11 @@ def build_index_from_core(
             pages,
             include_history=include_history,
             tokenizer=tokenizer,
+            embedding_provider=embedding_provider,
         )
 
 
-def search(
+def _lexical_search(
     connection: sqlite3.Connection,
     query: str,
     *,
@@ -330,7 +415,7 @@ def search(
     filters: Mapping[str, str | int | bool | None] | None = None,
     include_history: bool = False,
 ) -> tuple[SearchHit, ...]:
-    """Return ranked page hits with stable, hash-bound citations."""
+    """Return FTS5/BM25 page hits with stable, hash-bound citations."""
 
     if not 1 <= limit <= 100:
         raise ValueError("limit must be between 1 and 100")
@@ -384,12 +469,17 @@ def search(
     ]
     hits: list[SearchHit] = []
     query_token_set = set(tokens)
+    minimum_coverage = (
+        _MIN_SHORT_QUERY_TOKEN_COVERAGE
+        if len(query_token_set) <= 4
+        else _MIN_LEXICAL_TOKEN_COVERAGE
+    )
     query_terms = _surface_terms(query)
     for raw_row in rows:
         row = dict(zip(column_names, raw_row, strict=False))
         page_tokens = set(tokenize_chinese(str(row["text"]), mode=mode))
         token_coverage = len(query_token_set.intersection(page_tokens)) / len(query_token_set)
-        if token_coverage < 0.60:
+        if token_coverage < minimum_coverage:
             continue
         citation = _citation(row)
         hits.append(
@@ -408,9 +498,205 @@ def search(
                 published_at=_optional_string(row["published_at"]),
                 revision_relation=str(row["revision_relation"]),
                 metadata=json.loads(str(row["metadata_json"])),
+                lexical_score=token_coverage,
             )
         )
     return tuple(hits[:limit])
+
+
+def search(
+    connection: sqlite3.Connection,
+    query: str,
+    *,
+    limit: int = 5,
+    filters: Mapping[str, str | int | bool | None] | None = None,
+    include_history: bool = False,
+    strategy: SearchStrategy = "lexical",
+    embedding_provider: EmbeddingProvider | None = None,
+    minimum_dense_score: float = 0.45,
+) -> tuple[SearchHit, ...]:
+    """Search latest pages using BM25 or revision-pinned dense/BM25 RRF.
+
+    Hybrid mode fails closed when the index and provider model contracts differ; it never
+    silently falls back to lexical search while claiming semantic retrieval.
+    """
+
+    if strategy not in {"lexical", "hybrid"}:
+        raise ValueError(f"unsupported retrieval strategy: {strategy}")
+    if not 1 <= limit <= 100:
+        raise ValueError("limit must be between 1 and 100")
+    if strategy == "lexical":
+        return _lexical_search(
+            connection,
+            query,
+            limit=limit,
+            filters=filters,
+            include_history=include_history,
+        )
+    if embedding_provider is None:
+        raise ValueError("hybrid retrieval requires an explicit embedding provider")
+    if not 0.0 <= minimum_dense_score <= 1.0:
+        raise ValueError("minimum_dense_score must be between 0 and 1")
+    candidate_limit = min(100, max(20, limit * 10))
+    lexical = _lexical_search(
+        connection,
+        query,
+        limit=candidate_limit,
+        filters=filters,
+        include_history=include_history,
+    )
+    dense = _dense_search(
+        connection,
+        query,
+        limit=candidate_limit,
+        filters=filters,
+        include_history=include_history,
+        embedding_provider=embedding_provider,
+        minimum_score=minimum_dense_score,
+    )
+    fused = _reciprocal_rank_fusion(lexical, dense, limit=limit)
+    has_agreement = any(
+        hit.lexical_rank is not None
+        and hit.lexical_rank <= _HYBRID_LEXICAL_AGREEMENT_RANK
+        and hit.dense_rank is not None
+        and hit.dense_rank <= _HYBRID_DENSE_AGREEMENT_RANK
+        for hit in fused
+    )
+    has_high_confidence_dense = any(
+        hit.dense_score is not None and hit.dense_score >= _DENSE_ONLY_CONFIDENCE
+        for hit in fused
+    )
+    return fused if has_agreement or has_high_confidence_dense else ()
+
+
+def _dense_search(
+    connection: sqlite3.Connection,
+    query: str,
+    *,
+    limit: int,
+    filters: Mapping[str, str | int | bool | None] | None,
+    include_history: bool,
+    embedding_provider: EmbeddingProvider,
+    minimum_score: float,
+) -> tuple[SearchHit, ...]:
+    _validate_embedding_contract(connection, embedding_provider)
+    query_vector = _normalized_vector(embedding_provider.encode_query(query))
+    clauses: list[str] = []
+    parameters: list[Any] = []
+    if not include_history:
+        clauses.append("p.is_latest = 1")
+    for key, value in sorted((filters or {}).items()):
+        column = _FILTER_COLUMNS.get(key)
+        if column is None:
+            raise ValueError(f"unsupported metadata filter: {key}")
+        if value is None:
+            clauses.append(f"{column} IS NULL")
+        else:
+            clauses.append(f"{column} = ?")
+            parameters.append(value)
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    rows = connection.execute(
+        f"""
+        SELECT p.*, e.dimension, e.vector
+        FROM retrieval_embedding AS e
+        JOIN retrieval_page AS p ON p.rowid = e.rowid
+        {where}
+        ORDER BY p.source, p.source_id, p.version_id, p.page_number
+        """,
+        parameters,
+    ).fetchall()
+    column_names = [
+        "rowid",
+        "source",
+        "source_id",
+        "version_id",
+        "content_sha256",
+        "page_number",
+        "text_hash",
+        "text",
+        "issuer_code",
+        "category",
+        "published_at",
+        "revision_relation",
+        "is_latest",
+        "metadata_json",
+        "dimension",
+        "vector",
+    ]
+    scored: list[tuple[float, Mapping[str, Any]]] = []
+    for raw_row in rows:
+        row = dict(zip(column_names, raw_row, strict=True))
+        vector = _unpack_vector(bytes(row["vector"]), int(row["dimension"]))
+        score = sum(left * right for left, right in zip(query_vector, vector, strict=True))
+        if score >= minimum_score:
+            scored.append((score, row))
+    scored.sort(
+        key=lambda item: (
+            -item[0],
+            str(item[1]["source"]),
+            str(item[1]["source_id"]),
+            str(item[1]["version_id"]),
+            int(item[1]["page_number"]),
+        )
+    )
+    query_terms = _surface_terms(query)
+    hits: list[SearchHit] = []
+    for score, item_row in scored[:limit]:
+        hits.append(
+            SearchHit(
+                source=str(item_row["source"]),
+                source_id=str(item_row["source_id"]),
+                version_id=str(item_row["version_id"]),
+                content_sha256=str(item_row["content_sha256"]),
+                page_number=int(item_row["page_number"]),
+                text_hash=str(item_row["text_hash"]),
+                snippet=_short_snippet(str(item_row["text"]), query_terms),
+                citation=_citation(item_row),
+                rank=-score,
+                issuer_code=_optional_string(item_row["issuer_code"]),
+                category=_optional_string(item_row["category"]),
+                published_at=_optional_string(item_row["published_at"]),
+                revision_relation=str(item_row["revision_relation"]),
+                metadata=json.loads(str(item_row["metadata_json"])),
+                dense_score=score,
+            )
+        )
+    return tuple(hits)
+
+
+def _reciprocal_rank_fusion(
+    lexical: Sequence[SearchHit], dense: Sequence[SearchHit], *, limit: int, rrf_k: int = 60
+) -> tuple[SearchHit, ...]:
+    if rrf_k < 1:
+        raise ValueError("rrf_k must be positive")
+    hits = {hit.identity: hit for hit in (*lexical, *dense)}
+    lexical_ranks = {hit.identity: rank for rank, hit in enumerate(lexical, start=1)}
+    dense_ranks = {hit.identity: rank for rank, hit in enumerate(dense, start=1)}
+    lexical_hits = {hit.identity: hit for hit in lexical}
+    dense_hits = {hit.identity: hit for hit in dense}
+    scored: list[tuple[float, str]] = []
+    for identity in hits:
+        score = 0.0
+        if identity in lexical_ranks:
+            score += 1.0 / (rrf_k + lexical_ranks[identity])
+        if identity in dense_ranks:
+            score += 1.0 / (rrf_k + dense_ranks[identity])
+        scored.append((score, identity))
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    return tuple(
+        replace(
+            hits[identity],
+            rank=-score,
+            lexical_rank=lexical_ranks.get(identity),
+            dense_rank=dense_ranks.get(identity),
+            lexical_score=(
+                lexical_hits[identity].lexical_score if identity in lexical_hits else None
+            ),
+            dense_score=dense_hits[identity].dense_score if identity in dense_hits else None,
+            fusion_score=score,
+        )
+        for score, identity in scored[:limit]
+    )
 
 
 def answer_question(
@@ -421,6 +707,9 @@ def answer_question(
     benchmark: Benchmark | None = None,
     limit: int = 3,
     citation_limit: int = 1,
+    include_history: bool = False,
+    strategy: SearchStrategy = "lexical",
+    embedding_provider: EmbeddingProvider | None = None,
 ) -> QAResult:
     """Answer only from conservatively selected snippets.
 
@@ -441,15 +730,32 @@ def answer_question(
         )
     if not 1 <= citation_limit <= limit:
         raise ValueError("citation_limit must be between 1 and retrieval limit")
-    retrieved = search(connection, question, limit=limit, filters=filters)
-    hits = select_citation_hits(retrieved, limit=citation_limit)
+    retrieved = search(
+        connection,
+        question,
+        limit=limit,
+        filters=filters,
+        include_history=include_history,
+        strategy=strategy,
+        embedding_provider=embedding_provider,
+    )
+    hits = select_citation_hits(retrieved, limit=citation_limit, query=question)
     if not retrieved:
         return QAResult(
             answer="未在当前 latest-view 页级索引中找到可引用内容。",
             citations=(),
-            refused=False,
+            refused=True,
+            refusal_code="no_evidence",
         )
-    statements = [f"{hit.snippet} {hit.citation}" for hit in hits]
+    facts = tuple(
+        GroundedFact(
+            statement=hit.snippet,
+            snippet=hit.snippet,
+            citations=(hit.citation,),
+        )
+        for hit in hits
+    )
+    statements = [f"{fact.statement} {fact.citations[0]}" for fact in facts]
     prefix = "仅依据已检索公告页: "
     if benchmark is not None and benchmark.complete:
         prefix += f"外部基准来源={benchmark.source}, as_of={benchmark.as_of}; "
@@ -457,11 +763,12 @@ def answer_question(
         answer=prefix + "; ".join(statements),
         citations=tuple(hit.citation for hit in hits),
         refused=False,
+        facts=facts,
     )
 
 
 def select_citation_hits(
-    hits: Sequence[SearchHit], *, limit: int = 1
+    hits: Sequence[SearchHit], *, limit: int = 1, query: str | None = None
 ) -> tuple[SearchHit, ...]:
     """Select a small, source-diverse citation set from ranked retrieval candidates.
 
@@ -472,9 +779,19 @@ def select_citation_hits(
 
     if not 1 <= limit <= 20:
         raise ValueError("citation limit must be between 1 and 20")
+    candidates = list(hits)
+    if query is not None and _NUMERIC_ANCHOR.search(query):
+        candidates.sort(
+            key=lambda hit: (
+                hit.lexical_rank is None,
+                hit.lexical_rank if hit.lexical_rank is not None else 10**9,
+                -float(hit.lexical_score or 0.0),
+                hit.identity,
+            )
+        )
     selected: list[SearchHit] = []
     seen_versions: set[tuple[str, str, str]] = set()
-    for hit in hits:
+    for hit in candidates:
         version = (hit.source, hit.source_id, hit.version_id)
         if version in seen_versions:
             continue
@@ -482,7 +799,7 @@ def select_citation_hits(
         seen_versions.add(version)
         if len(selected) == limit:
             return tuple(selected)
-    for hit in hits:
+    for hit in candidates:
         if hit in selected:
             continue
         selected.append(hit)
@@ -496,17 +813,22 @@ def evaluate_query_set(
     cases: Sequence[RetrievalQueryCase],
     *,
     k: int = 5,
+    strategy: SearchStrategy = "lexical",
+    embedding_provider: EmbeddingProvider | None = None,
 ) -> RetrievalMetrics:
-    """Evaluate a frozen 10--20 Chinese query set with transparent definitions."""
+    """Evaluate a frozen 10--40 Chinese query set with transparent definitions."""
 
-    if not 10 <= len(cases) <= 20:
-        raise ValueError("the optional retrieval query set must contain 10 to 20 cases")
+    if not 10 <= len(cases) <= 40:
+        raise ValueError("the optional retrieval query set must contain 10 to 40 cases")
     recall_sum = 0.0
     reciprocal_rank_sum = 0.0
+    answerable_count = 0
     relevant_returned = 0
     returned_hits = 0
     cited_hits = 0
     filter_case_scores: list[float] = []
+    no_answer_scores: list[float] = []
+    history_isolation_scores: list[float] = []
     for case in cases:
         hits = search(
             connection,
@@ -514,10 +836,19 @@ def evaluate_query_set(
             limit=k,
             filters=case.filters,
             include_history=case.include_history,
+            strategy=strategy,
+            embedding_provider=embedding_provider,
         )
         identities = [hit.identity for hit in hits]
+        if case.expect_no_answer:
+            no_answer_scores.append(float(not hits))
+        if case.excluded_identities:
+            history_isolation_scores.append(
+                float(not case.excluded_identities.intersection(identities))
+            )
         matched = case.relevant_identities.intersection(identities)
         if case.relevant_identities:
+            answerable_count += 1
             recall_sum += len(matched) / len(case.relevant_identities)
         first_rank = next(
             (rank for rank, identity in enumerate(identities, start=1) if identity in matched),
@@ -525,27 +856,35 @@ def evaluate_query_set(
         )
         reciprocal_rank_sum += 1 / first_rank if first_rank is not None else 0.0
         returned_hits += len(hits)
-        citations = select_citation_hits(hits, limit=1) if hits else ()
+        citations = select_citation_hits(hits, limit=1, query=case.query) if hits else ()
         cited_identities = {hit.identity for hit in citations}
         relevant_returned += len(case.relevant_identities.intersection(cited_identities))
         cited_hits += len(citations)
         if case.filters:
             if not hits:
-                filter_case_scores.append(0.0)
+                filter_case_scores.append(1.0 if case.expect_no_answer else 0.0)
             else:
                 correct = sum(_hit_matches_filters(hit, case.filters) for hit in hits)
                 filter_case_scores.append(correct / len(hits))
     query_count = len(cases)
     return RetrievalMetrics(
         query_count=query_count,
-        recall_at_5=recall_sum / query_count,
-        mrr=reciprocal_rank_sum / query_count,
+        recall_at_5=recall_sum / answerable_count if answerable_count else 0.0,
+        mrr=reciprocal_rank_sum / answerable_count if answerable_count else 0.0,
         metadata_filter_accuracy=(
             sum(filter_case_scores) / len(filter_case_scores) if filter_case_scores else 1.0
         ),
         citation_precision=(relevant_returned / cited_hits if cited_hits else 0.0),
         returned_hits=returned_hits,
         cited_hits=cited_hits,
+        no_answer_accuracy=(
+            sum(no_answer_scores) / len(no_answer_scores) if no_answer_scores else 1.0
+        ),
+        history_isolation_accuracy=(
+            sum(history_isolation_scores) / len(history_isolation_scores)
+            if history_isolation_scores
+            else 1.0
+        ),
     )
 
 
@@ -576,6 +915,51 @@ def _configured_tokenizer(connection: sqlite3.Connection) -> Literal["jieba", "b
     if value is None or value[0] not in {"jieba", "bigram"}:
         raise RuntimeError("retrieval index has no valid tokenizer configuration")
     return "jieba" if value[0] == "jieba" else "bigram"
+
+
+def _validate_embedding_contract(
+    connection: sqlite3.Connection, provider: EmbeddingProvider
+) -> None:
+    try:
+        rows = connection.execute(
+            """
+            SELECT key, value FROM retrieval_config
+            WHERE key IN ('embedding_model', 'embedding_revision', 'embedding_dimension')
+            """
+        ).fetchall()
+    except sqlite3.OperationalError as exc:
+        raise RuntimeError("retrieval index is not initialized") from exc
+    configured = {str(key): str(value) for key, value in rows}
+    expected = {
+        "embedding_model": provider.model_id,
+        "embedding_revision": provider.revision,
+        "embedding_dimension": str(provider.dimension),
+    }
+    if configured != expected:
+        raise RuntimeError(
+            "dense index/provider contract mismatch; rebuild the optional retrieval index"
+        )
+
+
+def _normalized_vector(values: Sequence[float]) -> tuple[float, ...]:
+    vector = tuple(float(value) for value in values)
+    if not vector or any(not math.isfinite(value) for value in vector):
+        raise ValueError("embedding vectors must be finite and non-empty")
+    norm = math.sqrt(sum(value * value for value in vector))
+    if norm <= 0:
+        raise ValueError("embedding vectors must have a non-zero norm")
+    return tuple(value / norm for value in vector)
+
+
+def _pack_vector(values: Sequence[float]) -> bytes:
+    vector = _normalized_vector(values)
+    return struct.pack(f"<{len(vector)}f", *vector)
+
+
+def _unpack_vector(payload: bytes, dimension: int) -> tuple[float, ...]:
+    if dimension < 1 or len(payload) != dimension * 4:
+        raise RuntimeError("dense index contains an invalid vector payload")
+    return _normalized_vector(struct.unpack(f"<{dimension}f", payload))
 
 
 def _load_core_pages(

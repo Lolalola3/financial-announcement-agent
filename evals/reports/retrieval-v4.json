@@ -1,0 +1,40 @@
+{
+  "report_version": "retrieval_v4",
+  "tested_at": "2026-08-14T11:02:41.963082+00:00",
+  "strategy": "hybrid",
+  "query_set": "evals\\retrieval\\query_set_v2.json",
+  "query_set_sha256": "2fbf6818e93ee877e86397e4f1fddf71cc3a226e7ad273e736ce6277e4ffdb98",
+  "index_database": "data\\retrieval\\retrieval_v1.db",
+  "index_database_sha256": "de4ead8181698d41a8c4b0dcd2dd87539bd2bd5409b5cf798b282364944395fe",
+  "index_config": {
+    "embedding_dimension": "512",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "embedding_revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "includes_history": "0",
+    "tokenizer": "bigram"
+  },
+  "embedding_contract": {
+    "model": "BAAI/bge-small-zh-v1.5",
+    "revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "dimension": 512,
+    "device": "cpu",
+    "trust_remote_code": false
+  },
+  "confidence_policy": {
+    "minimum_lexical_token_coverage": 0.1,
+    "minimum_short_query_token_coverage": 0.6,
+    "hybrid_agreement": "lexical_rank<=2 and dense_rank<=4",
+    "dense_only_minimum_cosine": 0.8,
+    "numeric_anchor_citation_rerank": true,
+    "latest_view_default": true
+  },
+  "query_count": 20,
+  "recall_at_5": 1.0,
+  "mrr": 0.8657407407407408,
+  "metadata_filter_accuracy": 1.0,
+  "citation_precision": 0.8888888888888888,
+  "returned_hits": 69,
+  "cited_hits": 18,
+  "no_answer_accuracy": 1.0,
+  "history_isolation_accuracy": 1.0
+}

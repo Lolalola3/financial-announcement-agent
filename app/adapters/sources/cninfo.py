@@ -110,7 +110,7 @@ class CninfoQuery(BaseModel):
 class SourceAnnouncement(BaseModel):
     model_config = ConfigDict(frozen=True)
 
-    source: Literal["cninfo", "sse"] = "cninfo"
+    source: Literal["cninfo", "sse", "szse"] = "cninfo"
     source_announcement_id: str = Field(min_length=1)
     adjunct_url: str = Field(min_length=1)
     pdf_url: str
@@ -147,8 +147,8 @@ class SourcePage(BaseModel):
     records: tuple[SourceAnnouncement, ...]
     source_total: int | None
     raw_response: RawSourceResponse
-    requested_source: Literal["cninfo", "sse"] = "cninfo"
-    actual_source: Literal["cninfo", "sse"] = "cninfo"
+    requested_source: Literal["cninfo", "sse", "szse"] = "cninfo"
+    actual_source: Literal["cninfo", "sse", "szse"] = "cninfo"
     fallback_reason: None = None
     circuit_state: str
 
