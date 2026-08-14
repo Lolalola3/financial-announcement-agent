@@ -1,0 +1,561 @@
+version: rubric_v1
+status: implemented_offline_live_unvalidated
+purpose: research_triage_not_return_prediction
+default_model_target:
+  provider: deepseek
+  adapter_kind: openai-compatible
+  base_url: https://api.deepseek.com
+  chat_path: /chat/completions
+  model: Deepseek-v4-flash
+  validation_status: blocked_until_contract_suite
+
+scoring:
+  allowed_component_scores: [0, 25, 50, 75, 100]
+  importance_formula:
+    materiality: 0.45
+    certainty: 0.25
+    scope: 0.20
+    governance_relevance: 0.10
+  cross_category_comparability: coarse_triage_only
+  preferred_comparison: within_category
+  signed_score_enabled: false
+  direction_values: [positive, negative, neutral, mixed, uncertain]
+  target_dimensions: [earnings, orders, shareholder_return, ownership_risk]
+  impact_strength_values: [1, 2, 3, 4, 5]
+  impact_strength_rule:
+    source_component: materiality
+    mapping:
+      "0": 1
+      "25": 2
+      "50": 3
+      "75": 4
+      "100": 5
+    direction_independent: true
+    emit_only_when_score_status: eligible
+  minimum_score_coverage: 0.80
+  missing_value_policy: null_with_reason_never_zero
+  insufficient_data_policy: do_not_emit_official_importance
+
+quality:
+  version: quality_v1
+  component_range: [0.0, 1.0]
+  formula:
+    evidence_locatability: 0.30
+    schema_business_validation: 0.25
+    text_quality: 0.20
+    cross_field_consistency: 0.15
+    relevant_page_coverage: 0.10
+  manual_review_threshold: 0.70
+  interpretation: heuristic_quality_not_calibrated_probability
+  llm_self_report_used: false
+  components:
+    evidence_locatability:
+      calculation: locatable_present_applicable_group_weight_divided_by_present_applicable_group_weight
+      zero_denominator: 0.0
+    schema_business_validation:
+      mapping:
+        schema_valid_and_no_business_errors: 1.0
+        schema_valid_noncritical_business_warnings_only: 0.5
+        schema_invalid_or_any_critical_business_error: 0.0
+    text_quality:
+      calculation: usable_selected_relevant_pages_divided_by_selected_relevant_pages
+      usable_page_source: parser_config_versioned_quality_gate
+      zero_denominator: 0.0
+    cross_field_consistency:
+      mapping:
+        no_conflicts: 1.0
+        noncritical_conflicts_only: 0.5
+        any_critical_conflict: 0.0
+    relevant_page_coverage:
+      calculation: successfully_parsed_selected_relevant_pages_divided_by_identified_relevant_pages
+      identified_relevant_page_source: versioned_page_router
+      zero_denominator: 0.0
+  calculation_order:
+    - validate_schema_business_rules_and_evidence
+    - resolve_group_applicability_and_score_coverage
+    - calculate_raw_quality_components_and_weighted_sum
+    - apply_all_matching_hard_caps_using_minimum_cap
+    - resolve_action_by_precedence
+    - emit_importance_only_if_all_score_gates_pass
+  action_precedence: [terminal_failed, manual_review, insufficient_data, eligible]
+  hard_caps:
+    critical_evidence_not_locatable:
+      cap: 0.00
+      score_allowed: false
+      action: manual_review
+      trigger_error_codes: [EVIDENCE_NOT_LOCATABLE_CRITICAL]
+    critical_numeric_or_unit_conflict:
+      cap: 0.69
+      score_allowed: false
+      action: manual_review
+      trigger_error_codes: [NUMERIC_CONFLICT_CRITICAL, UNIT_CONFLICT_CRITICAL]
+    revision_conflict_affects_conclusion:
+      cap: 0.69
+      score_allowed: false
+      action: manual_review
+      trigger_error_codes: [REVISION_CONCLUSION_CONFLICT]
+    complex_table_low_confidence:
+      cap: 0.69
+      score_allowed: false
+      action: manual_review
+      trigger_error_codes: [COMPLEX_TABLE_LOW_CONFIDENCE]
+    relevant_pages_not_covered:
+      cap: 0.69
+      score_allowed: false
+      action: insufficient_data
+      trigger_error_codes: [RELEVANT_PAGE_OMITTED, RELEVANT_PAGE_PARSE_FAILED]
+    narrow_scope_boundary_or_control_change:
+      cap: 0.69
+      score_allowed: false
+      action: manual_review
+      trigger_error_codes: [CATEGORY_SCOPE_BOUNDARY_REVIEW]
+    parser_terminal_failure:
+      cap: 0.00
+      score_allowed: false
+      action: terminal_failed
+      trigger_error_codes: [PDF_ENCRYPTED_UNREADABLE, PDF_CORRUPT, PARSER_RESOURCE_LIMIT, PARSER_CRASH]
+  notes:
+    - OCR usage alone does not reduce quality; OCR result quality does.
+    - A hard cap is applied after the weighted quality formula.
+    - If multiple caps match, the final quality is the minimum cap and the action follows action_precedence.
+
+coverage:
+  version: coverage_v1
+  minimum_for_score: 0.80
+  counted_when:
+    - value_is_present
+    - evidence_is_locatable
+    - field_validation_passed
+  unknown_or_unclear_enum_counts_as_present: false
+  composite_leaf_policy: all_required_leaves_must_pass_unless_group_uses_one_of
+  empty_collection_policy: counts_as_present_only_with_explicit_source_statement_and_locatable_evidence
+  missing_reason_values:
+    - source_missing
+    - parser_missing
+    - model_missing
+    - ambiguous
+    - out_of_scope
+    - not_applicable
+  not_applicable_policy:
+    exclude_group_from_denominator_only_when: versioned_applicability_rule_evaluates_false
+    model_supplied_not_applicable_alone_is_sufficient: false
+  group_modes:
+    all: every_listed_field_must_pass_counted_when
+    one_of: first_declared_fully_satisfied_alternative_is_used
+  rule: achieved_applicable_group_weight_divided_by_total_applicable_group_weight
+  zero_denominator: 0.0
+
+common_component_semantics:
+  materiality: magnitude_of_core_economic_or_ownership_change_for_the_category
+  certainty: observable_progress_from_intention_to_effective_or_completed
+  scope: breadth_across_periods_entities_operations_or_rights
+  governance_relevance: observable_threshold_related_party_control_regulatory_or_disclosure_significance
+
+categories:
+  earnings_forecast:
+    label: 业绩预告
+    depth: deep
+    target_dimension: earnings
+    required_for_score:
+      group_weights_sum: 1.00
+      critical_group_ids: [period, primary_metric, forecast_signal]
+      groups:
+        period:
+          weight: 0.15
+          mode: all
+          fields: [period]
+        primary_metric:
+          weight: 0.15
+          mode: all
+          fields: [primary_metric]
+        forecast_signal:
+          weight: 0.45
+          mode: one_of
+          alternatives:
+            - id: monetary_interval
+              fields: [forecast_lower, forecast_upper, currency_unit]
+            - id: yoy_interval
+              fields: [yoy_lower, yoy_upper]
+            - id: supported_change_state
+              fields: [change_state]
+              allowed_values: [increase, decrease, turn_to_profit, first_loss, turn_to_loss, loss_reduction, continued_loss, mixed]
+        change_reason:
+          weight: 0.15
+          mode: all
+          fields: [change_reason]
+        accounting_status:
+          weight: 0.10
+          mode: all
+          fields: [accounting_status]
+    gates:
+      - primary_metric_must_be_identified
+      - numeric_bounds_or_supported_change_state_required
+      - critical_values_require_locatable_evidence
+      - small_base_guard_must_pass_for_percentage_bins
+    small_base_guard:
+      disable_percentage_bins_when:
+        - source_explicitly_says_small_base
+        - prior_period_denominator_is_zero_or_negative
+        - yoy_interval_crosses_zero
+        - reported_yoy_cannot_be_reconciled_with_profit_interval
+        - key_metrics_have_conflicting_directions
+      fallback: supported_change_state_rule_or_manual_review
+      reason_codes:
+        - SMALL_BASE_SOURCE_DISCLOSED
+        - NON_POSITIVE_DENOMINATOR
+        - YOY_INTERVAL_CROSSES_ZERO
+        - YOY_RECONCILIATION_FAILED
+        - CORE_METRIC_DIRECTION_CONFLICT
+    components:
+      materiality:
+        anchors:
+          "0": "Primary valid absolute YoY change is below 10%, with no supported reversal state."
+          "25": "Primary valid absolute YoY change is 10% to below 30%."
+          "50": "Primary valid absolute YoY change is 30% to below 50%, or a supported moderate loss-reduction state."
+          "75": "Primary valid absolute YoY change is 50% to below 100%, or a supported large loss-reduction/continuing-loss change."
+          "100": "Primary valid absolute YoY change is at least 100%, or a supported loss-to-profit/profit-to-loss/first-loss state, provided the small-base guard does not invalidate percentage use."
+        primary_metric_order:
+          - attributable_net_profit
+          - net_profit_after_non_recurring_items
+          - operating_revenue
+        interval_policy: report_lower_upper_and_sensitivity
+      certainty:
+        anchors:
+          "0": "Purely qualitative outlook without period, metric, numeric range, or verifiable basis."
+          "25": "Preliminary qualitative or very wide estimate with major unresolved assumptions."
+          "50": "Formal forecast with period, metric, numeric interval and stated reasons, but unaudited and relatively wide."
+          "75": "Formal forecast with a narrow/reconciled interval, explicit accounting basis, and no critical validation conflict."
+          "100": "Official performance flash or reviewed/determined result included in scope; values are no longer merely a management forecast."
+      scope:
+        anchors:
+          "0": "Change is immaterial to issuer-level operations or applies only to an isolated non-core item."
+          "25": "One metric or one minor subsidiary/segment for a short reporting period."
+          "50": "Issuer-level result for one interim reporting period."
+          "75": "Annual or multi-metric issuer-level result affecting core operations."
+          "100": "Company-wide survival, continuity, listing-status, or multiple-period impact supported by the announcement."
+      governance_relevance:
+        anchors:
+          "0": "No observable governance, accounting, correction, or regulatory relevance."
+          "25": "Routine forecast disclosure with no special governance event."
+          "50": "Material non-recurring items, estimation uncertainty, or accounting-policy dependence is explicitly disclosed."
+          "75": "Correction, auditor concern, significant accounting judgment, or repeated forecast change affects interpretation."
+          "100": "Regulatory warning, listing-status risk, major misstatement/correction, fraud allegation, or control/governance event is explicitly evidenced."
+    direction_rules:
+      - loss_to_profit_may_be_positive_if_supported
+      - profit_to_loss_may_be_negative_if_supported
+      - conflicting_core_metrics_are_mixed_or_uncertain
+      - no_consensus_or_prior_guidance_means_no_outperformance_claim
+
+  major_contract:
+    label: 重大合同
+    depth: deep
+    target_dimension: orders
+    required_for_score:
+      group_weights_sum: 1.00
+      critical_group_ids: [issuer_role, contract_identity, materiality_signal, certainty]
+      groups:
+        issuer_role:
+          weight: 0.10
+          mode: all
+          fields: [issuer_role]
+        contract_identity:
+          weight: 0.20
+          mode: all
+          fields: [counterparty, subject]
+        materiality_signal:
+          weight: 0.30
+          mode: one_of
+          alternatives:
+            - id: announcement_disclosed_revenue_ratio
+              fields: [revenue_ratio]
+            - id: absolute_amount
+              fields: [amount, currency]
+        certainty:
+          weight: 0.20
+          mode: all
+          fields: [binding_status, effective_conditions]
+        term:
+          weight: 0.10
+          mode: all
+          fields: [term]
+        related_party:
+          weight: 0.10
+          mode: all
+          fields: [related_party]
+    gates:
+      - issuer_role_required_for_direction
+      - amount_or_revenue_ratio_required_for_materiality
+      - critical_values_require_locatable_evidence
+      - foreign_currency_without_sourced_fx_cannot_use_absolute_cny_bins
+    materiality_bases:
+      revenue_ratio:
+        comparability: preferred
+        anchors:
+          "0": "Announcement-disclosed contract/revenue ratio is below 5%."
+          "25": "Ratio is 5% to below 10%."
+          "50": "Ratio is 10% to below 20%."
+          "75": "Ratio is 20% to below 50%."
+          "100": "Ratio is at least 50%."
+      absolute_amount_fallback:
+        comparability: low_not_company_size_adjusted
+        maximum_component_score: 75
+        currency: CNY
+        anchors:
+          "0": "Amount is below CNY 10 million."
+          "25": "Amount is CNY 10 million to below CNY 50 million."
+          "50": "Amount is CNY 50 million to below CNY 200 million."
+          "75": "Amount is at least CNY 200 million."
+          "100": "Not assignable under the absolute fallback; score is capped at 75."
+        missing_policy: if_amount_and_ratio_missing_then_insufficient_data
+    components:
+      materiality:
+        anchors:
+          "0": "Preferred ratio below 5%, or absolute fallback below CNY 10 million."
+          "25": "Preferred ratio 5% to below 10%, or absolute fallback CNY 10-50 million."
+          "50": "Preferred ratio 10% to below 20%, or absolute fallback CNY 50-200 million."
+          "75": "Preferred ratio 20% to below 50%, or absolute fallback at least CNY 200 million."
+          "100": "Preferred announcement-disclosed ratio is at least 50%; absolute fallback cannot reach this anchor."
+      certainty:
+        anchors:
+          "0": "Rumor, proposal, or non-binding statement without identifiable obligations."
+          "25": "Letter of intent/framework agreement; price, quantity, or binding obligations remain materially open."
+          "50": "Contract signed but subject to material conditions precedent, approvals, financing, or uncertain purchase quantities."
+          "75": "Contract is effective and executing, with identifiable obligations and no unresolved critical condition."
+          "100": "Performance/delivery/payment is substantially completed and evidenced."
+      scope:
+        anchors:
+          "0": "Isolated non-core purchase/service with negligible operational coverage."
+          "25": "One subsidiary/site, short term, or narrowly scoped obligation."
+          "50": "Issuer or core subsidiary contract covering a meaningful project/period."
+          "75": "Multi-year, multi-site, multiple products, or core business capacity/order coverage."
+          "100": "Company-wide strategic transformation, dominant customer/order dependence, or survival-level obligation is explicitly evidenced."
+      governance_relevance:
+        anchors:
+          "0": "No related-party, guarantee, control, disclosure-threshold, or material uncertainty feature."
+          "25": "Routine board-authorized commercial contract."
+          "50": "Explicit performance uncertainty, concentration, penalty, guarantee, or material approval requirement."
+          "75": "Related-party transaction, major guarantee/financing linkage, or significant disclosure threshold is evidenced."
+          "100": "Control conflict, severe related-party concern, regulatory issue, or contract default/termination with major governance consequences is evidenced."
+    direction_rules:
+      - seller_effective_and_supported_contribution_may_be_conditionally_positive
+      - buyer_cost_obligation_is_not_automatically_positive
+      - framework_or_unknown_amount_is_mixed_or_uncertain
+      - related_party_or_execution_risk_may_make_direction_mixed
+      - title_major_contract_never_determines_direction
+
+  dividend_distribution:
+    label: 分红送转
+    depth: narrow
+    target_dimension: shareholder_return
+    required_for_score:
+      group_weights_sum: 1.00
+      critical_group_ids: [distribution_context, distribution_action, stage]
+      groups:
+        distribution_context:
+          weight: 0.15
+          mode: all
+          fields: [record_year, base_shares]
+        distribution_action:
+          weight: 0.40
+          mode: one_of
+          alternatives:
+            - id: cash
+              fields: [cash_per_10]
+            - id: bonus
+              fields: [bonus_per_10]
+            - id: conversion
+              fields: [conversion_per_10]
+        stage:
+          weight: 0.25
+          mode: all
+          fields: [stage]
+        key_dates:
+          weight: 0.10
+          mode: all
+          fields: [key_dates]
+          applicable_when:
+            field: stage
+            operator: in
+            values: [implementation_announced, completed]
+        tax_note:
+          weight: 0.10
+          mode: all
+          fields: [tax_note]
+          applicable_when:
+            field: cash_per_10
+            operator: greater_than
+            value: "0"
+    gates:
+      - at_least_one_distribution_component_required
+      - stage_required
+      - critical_values_require_locatable_evidence
+    comparability: low_without_price_or_history
+    materiality_basis: per_share_absolute_distribution_action_not_dividend_yield
+    components:
+      materiality:
+        anchors:
+          "0": "Cash per 10 shares is below CNY 0.5 and no material bonus/conversion action is present."
+          "25": "Cash per 10 shares is CNY 0.5 to below CNY 2; bonus/conversion is displayed separately."
+          "50": "Cash per 10 shares is CNY 2 to below CNY 5; bonus/conversion is displayed separately."
+          "75": "Cash per 10 shares is CNY 5 to below CNY 10; bonus/conversion is displayed separately."
+          "100": "Cash per 10 shares is at least CNY 10; this still does not imply high dividend yield."
+      certainty:
+        anchors:
+          "0": "Unverified discussion or incomplete proposal without a formal stage."
+          "25": "Board proposal/pre-plan not yet approved by shareholders."
+          "50": "Shareholder meeting approved, but implementation dates/details are not complete."
+          "75": "Formal implementation announcement with record/ex/payment arrangements."
+          "100": "Distribution is completed or completion is explicitly evidenced."
+      scope:
+        anchors:
+          "0": "No identifiable eligible share base or action scope."
+          "25": "Restricted/special distribution affecting a narrow class or small base."
+          "50": "Standard issuer-wide distribution for one reporting year."
+          "75": "Issuer-wide combined cash and share/capitalization action with clear base and dates."
+          "100": "Issuer-wide distribution applies to all eligible shares with a fully specified base and dates, and combines multiple disclosed distribution components."
+      governance_relevance:
+        anchors:
+          "0": "No observable approval, correction, tax, or rights-allocation issue."
+          "25": "Routine board proposal with standard disclosure."
+          "50": "Shareholder approval, special tax treatment, or material base adjustment affects implementation."
+          "75": "Material correction/change, differential rights, major shareholder commitment, or implementation uncertainty is evidenced."
+          "100": "Regulatory dispute, rights conflict, control-linked arrangement, or major cancellation/reversal is explicitly evidenced."
+    direction_rules:
+      - cash_distribution_is_shareholder_return_action_not_earnings_growth
+      - bonus_or_conversion_is_not_automatic_value_creation
+      - no_price_means_no_dividend_yield_claim
+      - no_history_means_no_increase_or_decrease_claim
+
+  ownership_change:
+    label: 股权变动
+    depth: narrow
+    target_dimension: ownership_risk
+    in_scope_subtypes:
+      - shareholder_increase
+      - shareholder_decrease
+      - agreement_transfer
+      - disclosed_equity_ratio_change
+    out_of_scope_subtypes:
+      - pledge
+      - repurchase
+      - full_control_change_analysis
+      - employee_share_plan
+      - complex_restructuring
+    required_for_score:
+      group_weights_sum: 1.00
+      critical_group_ids: [holder_identity, action, ownership_magnitude, completion_status]
+      groups:
+        holder_identity:
+          weight: 0.20
+          mode: all
+          fields: [holder, holder_role]
+        action:
+          weight: 0.10
+          mode: all
+          fields: [action]
+        ownership_magnitude:
+          weight: 0.30
+          mode: one_of
+          alternatives:
+            - id: before_after_ratio
+              fields: [ratio_before, ratio_after]
+            - id: disclosed_change_ratio
+              fields: [change_ratio]
+        method:
+          weight: 0.10
+          mode: all
+          fields: [method]
+        price_or_range:
+          weight: 0.05
+          mode: all
+          fields: [price_or_range]
+        completion_status:
+          weight: 0.15
+          mode: all
+          fields: [completion_status]
+        threshold_crossing:
+          weight: 0.10
+          mode: all
+          fields: [threshold_crossing]
+    gates:
+      - subtype_must_be_in_scope
+      - holder_and_action_required
+      - supported_ratio_change_required_for_score
+      - shares_only_record_is_extractable_but_insufficient_data_for_score
+      - critical_values_require_locatable_evidence
+    category_review_triggers:
+      - id: potential_control_change_requires_specialist_review
+        when:
+          field: threshold_crossing
+          operator: equals
+          value: control_change_possible
+        emit_error_code: CATEGORY_SCOPE_BOUNDARY_REVIEW
+        quality_cap: 0.69
+        score_allowed: false
+        action: manual_review
+    components:
+      materiality:
+        anchors:
+          "0": "Absolute disclosed ownership change is below 0.5 percentage points."
+          "25": "Change is 0.5 to below 1 percentage point."
+          "50": "Change is 1 to below 3 percentage points."
+          "75": "Change is 3 to below 5 percentage points."
+          "100": "Change is at least 5 percentage points or explicitly crosses a 5% disclosure threshold; control-change implications remain a separate review flag."
+      certainty:
+        anchors:
+          "0": "Rumor or unsupported intention without a formal plan."
+          "25": "Formal plan/pre-disclosure; execution has not begun."
+          "50": "Implementation is in progress or partially completed."
+          "75": "Transaction/holding change is completed with before/after values."
+          "100": "Registration/settlement and final rights position are explicitly confirmed by authoritative disclosure."
+      scope:
+        anchors:
+          "0": "Minor holder or de minimis rights change with no issuer-level scope."
+          "25": "Non-controlling holder and narrow change."
+          "50": "Major shareholder, director/executive, or a meaningful equity block is affected."
+          "75": "Multiple major holders, concert parties, or a material voting-right block is affected."
+          "100": "Issuer control, largest-shareholder position, or company-wide voting structure may change; full control analysis is out of scope and requires review."
+      governance_relevance:
+        anchors:
+          "0": "No threshold, insider, control, regulatory, or disclosure-timing relevance."
+          "25": "Routine compliant holding-change disclosure."
+          "50": "Director/executive or major shareholder involvement, lock-up, method, or timing deserves review."
+          "75": "5% threshold, concert-party relationship, voting-right delegation, or disclosure correction is evidenced."
+          "100": "Potential control change, regulatory breach, disputed ownership, or major disclosure failure is explicitly evidenced."
+    direction_rules:
+      - increase_is_not_automatically_positive
+      - decrease_is_not_automatically_negative
+      - ratios_and_thresholds_drive_materiality_not_direction
+      - direction_requires_supported_dilution_control_funding_or_rights_effect
+      - otherwise_direction_is_uncertain_or_mixed
+
+summary_policy:
+  core_generation: deterministic_from_validated_fields
+  sentence_requires_field_or_evidence_ids: true
+  llm_polish_optional: true
+  unsupported_numbers_entities_or_causal_claims:
+    action: remove_or_manual_review
+
+benchmark_policy:
+  outperformance_term: 超预期
+  allowed_only_when:
+    - benchmark_source_present
+    - benchmark_as_of_present
+    - benchmark_as_of_not_after_publish_at
+    - comparison_method_versioned
+  otherwise:
+    action: refuse_or_rephrase
+    allowed_phrasing:
+      - 同比增长
+      - 同比下降
+      - 扭亏
+      - 首亏
+      - 续亏
+      - 减亏
+
+repair_policy:
+  maximum_attempts: 1
+  scope: failed_fields_only
+  verified_fields_immutable: true
+  before_after_diff_required: true
+  second_failure_action: manual_review

@@ -1,0 +1,3416 @@
+{
+  "experiment_id": "dev-ab-v7",
+  "dev_pairs": [
+    {
+      "dataset": "dev",
+      "record_id": "1225436137",
+      "baseline_provider_call_id": "96ceaa93-4c17-4f9b-803f-c55879033b4d",
+      "candidate_provider_call_id": "220a951a-c351-4302-a3e0-349e6bb74075",
+      "logical_input_hash": "738a0fb2fd5f9f9557d2584564e91aa3f916eedc5302a3d3872480f0f5fc2eb7",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225085879",
+      "baseline_provider_call_id": "a8883d4a-688d-4bb1-b683-5b59cbb9c8f4",
+      "candidate_provider_call_id": "3d98ddc6-5ba7-4bf6-91a1-ac7e05c5516a",
+      "logical_input_hash": "768aa079259dae39ed9f9aea05855c214b47b41df7d665414193491ebea4ef19",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.022222222222222254,
+        "key_field_recall": -0.33333333333333337,
+        "key_field_f1": -0.2063492063492064,
+        "numeric_accuracy": -0.5,
+        "evidence_support_rate": 0.1298701298701298,
+        "unsupported_fact_claim_rate": -0.125
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225447799",
+      "baseline_provider_call_id": "e8d8af61-629f-4209-bd9b-af3cef88b456",
+      "candidate_provider_call_id": "fa41a0cf-3583-4450-82e3-af8e42bbe4b9",
+      "logical_input_hash": "d200d773762b42d315b98327c0eade7aec40df5588093e9e9aba45423dedeca2",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225109053",
+      "baseline_provider_call_id": "021f2d7a-9e98-477f-b762-df58699943a7",
+      "candidate_provider_call_id": "f57ff84e-6673-4bd6-8b51-9e8d6c880b05",
+      "logical_input_hash": "2b3d14f6f9f644cbe18861384859052b3550560d1f9d9c3c6466f87897675020",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225445316",
+      "baseline_provider_call_id": "a8d71333-6e3d-4f39-aab2-6dfbb717388b",
+      "candidate_provider_call_id": "8a3beadb-dd25-44c9-87ae-c167648068fa",
+      "logical_input_hash": "16f7f3faf4d4d4ad78e2cb3f912ce7dd46f0c45274ff5f0278f6719bf98fcf9d",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.09090909090909094,
+        "unsupported_fact_claim_rate": -0.16666666666666666
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225385228",
+      "baseline_provider_call_id": "c8ea7b41-85e5-47c4-8259-29c05c82a58d",
+      "candidate_provider_call_id": "e79283f0-f3f7-4975-97d4-b2e199b7d6be",
+      "logical_input_hash": "c0e3ea1a3fffbcf293ebb8f5fecba8b49af26e2f54c68215e1d1ea474b0aa783",
+      "delta": {
+        "schema_valid": -1.0,
+        "classification_correct": 0.0,
+        "key_field_precision": -1.0,
+        "key_field_recall": -1.0,
+        "key_field_f1": -1.0,
+        "numeric_accuracy": -1.0,
+        "evidence_support_rate": -0.4444444444444444,
+        "unsupported_fact_claim_rate": -0.6
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225429232",
+      "baseline_provider_call_id": "c536de9f-1b0a-46fc-85f1-e8cff3237588",
+      "candidate_provider_call_id": "9a52864b-7cbd-44a3-bb42-82987140a306",
+      "logical_input_hash": "ed5d0cbab085b59d2cddaa6ae2ef056c612db6d6a7c85dc841ec51836bc0c0fb",
+      "delta": {
+        "schema_valid": -1.0,
+        "classification_correct": 0.0,
+        "key_field_precision": -0.875,
+        "key_field_recall": -1.0,
+        "key_field_f1": -0.9333333333333333,
+        "numeric_accuracy": -1.0,
+        "evidence_support_rate": -0.7777777777777778,
+        "unsupported_fact_claim_rate": -0.2
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225434474",
+      "baseline_provider_call_id": "1a4963dc-2515-4622-bc76-b1eaf892469f",
+      "candidate_provider_call_id": "7a77b1a0-9dfc-4b21-bb28-31ca891617a0",
+      "logical_input_hash": "0b751bd03003fbd64f1ec185504dd2855e2058b293890f02398508f1aae9d0e7",
+      "delta": {
+        "schema_valid": -1.0,
+        "classification_correct": 0.0,
+        "key_field_precision": -0.5714285714285714,
+        "key_field_recall": -0.5714285714285714,
+        "key_field_f1": -0.5714285714285714,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": -0.42857142857142855,
+        "unsupported_fact_claim_rate": -0.625
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225464367",
+      "baseline_provider_call_id": "9908dc7c-4006-480e-bce7-c11408bc6b2e",
+      "candidate_provider_call_id": "dcd32e62-8ca5-4e0f-b39d-e9a40a8ca1f6",
+      "logical_input_hash": "d856e428bc65a7a3a847ce5012fdc0e8d66895c34af312b7237fbf8daab54a5f",
+      "delta": {
+        "schema_valid": -1.0,
+        "classification_correct": 0.0,
+        "key_field_precision": -0.7777777777777778,
+        "key_field_recall": -0.7777777777777778,
+        "key_field_f1": -0.7777777777777778,
+        "numeric_accuracy": -1.0,
+        "evidence_support_rate": -0.4444444444444444,
+        "unsupported_fact_claim_rate": -0.6
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225360606",
+      "baseline_provider_call_id": "8c8b5473-924c-4bf6-95d4-af9c2ed9002c",
+      "candidate_provider_call_id": "17568f64-a14e-4e6c-a8c3-d6af7e88956e",
+      "logical_input_hash": "aae1626e9ea977894f01ad1c64baf25b6df647dd661498fa82a8e7194806da5c",
+      "delta": {
+        "schema_valid": -1.0,
+        "classification_correct": 0.0,
+        "key_field_precision": -0.7,
+        "key_field_recall": -0.7777777777777778,
+        "key_field_f1": -0.7368421052631577,
+        "numeric_accuracy": -1.0,
+        "evidence_support_rate": -0.6363636363636364,
+        "unsupported_fact_claim_rate": -0.4166666666666667
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225460462",
+      "baseline_provider_call_id": "b1bca678-e608-446d-8c15-16a93226f8e2",
+      "candidate_provider_call_id": "5913be6e-6983-4925-8c1b-68eb2f615086",
+      "logical_input_hash": "c408b1ebe8997965f0dc7eae3d246e86256d33a53455146c60fc6815a5c63294",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225413519",
+      "baseline_provider_call_id": "8ff6051e-ed7a-40ab-8882-2b56cba48285",
+      "candidate_provider_call_id": "a2df143c-a4eb-440c-9edc-b0e462073bb9",
+      "logical_input_hash": "76706ee65d9159c7849a9ddd261ca836803c85641479cce31da1dc451eb3abf6",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225466777",
+      "baseline_provider_call_id": "3715208f-347b-4100-919c-c24dd5d365f4",
+      "candidate_provider_call_id": "1cab8a08-30fd-45c5-803a-32f71a7f17db",
+      "logical_input_hash": "61b4862d90063bc619ae174f7d2829462603eb9686c2c9b131412cf5c5880a8a",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": -0.125,
+        "unsupported_fact_claim_rate": 0.11111111111111116
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225465283",
+      "baseline_provider_call_id": "37860777-d2d0-40c3-8a98-2c668d949814",
+      "candidate_provider_call_id": "92da59fc-0bb1-4118-acb1-b47624b13198",
+      "logical_input_hash": "3d7a546d115ae9d1d9d3a2cae6d595d380f653268e4558e02ce63cfe0f2f1510",
+      "delta": {
+        "schema_valid": -1.0,
+        "classification_correct": 0.0,
+        "key_field_precision": -0.875,
+        "key_field_recall": -0.7,
+        "key_field_f1": -0.7777777777777777,
+        "numeric_accuracy": -0.5,
+        "evidence_support_rate": -0.8888888888888888,
+        "unsupported_fact_claim_rate": -0.2
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225463845",
+      "baseline_provider_call_id": "43411397-30c5-4bf2-92c8-83749fab6611",
+      "candidate_provider_call_id": "12f44a71-25ad-46fc-8585-5bf4068d310d",
+      "logical_input_hash": "da98cf5739fda8ad8637655cc6744f0e760e72f4af91178df1399de5325fed73",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.16666666666666674,
+        "unsupported_fact_claim_rate": -0.2857142857142857
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225463946",
+      "baseline_provider_call_id": "f50f9509-6763-4ef7-a5bc-5abf025c3a80",
+      "candidate_provider_call_id": "0961dd5b-9f7a-45b0-acd2-67f9b1df8786",
+      "logical_input_hash": "8bc72e9ff0064c7d124b834a1435468064c3efbb9bb4e3333cd7c9bb8ace84cb",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": -0.08333333333333337,
+        "key_field_recall": 0.0,
+        "key_field_f1": -0.044117647058823484,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": -0.06666666666666665,
+        "unsupported_fact_claim_rate": 0.05454545454545451
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225468698",
+      "baseline_provider_call_id": "537aa296-a152-4897-8284-6d4ecc096b4f",
+      "candidate_provider_call_id": "331d76c1-8875-48e0-b633-1dfe92ea9516",
+      "logical_input_hash": "1464806a28df406140cfcec026c901ca5ce01feb6ecc7d326eb590c6ad479aab",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225469880",
+      "baseline_provider_call_id": "9b21614d-0ea8-42ef-857f-86bc55acdec0",
+      "candidate_provider_call_id": "4b8d5603-9939-4e8c-bbce-9cd2a5d48d07",
+      "logical_input_hash": "92bdbacdf3c17c4624ab4a03550ab65677d392875ab05fcec88583e1121382db",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225469193",
+      "baseline_provider_call_id": "f2153b02-36eb-479a-a483-56f34ffeb38e",
+      "candidate_provider_call_id": "f9d0666e-7189-4a76-b917-836310f52465",
+      "logical_input_hash": "668a003448ab62179422d4169e1efd932314f2b9ea39feb34ad2cb85305b15b8",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      }
+    },
+    {
+      "dataset": "dev",
+      "record_id": "1225469126",
+      "baseline_provider_call_id": "541e0534-3d95-4025-8c49-6341c4f702a6",
+      "candidate_provider_call_id": "b3f8584f-c478-49cf-9f53-d20d9e25f87f",
+      "logical_input_hash": "49507850a72ebcbdf92ea20d237905a6f35a33dff2a8793fcaba5fc821cfadd1",
+      "delta": {
+        "schema_valid": 0.0,
+        "classification_correct": 0.0,
+        "key_field_precision": 0.04166666666666663,
+        "key_field_recall": 0.2222222222222222,
+        "key_field_f1": 0.1568627450980392,
+        "numeric_accuracy": 0.6666666666666666,
+        "evidence_support_rate": -0.12698412698412698,
+        "unsupported_fact_claim_rate": 0.09999999999999998
+      }
+    }
+  ],
+  "challenge_pairs": [],
+  "dev_mean_delta": {
+    "schema_valid": -0.3,
+    "classification_correct": 0.0,
+    "key_field_precision": -0.2409325396825397,
+    "key_field_recall": -0.2469047619047619,
+    "key_field_f1": -0.24453818369453045,
+    "numeric_accuracy": -0.21666666666666665,
+    "evidence_support_rate": -0.17758477633477632,
+    "unsupported_fact_claim_rate": -0.14766955266955267
+  },
+  "challenge_mean_delta": null,
+  "cost": {
+    "baseline": {
+      "calls": 34,
+      "repairs": 14,
+      "input_tokens": 90245,
+      "output_tokens": 21840,
+      "latency_ms": 122145
+    },
+    "candidate": {
+      "calls": 55,
+      "repairs": 15,
+      "input_tokens": 143315,
+      "output_tokens": 33326,
+      "latency_ms": 247382
+    },
+    "delta_candidate_minus_baseline": {
+      "calls": 21,
+      "repairs": 1,
+      "input_tokens": 53070,
+      "output_tokens": 11486,
+      "latency_ms": 125237
+    }
+  },
+  "rescore_only": true,
+  "provider_calls_added": 0,
+  "source_report": "evals\\experiments\\dev-ab-v7-20260813-r4\\report.json",
+  "source_report_sha256": "21400130c049bbf32c415f57cd89aa18a448b1fe2b638a354fa511900eb940fe",
+  "correction": "per-record metrics replace aggregate arm metrics copied into observations",
+  "source_usage": {
+    "calls": 89,
+    "input_tokens": 233560,
+    "output_tokens": 55166,
+    "stopped": false,
+    "stop_reasons": []
+  },
+  "arm_quality": {
+    "A": {
+      "report_version": "ai_prelabel_quality_v1",
+      "reference_standard": "AI预标注评测集",
+      "split": "dev",
+      "record_count": 20,
+      "run": {
+        "run_id": "0fa3527f-cafb-44c1-88a9-c428dcc07a5b",
+        "provider": "deepseek",
+        "model_id": "deepseek-v4-flash",
+        "tested_at": "2026-08-12T16:35:56.648473Z",
+        "run_mode": "live",
+        "prompt_version": "extract.evidence.v6",
+        "system_prompt_hash": "9ffcb31ba1c7cecfa72b22137bebf408095f8da760027e60b94d0e99baf88d5e",
+        "schema_version": "extraction.v1",
+        "schema_hash": "7890b64175e88e0430fbbce400a6172e8eb28893e7469977c93ba5018d09b2fa",
+        "rubric_version": "rubric_v1",
+        "rubric_hash": "f36dcc075bb9162f47a2bba1a586508ea64afcbb64f4f3b5edcd6fd8b543a4d3",
+        "dataset_version": "ai-prelabel-v1"
+      },
+      "schema_valid": {
+        "successes": 20,
+        "total": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "classification_macro_f1": 1.0,
+      "classification_by_class": {
+        "earnings_forecast": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "major_contract": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "dividend_distribution": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "ownership_change": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        }
+      },
+      "abstention": {
+        "successes": 0,
+        "total": 20,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "key_fields": {
+        "micro": {
+          "tp": 138,
+          "fp": 24,
+          "fn": 34,
+          "precision": 0.8518518518518519,
+          "recall": 0.8023255813953488,
+          "f1": 0.8263473053892216,
+          "precision_wilson_95": [
+            0.7890239989405776,
+            0.8983795056514525
+          ],
+          "recall_wilson_95": [
+            0.7364891478901504,
+            0.8549527151237876
+          ]
+        },
+        "macro_precision": 0.8119047619047619,
+        "macro_recall": 0.7619047619047621,
+        "macro_f1": 0.7657407407407409
+      },
+      "key_fields_by_class": {
+        "earnings_forecast": {
+          "micro": {
+            "tp": 41,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.9534883720930233,
+            "recall": 0.9111111111111111,
+            "f1": 0.9318181818181819,
+            "precision_wilson_95": [
+              0.8454450199593603,
+              0.9871507399056197
+            ],
+            "recall_wilson_95": [
+              0.7926642466571064,
+              0.9648888832736299
+            ]
+          },
+          "macro_precision": 0.9534883720930233,
+          "macro_recall": 0.9111111111111111,
+          "macro_f1": 0.9318181818181819
+        },
+        "major_contract": {
+          "micro": {
+            "tp": 33,
+            "fp": 9,
+            "fn": 7,
+            "precision": 0.7857142857142857,
+            "recall": 0.825,
+            "f1": 0.8048780487804876,
+            "precision_wilson_95": [
+              0.6406015468367708,
+              0.8829420012399697
+            ],
+            "recall_wilson_95": [
+              0.6805000966821229,
+              0.9125458625396408
+            ]
+          },
+          "macro_precision": 0.7857142857142857,
+          "macro_recall": 0.825,
+          "macro_f1": 0.8048780487804876
+        },
+        "dividend_distribution": {
+          "micro": {
+            "tp": 30,
+            "fp": 4,
+            "fn": 13,
+            "precision": 0.8823529411764706,
+            "recall": 0.6976744186046512,
+            "f1": 0.7792207792207793,
+            "precision_wilson_95": [
+              0.7337915722962817,
+              0.9532855333511766
+            ],
+            "recall_wilson_95": [
+              0.5489463582227039,
+              0.8139799986415182
+            ]
+          },
+          "macro_precision": 0.8823529411764706,
+          "macro_recall": 0.6976744186046512,
+          "macro_f1": 0.7792207792207793
+        },
+        "ownership_change": {
+          "micro": {
+            "tp": 34,
+            "fp": 9,
+            "fn": 10,
+            "precision": 0.7906976744186046,
+            "recall": 0.7727272727272727,
+            "f1": 0.7816091954022988,
+            "precision_wilson_95": [
+              0.6479435728926356,
+              0.885771657790044
+            ],
+            "recall_wilson_95": [
+              0.6300764193536367,
+              0.8715805240508284
+            ]
+          },
+          "macro_precision": 0.7906976744186046,
+          "macro_recall": 0.7727272727272727,
+          "macro_f1": 0.7816091954022988
+        }
+      },
+      "per_field": {
+        "/payload/action": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/amount": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "/payload/base_shares": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8000000000000002,
+          "precision_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/binding_status": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6,
+          "precision_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ],
+          "recall_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "/payload/bonus_per_10": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "precision_wilson_95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.04558726080970055,
+            0.6993581574175981
+          ]
+        },
+        "/payload/cash_per_10": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/change_ratio": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999,
+          "precision_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "/payload/change_reason": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999,
+          "precision_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "/payload/change_state": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/completion_status": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/conversion_per_10": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.33333333333333337,
+          "precision_wilson_95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.03622410863243014,
+            0.6244653702374747
+          ]
+        },
+        "/payload/counterparty": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8000000000000002,
+          "precision_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/currency": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "/payload/currency_unit": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/effective_conditions": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": [
+            0.0,
+            0.4898908364545973
+          ],
+          "recall_wilson_95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "/payload/forecast_lower": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/forecast_upper": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/holder": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/holder_role": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8000000000000002,
+          "precision_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/issuer_role": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/key_dates/ex_date": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "/payload/key_dates/payment_date": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "/payload/key_dates/record_date": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "/payload/method": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/period": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/price_or_range/currency": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "precision_wilson_95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ],
+          "recall_wilson_95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "/payload/price_or_range/lower": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "recall_wilson_95": null
+        },
+        "/payload/price_or_range/upper": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "recall_wilson_95": null
+        },
+        "/payload/primary_metric": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/ratio_after": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "precision_wilson_95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ],
+          "recall_wilson_95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        "/payload/ratio_before": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "precision_wilson_95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ],
+          "recall_wilson_95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        "/payload/record_year": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6,
+          "precision_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ],
+          "recall_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "/payload/related_party": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "/payload/revenue_ratio": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "precision_wilson_95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ],
+          "recall_wilson_95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "/payload/shares": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666665,
+          "precision_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ],
+          "recall_wilson_95": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        },
+        "/payload/stage": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/subject": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8000000000000002,
+          "precision_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/tax_note": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "precision_wilson_95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ],
+          "recall_wilson_95": [
+            0.11762077423264783,
+            0.769275718723987
+          ]
+        },
+        "/payload/term": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "/payload/threshold_crossing": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999,
+          "precision_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "/payload/yoy_lower": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8000000000000002,
+          "precision_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/yoy_upper": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8000000000000002,
+          "precision_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        }
+      },
+      "numeric_accuracy": {
+        "successes": 42,
+        "total": 57,
+        "rate": 0.7368421052631579,
+        "wilson_95": [
+          0.6102342073651618,
+          0.8335421340202692
+        ]
+      },
+      "evidence_support": {
+        "successes": 123,
+        "total": 183,
+        "rate": 0.6721311475409836,
+        "wilson_95": [
+          0.6011877720628871,
+          0.7359964931298779
+        ]
+      },
+      "evidence_adjudication": {
+        "applied": false,
+        "version": null,
+        "entry_count": 0,
+        "supported_entries": 0,
+        "prediction_sha256": null
+      },
+      "unsupported_fact_rate": {
+        "successes": 74,
+        "total": 203,
+        "rate": 0.3645320197044335,
+        "wilson_95": [
+          0.3014087384527505,
+          0.4326871226305047
+        ]
+      },
+      "scoring_agreement": {
+        "status": "evaluated",
+        "interpretation": "rubric implementation agreement, not expert consensus",
+        "component_exact": {
+          "materiality": {
+            "successes": 17,
+            "total": 20,
+            "rate": 0.85
+          },
+          "certainty": {
+            "successes": 12,
+            "total": 20,
+            "rate": 0.6
+          },
+          "scope": {
+            "successes": 14,
+            "total": 20,
+            "rate": 0.7
+          },
+          "governance_relevance": {
+            "successes": 7,
+            "total": 20,
+            "rate": 0.35
+          }
+        },
+        "component_within_one_anchor": {
+          "materiality": {
+            "successes": 19,
+            "total": 20,
+            "rate": 0.95
+          },
+          "certainty": {
+            "successes": 17,
+            "total": 20,
+            "rate": 0.85
+          },
+          "scope": {
+            "successes": 19,
+            "total": 20,
+            "rate": 0.95
+          },
+          "governance_relevance": {
+            "successes": 15,
+            "total": 20,
+            "rate": 0.75
+          }
+        },
+        "component_quadratic_weighted_kappa": {
+          "materiality": 0.7783251231527093,
+          "certainty": 0.6180555555555556,
+          "scope": 0.09999999999999998,
+          "governance_relevance": 0.22437673130193914
+        },
+        "direction_exact": {
+          "successes": 6,
+          "total": 20,
+          "rate": 0.3
+        },
+        "direction_positive_negative_flips": 0,
+        "importance_spearman_by_class": {
+          "earnings_forecast": {
+            "n": 3,
+            "rho": 0.0
+          },
+          "major_contract": {
+            "n": 3,
+            "rho": -0.8660254037844387
+          },
+          "dividend_distribution": {
+            "n": 3,
+            "rho": 1.0
+          },
+          "ownership_change": {
+            "n": 2,
+            "rho": 1.0
+          }
+        },
+        "gate": null
+      },
+      "invalid_record_ids": [],
+      "gate_results": {
+        "schema_valid_rate_gte_0_98": true,
+        "classification_macro_f1_gte_0_85": true,
+        "key_field_precision_gte_0_90": false,
+        "key_field_recall_gte_0_80": true,
+        "numeric_accuracy_gte_0_90": false,
+        "evidence_support_gte_0_90": false,
+        "unsupported_fact_rate_lte_0_05": false
+      }
+    },
+    "B": {
+      "report_version": "ai_prelabel_quality_v1",
+      "reference_standard": "AI预标注评测集",
+      "split": "dev",
+      "record_count": 20,
+      "run": {
+        "run_id": "2e50dd02-cffe-4299-8b9c-069962c50191",
+        "provider": "deepseek",
+        "model_id": "deepseek-v4-flash",
+        "tested_at": "2026-08-12T16:35:56.648473Z",
+        "run_mode": "live",
+        "prompt_version": "extract.evidence.v7",
+        "system_prompt_hash": "9ffcb31ba1c7cecfa72b22137bebf408095f8da760027e60b94d0e99baf88d5e",
+        "schema_version": "extraction.v2",
+        "schema_hash": "7890b64175e88e0430fbbce400a6172e8eb28893e7469977c93ba5018d09b2fa",
+        "rubric_version": "rubric_v1",
+        "rubric_hash": "f36dcc075bb9162f47a2bba1a586508ea64afcbb64f4f3b5edcd6fd8b543a4d3",
+        "dataset_version": "ai-prelabel-v1"
+      },
+      "schema_valid": {
+        "successes": 14,
+        "total": 20,
+        "rate": 0.7,
+        "wilson_95": [
+          0.4810271816464765,
+          0.8545227551323956
+        ]
+      },
+      "classification_macro_f1": 1.0,
+      "classification_by_class": {
+        "earnings_forecast": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "major_contract": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "dividend_distribution": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "ownership_change": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        }
+      },
+      "abstention": {
+        "successes": 0,
+        "total": 20,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "key_fields": {
+        "micro": {
+          "tp": 97,
+          "fp": 14,
+          "fn": 75,
+          "precision": 0.8738738738738738,
+          "recall": 0.563953488372093,
+          "f1": 0.6855123674911661,
+          "precision_wilson_95": [
+            0.7993740636378681,
+            0.9233614436634692
+          ],
+          "recall_wilson_95": [
+            0.48924784125680815,
+            0.6358648605346018
+          ]
+        },
+        "macro_precision": 0.634920634920635,
+        "macro_recall": 0.5333333333333334,
+        "macro_f1": 0.5577286470143614
+      },
+      "key_fields_by_class": {
+        "earnings_forecast": {
+          "micro": {
+            "tp": 38,
+            "fp": 1,
+            "fn": 7,
+            "precision": 0.9743589743589743,
+            "recall": 0.8444444444444444,
+            "f1": 0.9047619047619048,
+            "precision_wilson_95": [
+              0.8681900983014993,
+              0.99545929689901
+            ],
+            "recall_wilson_95": [
+              0.7121609112760374,
+              0.9225457651524174
+            ]
+          },
+          "macro_precision": 0.9743589743589743,
+          "macro_recall": 0.8444444444444444,
+          "macro_f1": 0.9047619047619048
+        },
+        "major_contract": {
+          "micro": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 40,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "precision_wilson_95": null,
+            "recall_wilson_95": [
+              0.0,
+              0.08762160119728664
+            ]
+          },
+          "macro_precision": 0.0,
+          "macro_recall": 0.0,
+          "macro_f1": 0.0
+        },
+        "dividend_distribution": {
+          "micro": {
+            "tp": 23,
+            "fp": 3,
+            "fn": 20,
+            "precision": 0.8846153846153846,
+            "recall": 0.5348837209302325,
+            "f1": 0.6666666666666665,
+            "precision_wilson_95": [
+              0.7102409678828635,
+              0.9599675537638938
+            ],
+            "recall_wilson_95": [
+              0.38915640472313967,
+              0.6748894229587816
+            ]
+          },
+          "macro_precision": 0.8846153846153846,
+          "macro_recall": 0.5348837209302325,
+          "macro_f1": 0.6666666666666665
+        },
+        "ownership_change": {
+          "micro": {
+            "tp": 36,
+            "fp": 10,
+            "fn": 8,
+            "precision": 0.782608695652174,
+            "recall": 0.8181818181818182,
+            "f1": 0.8,
+            "precision_wilson_95": [
+              0.6442631262842105,
+              0.8773909467543746
+            ],
+            "recall_wilson_95": [
+              0.6803944911281533,
+              0.9048719428437227
+            ]
+          },
+          "macro_precision": 0.782608695652174,
+          "macro_recall": 0.8181818181818182,
+          "macro_f1": 0.8
+        }
+      },
+      "per_field": {
+        "/payload/action": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/amount": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": null,
+          "recall_wilson_95": [
+            0.0,
+            0.4898908364545973
+          ]
+        },
+        "/payload/base_shares": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665,
+          "precision_wilson_95": [
+            0.30064184258240184,
+            0.9544127391902995
+          ],
+          "recall_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "/payload/binding_status": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": null,
+          "recall_wilson_95": [
+            0.0,
+            0.43448246478317476
+          ]
+        },
+        "/payload/bonus_per_10": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "precision_wilson_95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.04558726080970055,
+            0.6993581574175981
+          ]
+        },
+        "/payload/cash_per_10": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/change_ratio": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999,
+          "precision_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "/payload/change_reason": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999,
+          "precision_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "/payload/change_state": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/completion_status": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/conversion_per_10": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.33333333333333337,
+          "precision_wilson_95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.03622410863243014,
+            0.6244653702374747
+          ]
+        },
+        "/payload/counterparty": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": null,
+          "recall_wilson_95": [
+            0.0,
+            0.43448246478317476
+          ]
+        },
+        "/payload/currency": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": null,
+          "recall_wilson_95": [
+            0.0,
+            0.4898908364545973
+          ]
+        },
+        "/payload/currency_unit": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8000000000000002,
+          "precision_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/effective_conditions": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": null,
+          "recall_wilson_95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "/payload/forecast_lower": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/forecast_upper": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/holder": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/holder_role": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8000000000000002,
+          "precision_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/issuer_role": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": null,
+          "recall_wilson_95": [
+            0.0,
+            0.43448246478317476
+          ]
+        },
+        "/payload/key_dates/ex_date": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "precision_wilson_95": [
+            0.34238022750665303,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        },
+        "/payload/key_dates/payment_date": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "precision_wilson_95": [
+            0.34238022750665303,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        },
+        "/payload/key_dates/record_date": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "precision_wilson_95": [
+            0.34238022750665303,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        },
+        "/payload/method": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8000000000000002,
+          "precision_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/period": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/price_or_range/currency": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "precision_wilson_95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ],
+          "recall_wilson_95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "/payload/price_or_range/lower": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "recall_wilson_95": null
+        },
+        "/payload/price_or_range/upper": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "recall_wilson_95": null
+        },
+        "/payload/primary_metric": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "/payload/ratio_after": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "precision_wilson_95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ],
+          "recall_wilson_95": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "/payload/ratio_before": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "precision_wilson_95": [
+            0.15003898915214947,
+            0.8499610108478506
+          ],
+          "recall_wilson_95": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "/payload/record_year": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665,
+          "precision_wilson_95": [
+            0.30064184258240184,
+            0.9544127391902995
+          ],
+          "recall_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "/payload/related_party": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": null,
+          "recall_wilson_95": [
+            0.0,
+            0.4898908364545973
+          ]
+        },
+        "/payload/revenue_ratio": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": null,
+          "recall_wilson_95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "/payload/shares": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666665,
+          "precision_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ],
+          "recall_wilson_95": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        },
+        "/payload/stage": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/subject": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": null,
+          "recall_wilson_95": [
+            0.0,
+            0.43448246478317476
+          ]
+        },
+        "/payload/tax_note": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.28571428571428575,
+          "precision_wilson_95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ],
+          "recall_wilson_95": [
+            0.03622410863243014,
+            0.6244653702374747
+          ]
+        },
+        "/payload/term": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "precision_wilson_95": null,
+          "recall_wilson_95": [
+            0.0,
+            0.4898908364545973
+          ]
+        },
+        "/payload/threshold_crossing": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999,
+          "precision_wilson_95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "/payload/yoy_lower": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "/payload/yoy_upper": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "precision_wilson_95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "recall_wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        }
+      },
+      "numeric_accuracy": {
+        "successes": 35,
+        "total": 57,
+        "rate": 0.6140350877192983,
+        "wilson_95": [
+          0.4842973291580957,
+          0.7293727611385934
+        ]
+      },
+      "evidence_support": {
+        "successes": 89,
+        "total": 128,
+        "rate": 0.6953125,
+        "wilson_95": [
+          0.6108489916080531,
+          0.7683943848476078
+        ]
+      },
+      "evidence_adjudication": {
+        "applied": false,
+        "version": null,
+        "entry_count": 0,
+        "supported_entries": 0,
+        "prediction_sha256": null
+      },
+      "unsupported_fact_rate": {
+        "successes": 46,
+        "total": 142,
+        "rate": 0.323943661971831,
+        "wilson_95": [
+          0.25248849230487797,
+          0.4046734669602658
+        ]
+      },
+      "scoring_agreement": {
+        "status": "evaluated",
+        "interpretation": "rubric implementation agreement, not expert consensus",
+        "component_exact": {
+          "materiality": {
+            "successes": 12,
+            "total": 14,
+            "rate": 0.8571428571428571
+          },
+          "certainty": {
+            "successes": 8,
+            "total": 14,
+            "rate": 0.5714285714285714
+          },
+          "scope": {
+            "successes": 11,
+            "total": 14,
+            "rate": 0.7857142857142857
+          },
+          "governance_relevance": {
+            "successes": 8,
+            "total": 14,
+            "rate": 0.5714285714285714
+          }
+        },
+        "component_within_one_anchor": {
+          "materiality": {
+            "successes": 13,
+            "total": 14,
+            "rate": 0.9285714285714286
+          },
+          "certainty": {
+            "successes": 12,
+            "total": 14,
+            "rate": 0.8571428571428571
+          },
+          "scope": {
+            "successes": 14,
+            "total": 14,
+            "rate": 1.0
+          },
+          "governance_relevance": {
+            "successes": 12,
+            "total": 14,
+            "rate": 0.8571428571428571
+          }
+        },
+        "component_quadratic_weighted_kappa": {
+          "materiality": 0.6909090909090909,
+          "certainty": 0.4516129032258065,
+          "scope": 0.43243243243243246,
+          "governance_relevance": 0.5227272727272728
+        },
+        "direction_exact": {
+          "successes": 6,
+          "total": 14,
+          "rate": 0.42857142857142855
+        },
+        "direction_positive_negative_flips": 0,
+        "importance_spearman_by_class": {
+          "earnings_forecast": {
+            "n": 3,
+            "rho": 1.0
+          },
+          "major_contract": {
+            "n": 0,
+            "rho": null
+          },
+          "dividend_distribution": {
+            "n": 2,
+            "rho": null
+          },
+          "ownership_change": {
+            "n": 3,
+            "rho": 0.5
+          }
+        },
+        "gate": null
+      },
+      "invalid_record_ids": [
+        "1225360606",
+        "1225385228",
+        "1225429232",
+        "1225434474",
+        "1225464367",
+        "1225465283"
+      ],
+      "gate_results": {
+        "schema_valid_rate_gte_0_98": false,
+        "classification_macro_f1_gte_0_85": true,
+        "key_field_precision_gte_0_90": false,
+        "key_field_recall_gte_0_80": false,
+        "numeric_accuracy_gte_0_90": false,
+        "evidence_support_gte_0_90": false,
+        "unsupported_fact_rate_lte_0_05": false
+      }
+    }
+  },
+  "observations": [
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225436137",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 1,
+      "provider_call_id": "96ceaa93-4c17-4f9b-803f-c55879033b4d",
+      "provider_call_count": 2,
+      "logical_input_hash": "738a0fb2fd5f9f9557d2584564e91aa3f916eedc5302a3d3872480f0f5fc2eb7",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 0.8888888888888888,
+        "key_field_f1": 0.9411764705882353,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 1.0,
+        "unsupported_fact_claim_rate": 0.0
+      },
+      "repair_count": 1,
+      "input_tokens": 3619,
+      "output_tokens": 1061,
+      "latency_ms": 6077
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225436137",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 2,
+      "provider_call_id": "220a951a-c351-4302-a3e0-349e6bb74075",
+      "provider_call_count": 3,
+      "logical_input_hash": "738a0fb2fd5f9f9557d2584564e91aa3f916eedc5302a3d3872480f0f5fc2eb7",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 0.8888888888888888,
+        "key_field_f1": 0.9411764705882353,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 1.0,
+        "unsupported_fact_claim_rate": 0.0
+      },
+      "repair_count": 1,
+      "input_tokens": 5824,
+      "output_tokens": 1557,
+      "latency_ms": 9531
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225085879",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 3,
+      "provider_call_id": "3d98ddc6-5ba7-4bf6-91a1-ac7e05c5516a",
+      "provider_call_count": 3,
+      "logical_input_hash": "768aa079259dae39ed9f9aea05855c214b47b41df7d665414193491ebea4ef19",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.8,
+        "key_field_recall": 0.4444444444444444,
+        "key_field_f1": 0.5714285714285714,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.8571428571428571,
+        "unsupported_fact_claim_rate": 0.125
+      },
+      "repair_count": 1,
+      "input_tokens": 7076,
+      "output_tokens": 1704,
+      "latency_ms": 11843
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225085879",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 4,
+      "provider_call_id": "a8883d4a-688d-4bb1-b683-5b59cbb9c8f4",
+      "provider_call_count": 2,
+      "logical_input_hash": "768aa079259dae39ed9f9aea05855c214b47b41df7d665414193491ebea4ef19",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.7777777777777778,
+        "key_field_recall": 0.7777777777777778,
+        "key_field_f1": 0.7777777777777778,
+        "numeric_accuracy": 0.5,
+        "evidence_support_rate": 0.7272727272727273,
+        "unsupported_fact_claim_rate": 0.25
+      },
+      "repair_count": 1,
+      "input_tokens": 4903,
+      "output_tokens": 1028,
+      "latency_ms": 5656
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225447799",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 5,
+      "provider_call_id": "e8d8af61-629f-4209-bd9b-af3cef88b456",
+      "provider_call_count": 2,
+      "logical_input_hash": "d200d773762b42d315b98327c0eade7aec40df5588093e9e9aba45423dedeca2",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 0.8888888888888888,
+        "key_field_f1": 0.9411764705882353,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 1.0,
+        "unsupported_fact_claim_rate": 0.0
+      },
+      "repair_count": 1,
+      "input_tokens": 3911,
+      "output_tokens": 1202,
+      "latency_ms": 6530
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225447799",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 6,
+      "provider_call_id": "fa41a0cf-3583-4450-82e3-af8e42bbe4b9",
+      "provider_call_count": 3,
+      "logical_input_hash": "d200d773762b42d315b98327c0eade7aec40df5588093e9e9aba45423dedeca2",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 0.8888888888888888,
+        "key_field_f1": 0.9411764705882353,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 1.0,
+        "unsupported_fact_claim_rate": 0.0
+      },
+      "repair_count": 1,
+      "input_tokens": 6100,
+      "output_tokens": 1959,
+      "latency_ms": 12530
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225109053",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 7,
+      "provider_call_id": "f57ff84e-6673-4bd6-8b51-9e8d6c880b05",
+      "provider_call_count": 3,
+      "logical_input_hash": "2b3d14f6f9f644cbe18861384859052b3550560d1f9d9c3c6466f87897675020",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 1.0,
+        "key_field_f1": 1.0,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.9090909090909091,
+        "unsupported_fact_claim_rate": 0.16666666666666666
+      },
+      "repair_count": 1,
+      "input_tokens": 7476,
+      "output_tokens": 1605,
+      "latency_ms": 9906
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225109053",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 8,
+      "provider_call_id": "021f2d7a-9e98-477f-b762-df58699943a7",
+      "provider_call_count": 2,
+      "logical_input_hash": "2b3d14f6f9f644cbe18861384859052b3550560d1f9d9c3c6466f87897675020",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 1.0,
+        "key_field_f1": 1.0,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.9090909090909091,
+        "unsupported_fact_claim_rate": 0.16666666666666666
+      },
+      "repair_count": 1,
+      "input_tokens": 5032,
+      "output_tokens": 972,
+      "latency_ms": 5672
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225445316",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 9,
+      "provider_call_id": "a8d71333-6e3d-4f39-aab2-6dfbb717388b",
+      "provider_call_count": 2,
+      "logical_input_hash": "16f7f3faf4d4d4ad78e2cb3f912ce7dd46f0c45274ff5f0278f6719bf98fcf9d",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 1.0,
+        "key_field_f1": 1.0,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.9090909090909091,
+        "unsupported_fact_claim_rate": 0.16666666666666666
+      },
+      "repair_count": 1,
+      "input_tokens": 3849,
+      "output_tokens": 1227,
+      "latency_ms": 6906
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225445316",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 10,
+      "provider_call_id": "8a3beadb-dd25-44c9-87ae-c167648068fa",
+      "provider_call_count": 3,
+      "logical_input_hash": "16f7f3faf4d4d4ad78e2cb3f912ce7dd46f0c45274ff5f0278f6719bf98fcf9d",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 1.0,
+        "key_field_f1": 1.0,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 1.0,
+        "unsupported_fact_claim_rate": 0.0
+      },
+      "repair_count": 1,
+      "input_tokens": 6377,
+      "output_tokens": 1983,
+      "latency_ms": 12233
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225385228",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 11,
+      "provider_call_id": "e79283f0-f3f7-4975-97d4-b2e199b7d6be",
+      "provider_call_count": 3,
+      "logical_input_hash": "c0e3ea1a3fffbcf293ebb8f5fecba8b49af26e2f54c68215e1d1ea474b0aa783",
+      "metrics": {
+        "schema_valid": false,
+        "classification_correct": true,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      },
+      "repair_count": 1,
+      "input_tokens": 7308,
+      "output_tokens": 1504,
+      "latency_ms": 11030
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225385228",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 12,
+      "provider_call_id": "c8ea7b41-85e5-47c4-8259-29c05c82a58d",
+      "provider_call_count": 1,
+      "logical_input_hash": "c0e3ea1a3fffbcf293ebb8f5fecba8b49af26e2f54c68215e1d1ea474b0aa783",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 1.0,
+        "key_field_f1": 1.0,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.4444444444444444,
+        "unsupported_fact_claim_rate": 0.6
+      },
+      "repair_count": 0,
+      "input_tokens": 2714,
+      "output_tokens": 820,
+      "latency_ms": 4735
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225429232",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 13,
+      "provider_call_id": "c536de9f-1b0a-46fc-85f1-e8cff3237588",
+      "provider_call_count": 2,
+      "logical_input_hash": "ed5d0cbab085b59d2cddaa6ae2ef056c612db6d6a7c85dc841ec51836bc0c0fb",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.875,
+        "key_field_recall": 1.0,
+        "key_field_f1": 0.9333333333333333,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.7777777777777778,
+        "unsupported_fact_claim_rate": 0.2
+      },
+      "repair_count": 1,
+      "input_tokens": 3926,
+      "output_tokens": 958,
+      "latency_ms": 5889
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225429232",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 14,
+      "provider_call_id": "9a52864b-7cbd-44a3-bb42-82987140a306",
+      "provider_call_count": 3,
+      "logical_input_hash": "ed5d0cbab085b59d2cddaa6ae2ef056c612db6d6a7c85dc841ec51836bc0c0fb",
+      "metrics": {
+        "schema_valid": false,
+        "classification_correct": true,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      },
+      "repair_count": 1,
+      "input_tokens": 6008,
+      "output_tokens": 1723,
+      "latency_ms": 11000
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225434474",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 15,
+      "provider_call_id": "7a77b1a0-9dfc-4b21-bb28-31ca891617a0",
+      "provider_call_count": 3,
+      "logical_input_hash": "0b751bd03003fbd64f1ec185504dd2855e2058b293890f02398508f1aae9d0e7",
+      "metrics": {
+        "schema_valid": false,
+        "classification_correct": true,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      },
+      "repair_count": 1,
+      "input_tokens": 5701,
+      "output_tokens": 1412,
+      "latency_ms": 9610
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225434474",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 16,
+      "provider_call_id": "1a4963dc-2515-4622-bc76-b1eaf892469f",
+      "provider_call_count": 2,
+      "logical_input_hash": "0b751bd03003fbd64f1ec185504dd2855e2058b293890f02398508f1aae9d0e7",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.5714285714285714,
+        "key_field_recall": 0.5714285714285714,
+        "key_field_f1": 0.5714285714285714,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.42857142857142855,
+        "unsupported_fact_claim_rate": 0.625
+      },
+      "repair_count": 1,
+      "input_tokens": 3966,
+      "output_tokens": 757,
+      "latency_ms": 5733
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225464367",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 17,
+      "provider_call_id": "9908dc7c-4006-480e-bce7-c11408bc6b2e",
+      "provider_call_count": 1,
+      "logical_input_hash": "d856e428bc65a7a3a847ce5012fdc0e8d66895c34af312b7237fbf8daab54a5f",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.7777777777777778,
+        "key_field_recall": 0.7777777777777778,
+        "key_field_f1": 0.7777777777777778,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.4444444444444444,
+        "unsupported_fact_claim_rate": 0.6
+      },
+      "repair_count": 0,
+      "input_tokens": 3801,
+      "output_tokens": 832,
+      "latency_ms": 4094
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225464367",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 18,
+      "provider_call_id": "dcd32e62-8ca5-4e0f-b39d-e9a40a8ca1f6",
+      "provider_call_count": 3,
+      "logical_input_hash": "d856e428bc65a7a3a847ce5012fdc0e8d66895c34af312b7237fbf8daab54a5f",
+      "metrics": {
+        "schema_valid": false,
+        "classification_correct": true,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      },
+      "repair_count": 1,
+      "input_tokens": 9426,
+      "output_tokens": 1817,
+      "latency_ms": 11515
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225360606",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 19,
+      "provider_call_id": "17568f64-a14e-4e6c-a8c3-d6af7e88956e",
+      "provider_call_count": 3,
+      "logical_input_hash": "aae1626e9ea977894f01ad1c64baf25b6df647dd661498fa82a8e7194806da5c",
+      "metrics": {
+        "schema_valid": false,
+        "classification_correct": true,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      },
+      "repair_count": 1,
+      "input_tokens": 25937,
+      "output_tokens": 1727,
+      "latency_ms": 11281
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225360606",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 20,
+      "provider_call_id": "8c8b5473-924c-4bf6-95d4-af9c2ed9002c",
+      "provider_call_count": 1,
+      "logical_input_hash": "aae1626e9ea977894f01ad1c64baf25b6df647dd661498fa82a8e7194806da5c",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.7,
+        "key_field_recall": 0.7777777777777778,
+        "key_field_f1": 0.7368421052631577,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.6363636363636364,
+        "unsupported_fact_claim_rate": 0.4166666666666667
+      },
+      "repair_count": 0,
+      "input_tokens": 11587,
+      "output_tokens": 993,
+      "latency_ms": 5171
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225460462",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 21,
+      "provider_call_id": "b1bca678-e608-446d-8c15-16a93226f8e2",
+      "provider_call_count": 2,
+      "logical_input_hash": "c408b1ebe8997965f0dc7eae3d246e86256d33a53455146c60fc6815a5c63294",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.8571428571428571,
+        "key_field_recall": 0.6666666666666666,
+        "key_field_f1": 0.75,
+        "numeric_accuracy": 0.6666666666666666,
+        "evidence_support_rate": 0.625,
+        "unsupported_fact_claim_rate": 0.4444444444444444
+      },
+      "repair_count": 1,
+      "input_tokens": 4627,
+      "output_tokens": 1286,
+      "latency_ms": 6984
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225460462",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 22,
+      "provider_call_id": "5913be6e-6983-4925-8c1b-68eb2f615086",
+      "provider_call_count": 3,
+      "logical_input_hash": "c408b1ebe8997965f0dc7eae3d246e86256d33a53455146c60fc6815a5c63294",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.8571428571428571,
+        "key_field_recall": 0.6666666666666666,
+        "key_field_f1": 0.75,
+        "numeric_accuracy": 0.6666666666666666,
+        "evidence_support_rate": 0.625,
+        "unsupported_fact_claim_rate": 0.4444444444444444
+      },
+      "repair_count": 1,
+      "input_tokens": 6584,
+      "output_tokens": 1733,
+      "latency_ms": 11108
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225413519",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 23,
+      "provider_call_id": "a2df143c-a4eb-440c-9edc-b0e462073bb9",
+      "provider_call_count": 3,
+      "logical_input_hash": "76706ee65d9159c7849a9ddd261ca836803c85641479cce31da1dc451eb3abf6",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 0.7,
+        "key_field_f1": 0.8235294117647058,
+        "numeric_accuracy": 0.5,
+        "evidence_support_rate": 0.875,
+        "unsupported_fact_claim_rate": 0.1111111111111111
+      },
+      "repair_count": 1,
+      "input_tokens": 7098,
+      "output_tokens": 2151,
+      "latency_ms": 13688
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225413519",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 24,
+      "provider_call_id": "8ff6051e-ed7a-40ab-8882-2b56cba48285",
+      "provider_call_count": 2,
+      "logical_input_hash": "76706ee65d9159c7849a9ddd261ca836803c85641479cce31da1dc451eb3abf6",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 0.7,
+        "key_field_f1": 0.8235294117647058,
+        "numeric_accuracy": 0.5,
+        "evidence_support_rate": 0.875,
+        "unsupported_fact_claim_rate": 0.1111111111111111
+      },
+      "repair_count": 1,
+      "input_tokens": 5082,
+      "output_tokens": 1877,
+      "latency_ms": 11061
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225466777",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 25,
+      "provider_call_id": "3715208f-347b-4100-919c-c24dd5d365f4",
+      "provider_call_count": 2,
+      "logical_input_hash": "61b4862d90063bc619ae174f7d2829462603eb9686c2c9b131412cf5c5880a8a",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.8571428571428571,
+        "key_field_recall": 0.8571428571428571,
+        "key_field_f1": 0.8571428571428571,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.125,
+        "unsupported_fact_claim_rate": 0.8888888888888888
+      },
+      "repair_count": 1,
+      "input_tokens": 5681,
+      "output_tokens": 899,
+      "latency_ms": 5375
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225466777",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 26,
+      "provider_call_id": "1cab8a08-30fd-45c5-803a-32f71a7f17db",
+      "provider_call_count": 2,
+      "logical_input_hash": "61b4862d90063bc619ae174f7d2829462603eb9686c2c9b131412cf5c5880a8a",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.8571428571428571,
+        "key_field_recall": 0.8571428571428571,
+        "key_field_f1": 0.8571428571428571,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 1.0
+      },
+      "repair_count": 0,
+      "input_tokens": 4906,
+      "output_tokens": 1373,
+      "latency_ms": 8375
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225465283",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 27,
+      "provider_call_id": "92da59fc-0bb1-4118-acb1-b47624b13198",
+      "provider_call_count": 2,
+      "logical_input_hash": "3d7a546d115ae9d1d9d3a2cae6d595d380f653268e4558e02ce63cfe0f2f1510",
+      "metrics": {
+        "schema_valid": false,
+        "classification_correct": true,
+        "key_field_precision": 0.0,
+        "key_field_recall": 0.0,
+        "key_field_f1": 0.0,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.0,
+        "unsupported_fact_claim_rate": 0.0
+      },
+      "repair_count": 0,
+      "input_tokens": 2751,
+      "output_tokens": 1446,
+      "latency_ms": 43766
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225465283",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 28,
+      "provider_call_id": "37860777-d2d0-40c3-8a98-2c668d949814",
+      "provider_call_count": 1,
+      "logical_input_hash": "3d7a546d115ae9d1d9d3a2cae6d595d380f653268e4558e02ce63cfe0f2f1510",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.875,
+        "key_field_recall": 0.7,
+        "key_field_f1": 0.7777777777777777,
+        "numeric_accuracy": 0.5,
+        "evidence_support_rate": 0.8888888888888888,
+        "unsupported_fact_claim_rate": 0.2
+      },
+      "repair_count": 0,
+      "input_tokens": 2751,
+      "output_tokens": 1378,
+      "latency_ms": 7062
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225463845",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 29,
+      "provider_call_id": "43411397-30c5-4bf2-92c8-83749fab6611",
+      "provider_call_count": 1,
+      "logical_input_hash": "da98cf5739fda8ad8637655cc6744f0e760e72f4af91178df1399de5325fed73",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.8,
+        "key_field_recall": 0.5714285714285714,
+        "key_field_f1": 0.6666666666666666,
+        "numeric_accuracy": 0.25,
+        "evidence_support_rate": 0.6666666666666666,
+        "unsupported_fact_claim_rate": 0.42857142857142855
+      },
+      "repair_count": 0,
+      "input_tokens": 2215,
+      "output_tokens": 631,
+      "latency_ms": 3609
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225463845",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 30,
+      "provider_call_id": "12f44a71-25ad-46fc-8585-5bf4068d310d",
+      "provider_call_count": 3,
+      "logical_input_hash": "da98cf5739fda8ad8637655cc6744f0e760e72f4af91178df1399de5325fed73",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.8,
+        "key_field_recall": 0.5714285714285714,
+        "key_field_f1": 0.6666666666666666,
+        "numeric_accuracy": 0.25,
+        "evidence_support_rate": 0.8333333333333334,
+        "unsupported_fact_claim_rate": 0.14285714285714285
+      },
+      "repair_count": 1,
+      "input_tokens": 5985,
+      "output_tokens": 1409,
+      "latency_ms": 9297
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225463946",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 31,
+      "provider_call_id": "0961dd5b-9f7a-45b0-acd2-67f9b1df8786",
+      "provider_call_count": 2,
+      "logical_input_hash": "8bc72e9ff0064c7d124b834a1435468064c3efbb9bb4e3333cd7c9bb8ace84cb",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.6666666666666666,
+        "key_field_recall": 0.75,
+        "key_field_f1": 0.7058823529411765,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.6,
+        "unsupported_fact_claim_rate": 0.45454545454545453
+      },
+      "repair_count": 0,
+      "input_tokens": 4426,
+      "output_tokens": 1502,
+      "latency_ms": 9264
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225463946",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 32,
+      "provider_call_id": "f50f9509-6763-4ef7-a5bc-5abf025c3a80",
+      "provider_call_count": 2,
+      "logical_input_hash": "8bc72e9ff0064c7d124b834a1435468064c3efbb9bb4e3333cd7c9bb8ace84cb",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.75,
+        "key_field_recall": 0.75,
+        "key_field_f1": 0.75,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.6666666666666666,
+        "unsupported_fact_claim_rate": 0.4
+      },
+      "repair_count": 1,
+      "input_tokens": 4538,
+      "output_tokens": 1127,
+      "latency_ms": 6563
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225468698",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 33,
+      "provider_call_id": "537aa296-a152-4897-8284-6d4ecc096b4f",
+      "provider_call_count": 2,
+      "logical_input_hash": "1464806a28df406140cfcec026c901ca5ce01feb6ecc7d326eb590c6ad479aab",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.8571428571428571,
+        "key_field_recall": 0.75,
+        "key_field_f1": 0.7999999999999999,
+        "numeric_accuracy": 0.5,
+        "evidence_support_rate": 0.375,
+        "unsupported_fact_claim_rate": 0.6666666666666666
+      },
+      "repair_count": 1,
+      "input_tokens": 6031,
+      "output_tokens": 1501,
+      "latency_ms": 7952
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225468698",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 34,
+      "provider_call_id": "331d76c1-8875-48e0-b633-1dfe92ea9516",
+      "provider_call_count": 3,
+      "logical_input_hash": "1464806a28df406140cfcec026c901ca5ce01feb6ecc7d326eb590c6ad479aab",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.8571428571428571,
+        "key_field_recall": 0.75,
+        "key_field_f1": 0.7999999999999999,
+        "numeric_accuracy": 0.5,
+        "evidence_support_rate": 0.375,
+        "unsupported_fact_claim_rate": 0.6666666666666666
+      },
+      "repair_count": 1,
+      "input_tokens": 7938,
+      "output_tokens": 2092,
+      "latency_ms": 13077
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225469880",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 35,
+      "provider_call_id": "4b8d5603-9939-4e8c-bbce-9cd2a5d48d07",
+      "provider_call_count": 2,
+      "logical_input_hash": "92bdbacdf3c17c4624ab4a03550ab65677d392875ab05fcec88583e1121382db",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.5833333333333334,
+        "key_field_recall": 0.7777777777777778,
+        "key_field_f1": 0.6666666666666666,
+        "numeric_accuracy": 0.5,
+        "evidence_support_rate": 0.5833333333333334,
+        "unsupported_fact_claim_rate": 0.46153846153846156
+      },
+      "repair_count": 0,
+      "input_tokens": 4157,
+      "output_tokens": 1490,
+      "latency_ms": 9375
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225469880",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 36,
+      "provider_call_id": "9b21614d-0ea8-42ef-857f-86bc55acdec0",
+      "provider_call_count": 2,
+      "logical_input_hash": "92bdbacdf3c17c4624ab4a03550ab65677d392875ab05fcec88583e1121382db",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.5833333333333334,
+        "key_field_recall": 0.7777777777777778,
+        "key_field_f1": 0.6666666666666666,
+        "numeric_accuracy": 0.5,
+        "evidence_support_rate": 0.5833333333333334,
+        "unsupported_fact_claim_rate": 0.46153846153846156
+      },
+      "repair_count": 1,
+      "input_tokens": 3639,
+      "output_tokens": 971,
+      "latency_ms": 5375
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225469193",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 37,
+      "provider_call_id": "f2153b02-36eb-479a-a483-56f34ffeb38e",
+      "provider_call_count": 1,
+      "logical_input_hash": "668a003448ab62179422d4169e1efd932314f2b9ea39feb34ad2cb85305b15b8",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 1.0,
+        "key_field_f1": 1.0,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.5,
+        "unsupported_fact_claim_rate": 0.45454545454545453
+      },
+      "repair_count": 0,
+      "input_tokens": 2719,
+      "output_tokens": 908,
+      "latency_ms": 4280
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225469193",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 38,
+      "provider_call_id": "f9d0666e-7189-4a76-b917-836310f52465",
+      "provider_call_count": 2,
+      "logical_input_hash": "668a003448ab62179422d4169e1efd932314f2b9ea39feb34ad2cb85305b15b8",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 1.0,
+        "key_field_recall": 1.0,
+        "key_field_f1": 1.0,
+        "numeric_accuracy": 1.0,
+        "evidence_support_rate": 0.5,
+        "unsupported_fact_claim_rate": 0.45454545454545453
+      },
+      "repair_count": 0,
+      "input_tokens": 4736,
+      "output_tokens": 1436,
+      "latency_ms": 8094
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225469126",
+      "variant": "B",
+      "prompt_version": "extract.evidence.v7",
+      "schema_version": "extraction.v2",
+      "sequence": 39,
+      "provider_call_id": "b3f8584f-c478-49cf-9f53-d20d9e25f87f",
+      "provider_call_count": 3,
+      "logical_input_hash": "49507850a72ebcbdf92ea20d237905a6f35a33dff2a8793fcaba5fc821cfadd1",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.875,
+        "key_field_recall": 0.7777777777777778,
+        "key_field_f1": 0.823529411764706,
+        "numeric_accuracy": 0.6666666666666666,
+        "evidence_support_rate": 0.4444444444444444,
+        "unsupported_fact_claim_rate": 0.6
+      },
+      "repair_count": 1,
+      "input_tokens": 7501,
+      "output_tokens": 1703,
+      "latency_ms": 10859
+    },
+    {
+      "experiment_id": "dev-ab-v7",
+      "dataset": "dev",
+      "record_id": "1225469126",
+      "variant": "A",
+      "prompt_version": "extract.evidence.v6",
+      "schema_version": "extraction.v1",
+      "sequence": 40,
+      "provider_call_id": "541e0534-3d95-4025-8c49-6341c4f702a6",
+      "provider_call_count": 2,
+      "logical_input_hash": "49507850a72ebcbdf92ea20d237905a6f35a33dff2a8793fcaba5fc821cfadd1",
+      "metrics": {
+        "schema_valid": true,
+        "classification_correct": true,
+        "key_field_precision": 0.8333333333333334,
+        "key_field_recall": 0.5555555555555556,
+        "key_field_f1": 0.6666666666666667,
+        "numeric_accuracy": 0.0,
+        "evidence_support_rate": 0.5714285714285714,
+        "unsupported_fact_claim_rate": 0.5
+      },
+      "repair_count": 1,
+      "input_tokens": 5654,
+      "output_tokens": 1412,
+      "latency_ms": 7421
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "announcements": [
+    {
+      "announcementId": "p1-a",
+      "adjunctUrl": "finalpage/p1-a.pdf",
+      "announcementTitle": "第一页A",
+      "secCode": "600001",
+      "secName": "A公司",
+      "announcementTime": 1767312000000
+    },
+    {
+      "announcementId": "p1-b",
+      "adjunctUrl": "finalpage/p1-b.pdf",
+      "announcementTitle": "第一页B",
+      "secCode": "600002",
+      "secName": "B公司",
+      "announcementTime": 1767312060000
+    }
+  ],
+  "totalAnnouncement": 3
+}

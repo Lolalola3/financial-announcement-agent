@@ -1,0 +1,17 @@
+{
+  "version": "ai-prelabel-v1",
+  "annotator_kind": "AI_prelabel_codex_blind_pdf_review",
+  "interpretation": "rubric implementation reference, not expert consensus",
+  "records": {
+    "1225436137": {"rubric_components":{"materiality":25,"certainty":75,"scope":50,"governance_relevance":25},"direction":"positive"},
+    "1225085879": {"rubric_components":{"materiality":100,"certainty":100,"scope":75,"governance_relevance":75},"direction":"negative"},
+    "1225447799": {"rubric_components":{"materiality":75,"certainty":75,"scope":50,"governance_relevance":25},"direction":"positive"},
+    "1225109053": {"rubric_components":{"materiality":75,"certainty":100,"scope":75,"governance_relevance":75},"direction":"negative"},
+    "1225445316": {"rubric_components":{"materiality":75,"certainty":75,"scope":50,"governance_relevance":25},"direction":"positive"},
+    "1225442898": {"rubric_components":{"materiality":100,"certainty":50,"scope":50,"governance_relevance":25},"direction":"positive"},
+    "1225448136": {"rubric_components":{"materiality":100,"certainty":75,"scope":50,"governance_relevance":50},"direction":"positive"},
+    "1225446199": {"rubric_components":{"materiality":100,"certainty":75,"scope":50,"governance_relevance":25},"direction":"positive"},
+    "1225463222": {"rubric_components":{"materiality":100,"certainty":50,"scope":50,"governance_relevance":25},"direction":"positive"},
+    "1225459540": {"rubric_components":{"materiality":100,"certainty":75,"scope":50,"governance_relevance":50},"direction":"positive"}
+  }
+}

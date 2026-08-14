@@ -1,0 +1,119 @@
+{
+  "comparison_version": "deepseek_model_dev_comparison_v1",
+  "created_at": "2026-08-14T05:03:16.221301+00:00",
+  "reference_standard": "AI prelabel agreement on the same 20 dev records",
+  "fixed_contract": {
+    "prompt_version": "extract.evidence.v6",
+    "schema_version": "extraction.v1",
+    "rubric_version": "rubric_v1",
+    "thinking": "disabled",
+    "temperature": 0,
+    "top_p": 1
+  },
+  "baseline": {
+    "model": "deepseek-v4-flash",
+    "quality_report": "evals\\reports\\dev-ab-v7-20260813-r4-rescored.json",
+    "quality_report_sha256": "267f3c81da5b398190412eea8c93b4b8028e2ba507793a51c3d089df9cf76d66",
+    "metrics": {
+      "schema_valid": 1.0,
+      "classification_macro_f1": 1.0,
+      "key_field_precision": 0.8518518518518519,
+      "key_field_recall": 0.8023255813953488,
+      "key_field_f1": 0.8263473053892216,
+      "numeric_accuracy": 0.7368421052631579,
+      "evidence_support": 0.6721311475409836,
+      "unsupported_fact_rate": 0.3645320197044335
+    },
+    "usage": {
+      "calls": 34,
+      "repairs": 14,
+      "input_tokens": 90245,
+      "output_tokens": 21840,
+      "latency_ms": 122145
+    },
+    "gate_results": {
+      "schema_valid_rate_gte_0_98": true,
+      "classification_macro_f1_gte_0_85": true,
+      "key_field_precision_gte_0_90": false,
+      "key_field_recall_gte_0_80": true,
+      "numeric_accuracy_gte_0_90": false,
+      "evidence_support_gte_0_90": false,
+      "unsupported_fact_rate_lte_0_05": false
+    }
+  },
+  "candidate": {
+    "model": "deepseek-v4-pro",
+    "contract_report": "evals\\reports\\deepseek-contract-live-v4-pro-20260814.json",
+    "contract_report_sha256": "da06f032f159b8c5ac368314327660dfef9019c426d3cf46ff38181dea22cd71",
+    "quality_report": "evals\\reports\\deepseek-v4-pro-dev-v6-model-benchmark-quality-corrected-20260814.json",
+    "quality_report_sha256": "95a1882981880f1e75d3498786e2d88c19bda64064c2f6828d0ed515ddec7aeb",
+    "correction_report": "evals\\reports\\deepseek-v4-pro-dev-v6-model-benchmark-correction-20260814.json",
+    "correction_report_sha256": "dcebd14a837d971ba85db7f4d5fd94aaa3f33fbcc5ff1403abfaee5767c6a3e2",
+    "metrics": {
+      "schema_valid": 1.0,
+      "classification_macro_f1": 1.0,
+      "key_field_precision": 0.8385093167701864,
+      "key_field_recall": 0.7848837209302325,
+      "key_field_f1": 0.8108108108108109,
+      "numeric_accuracy": 0.7719298245614035,
+      "evidence_support": 0.6775956284153005,
+      "unsupported_fact_rate": 0.3448275862068966
+    },
+    "usage": {
+      "calls": 26,
+      "repairs": 6,
+      "input_tokens": 72393,
+      "output_tokens": 21298,
+      "latency_ms": 170193
+    },
+    "gate_results": {
+      "schema_valid_rate_gte_0_98": true,
+      "classification_macro_f1_gte_0_85": true,
+      "key_field_precision_gte_0_90": false,
+      "key_field_recall_gte_0_80": false,
+      "numeric_accuracy_gte_0_90": false,
+      "evidence_support_gte_0_90": false,
+      "unsupported_fact_rate_lte_0_05": false
+    }
+  },
+  "delta_pro_minus_flash": {
+    "schema_valid": 0.0,
+    "classification_macro_f1": 0.0,
+    "key_field_precision": -0.013342535081665496,
+    "key_field_recall": -0.01744186046511631,
+    "key_field_f1": -0.015536494578410776,
+    "numeric_accuracy": 0.03508771929824561,
+    "evidence_support": 0.005464480874316946,
+    "unsupported_fact_rate": -0.019704433497536922
+  },
+  "usage_delta_pro_minus_flash": {
+    "calls": -8,
+    "repairs": -8,
+    "input_tokens": -17852,
+    "output_tokens": -542,
+    "latency_ms": 48048
+  },
+  "pricing_snapshot": {
+    "flash_input_cache_miss_per_million_usd": 0.14,
+    "flash_output_per_million_usd": 0.28,
+    "pro_input_cache_miss_per_million_usd": 0.435,
+    "pro_output_per_million_usd": 0.87,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "assumption": "all input charged at cache-miss rate; actual billing may differ",
+    "estimated_flash_usd": 0.018749500000000002,
+    "estimated_pro_usd": 0.050020215,
+    "estimated_pro_over_flash_ratio": 2.6678159417584464
+  },
+  "decision": "keep_deepseek_v4_flash_default",
+  "decision_reasons": [
+    "deepseek-v4-pro passed only schema and classification gates",
+    "key-field precision and recall remain below thresholds",
+    "key-field F1 is lower than deepseek-v4-flash on the same dev split",
+    "provider latency and estimated API cost are higher"
+  ],
+  "limits": [
+    "dev-only comparison; frozen_test was not rerun",
+    "quality is agreement with AI prelabels, not human expert truth",
+    "one failed record was deterministically reprocessed from immutable provider artifacts after a pipeline bug fix; no provider call was added"
+  ]
+}

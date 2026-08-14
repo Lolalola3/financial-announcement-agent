@@ -1,0 +1,32 @@
+{
+  "contract_version": "deepseek_chat_json_contract_v1",
+  "suite_scope": "minimum_json_classification",
+  "status": "passed",
+  "provider": "deepseek",
+  "base_url": "https://api.deepseek.com/",
+  "chat_path": "/chat/completions",
+  "requested_model": "deepseek-v4-pro",
+  "response_model": "deepseek-v4-pro",
+  "tested_at": "2026-08-14T03:47:20.074893+00:00",
+  "thinking": "disabled",
+  "response_format": "json_object",
+  "prompt_version": "classify.contract.v1",
+  "schema_version": "extraction.v1",
+  "max_tokens": 1024,
+  "temperature": 0,
+  "top_p": 1,
+  "timeout_seconds": 120.0,
+  "finish_contract": "stop",
+  "payload_keys": [
+    "confidence",
+    "evidence_anchors",
+    "predicted_category"
+  ],
+  "input_tokens": 361,
+  "output_tokens": 48,
+  "latency_ms": 1969,
+  "request_fingerprint": "88f62e629cc13e024ca581bf4e21d862c46230d153e242925231ba864467876d",
+  "secrets_recorded": false,
+  "prompt_or_document_recorded": false,
+  "profile_hash": "cbf89258524b6c31a5826e4fa3d145e6d93bfa543f4371d3466dd022a0cbdffe"
+}

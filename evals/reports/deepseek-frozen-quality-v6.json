@@ -1,0 +1,984 @@
+{
+  "report_version": "ai_prelabel_quality_v1",
+  "reference_standard": "AI预标注评测集",
+  "split": "frozen_test",
+  "record_count": 20,
+  "run": {
+    "run_id": "dc80289e-5ae8-4f7b-a795-cd35f0c70e12",
+    "provider": "deepseek",
+    "model_id": "deepseek-v4-flash",
+    "tested_at": "2026-08-12T16:35:56.648473Z",
+    "run_mode": "live",
+    "prompt_version": "extract.evidence.v6",
+    "system_prompt_hash": "9ffcb31ba1c7cecfa72b22137bebf408095f8da760027e60b94d0e99baf88d5e",
+    "schema_version": "extraction.v1",
+    "schema_hash": "e55cbec11605db787a826812e2d6a749b6365d06f545005cc5ad0cc140ab4ca5",
+    "rubric_version": "rubric_v1",
+    "rubric_hash": "f36dcc075bb9162f47a2bba1a586508ea64afcbb64f4f3b5edcd6fd8b543a4d3",
+    "dataset_version": "ai-prelabel-v1"
+  },
+  "schema_valid": {
+    "successes": 20,
+    "total": 20,
+    "rate": 1.0,
+    "wilson_95": [
+      0.8388748419471806,
+      1.0
+    ]
+  },
+  "classification_macro_f1": 1.0,
+  "classification_by_class": {
+    "earnings_forecast": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "major_contract": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "dividend_distribution": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "ownership_change": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    }
+  },
+  "abstention": {
+    "successes": 0,
+    "total": 20,
+    "rate": 0.0,
+    "wilson_95": [
+      0.0,
+      0.16112515805281938
+    ]
+  },
+  "key_fields": {
+    "micro": {
+      "tp": 137,
+      "fp": 23,
+      "fn": 31,
+      "precision": 0.85625,
+      "recall": 0.8154761904761905,
+      "f1": 0.8353658536585366,
+      "precision_wilson_95": [
+        0.7935312683939587,
+        0.9022633175463438
+      ],
+      "recall_wilson_95": [
+        0.7499982353389394,
+        0.8668494143926915
+      ]
+    },
+    "macro_precision": 0.8004166666666667,
+    "macro_recall": 0.7949999999999999,
+    "macro_f1": 0.7931746031746032
+  },
+  "key_fields_by_class": {
+    "earnings_forecast": {
+      "micro": {
+        "tp": 34,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9714285714285714,
+        "recall": 0.9714285714285714,
+        "f1": 0.9714285714285714,
+        "precision_wilson_95": [
+          0.8546691276638632,
+          0.9949385081445556
+        ],
+        "recall_wilson_95": [
+          0.8546691276638632,
+          0.9949385081445556
+        ]
+      },
+      "macro_precision": 0.9714285714285714,
+      "macro_recall": 0.9714285714285714,
+      "macro_f1": 0.9714285714285714
+    },
+    "major_contract": {
+      "micro": {
+        "tp": 19,
+        "fp": 19,
+        "fn": 18,
+        "precision": 0.5,
+        "recall": 0.5135135135135135,
+        "f1": 0.5066666666666666,
+        "precision_wilson_95": [
+          0.34849928364395105,
+          0.6515007163560489
+        ],
+        "recall_wilson_95": [
+          0.358948966656188,
+          0.6655359569698336
+        ]
+      },
+      "macro_precision": 0.5,
+      "macro_recall": 0.5135135135135135,
+      "macro_f1": 0.5066666666666666
+    },
+    "dividend_distribution": {
+      "micro": {
+        "tp": 30,
+        "fp": 1,
+        "fn": 7,
+        "precision": 0.967741935483871,
+        "recall": 0.8108108108108109,
+        "f1": 0.8823529411764706,
+        "precision_wilson_95": [
+          0.838058948352751,
+          0.9942827784745831
+        ],
+        "recall_wilson_95": [
+          0.6579530307016159,
+          0.9052002126968799
+        ]
+      },
+      "macro_precision": 0.967741935483871,
+      "macro_recall": 0.8108108108108109,
+      "macro_f1": 0.8823529411764706
+    },
+    "ownership_change": {
+      "micro": {
+        "tp": 54,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.9642857142857143,
+        "recall": 0.9152542372881356,
+        "f1": 0.9391304347826087,
+        "precision_wilson_95": [
+          0.8788121981950989,
+          0.9901505748517636
+        ],
+        "recall_wilson_95": [
+          0.8164820473258972,
+          0.9632579669823632
+        ]
+      },
+      "macro_precision": 0.9642857142857143,
+      "macro_recall": 0.9152542372881356,
+      "macro_f1": 0.9391304347826087
+    }
+  },
+  "per_field": {
+    "/payload/action": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/amount": {
+      "tp": 1,
+      "fp": 4,
+      "fn": 3,
+      "precision": 0.2,
+      "recall": 0.25,
+      "f1": 0.22222222222222224,
+      "precision_wilson_95": [
+        0.03622410863243014,
+        0.6244653702374747
+      ],
+      "recall_wilson_95": [
+        0.04558726080970055,
+        0.6993581574175981
+      ]
+    },
+    "/payload/base_shares": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/binding_status": {
+      "tp": 2,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1": 0.4000000000000001,
+      "precision_wilson_95": [
+        0.11762077423264783,
+        0.769275718723987
+      ],
+      "recall_wilson_95": [
+        0.11762077423264783,
+        0.769275718723987
+      ]
+    },
+    "/payload/bonus_per_10": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_wilson_95": null,
+      "recall_wilson_95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "/payload/cash_per_10": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/change_ratio": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/change_reason": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8000000000000002,
+      "precision_wilson_95": [
+        0.37553462976252533,
+        0.9637758913675698
+      ],
+      "recall_wilson_95": [
+        0.37553462976252533,
+        0.9637758913675698
+      ]
+    },
+    "/payload/change_state": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/completion_status": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/conversion_per_10": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_wilson_95": null,
+      "recall_wilson_95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "/payload/counterparty": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5101091635454027,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5101091635454027,
+        1.0
+      ]
+    },
+    "/payload/currency": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1": 0.6666666666666665,
+      "precision_wilson_95": [
+        0.2307242812760128,
+        0.882379225767352
+      ],
+      "recall_wilson_95": [
+        0.30064184258240184,
+        0.9544127391902995
+      ]
+    },
+    "/payload/currency_unit": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/effective_conditions": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_wilson_95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "recall_wilson_95": [
+        0.0,
+        0.4898908364545973
+      ]
+    },
+    "/payload/forecast_lower": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/forecast_upper": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/holder": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/holder_role": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1": 0.6,
+      "precision_wilson_95": [
+        0.2307242812760128,
+        0.882379225767352
+      ],
+      "recall_wilson_95": [
+        0.2307242812760128,
+        0.882379225767352
+      ]
+    },
+    "/payload/issuer_role": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6666666666666665,
+      "precision_wilson_95": [
+        0.30064184258240184,
+        0.9544127391902995
+      ],
+      "recall_wilson_95": [
+        0.2307242812760128,
+        0.882379225767352
+      ]
+    },
+    "/payload/key_dates/ex_date": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.34238022750665303,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.34238022750665303,
+        1.0
+      ]
+    },
+    "/payload/key_dates/payment_date": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.34238022750665303,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.34238022750665303,
+        1.0
+      ]
+    },
+    "/payload/key_dates/record_date": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.34238022750665303,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.34238022750665303,
+        1.0
+      ]
+    },
+    "/payload/method": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/period": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/price_or_range/currency": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.4385029682449546,
+        1.0
+      ]
+    },
+    "/payload/price_or_range/lower": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.4385029682449546,
+        1.0
+      ]
+    },
+    "/payload/price_or_range/upper": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.4385029682449546,
+        1.0
+      ]
+    },
+    "/payload/primary_metric": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/ratio_after": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/ratio_before": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/record_year": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8000000000000002,
+      "precision_wilson_95": [
+        0.37553462976252533,
+        0.9637758913675698
+      ],
+      "recall_wilson_95": [
+        0.37553462976252533,
+        0.9637758913675698
+      ]
+    },
+    "/payload/related_party": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "precision_wilson_95": [
+        0.2076596008020477,
+        0.9385080552796037
+      ],
+      "recall_wilson_95": [
+        0.34238022750665303,
+        1.0
+      ]
+    },
+    "/payload/revenue_ratio": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_wilson_95": [
+        0.0,
+        0.7934506856227626
+      ],
+      "recall_wilson_95": [
+        0.0,
+        0.7934506856227626
+      ]
+    },
+    "/payload/shares": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/stage": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/subject": {
+      "tp": 1,
+      "fp": 4,
+      "fn": 4,
+      "precision": 0.2,
+      "recall": 0.2,
+      "f1": 0.20000000000000004,
+      "precision_wilson_95": [
+        0.03622410863243014,
+        0.6244653702374747
+      ],
+      "recall_wilson_95": [
+        0.03622410863243014,
+        0.6244653702374747
+      ]
+    },
+    "/payload/tax_note": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "/payload/term": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.4385029682449546,
+        1.0
+      ]
+    },
+    "/payload/threshold_crossing": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714285714285715,
+      "precision_wilson_95": [
+        0.34238022750665303,
+        1.0
+      ],
+      "recall_wilson_95": [
+        0.11762077423264783,
+        0.769275718723987
+      ]
+    },
+    "/payload/yoy_lower": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_wilson_95": null,
+      "recall_wilson_95": null
+    },
+    "/payload/yoy_upper": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_wilson_95": null,
+      "recall_wilson_95": null
+    }
+  },
+  "numeric_accuracy": {
+    "successes": 47,
+    "total": 57,
+    "rate": 0.8245614035087719,
+    "wilson_95": [
+      0.7063264717030607,
+      0.9018114776029004
+    ]
+  },
+  "evidence_support": {
+    "successes": 142,
+    "total": 180,
+    "rate": 0.7888888888888889,
+    "wilson_95": [
+      0.7235528134620787,
+      0.8421520099609893
+    ]
+  },
+  "unsupported_fact_rate": {
+    "successes": 58,
+    "total": 200,
+    "rate": 0.29,
+    "wilson_95": [
+      0.23154025607067882,
+      0.3563747810077731
+    ]
+  },
+  "scoring_agreement": {
+    "status": "evaluated",
+    "interpretation": "rubric implementation agreement, not expert consensus",
+    "component_exact": {
+      "materiality": {
+        "successes": 17,
+        "total": 20,
+        "rate": 0.85
+      },
+      "certainty": {
+        "successes": 15,
+        "total": 20,
+        "rate": 0.75
+      },
+      "scope": {
+        "successes": 17,
+        "total": 20,
+        "rate": 0.85
+      },
+      "governance_relevance": {
+        "successes": 6,
+        "total": 20,
+        "rate": 0.3
+      }
+    },
+    "component_within_one_anchor": {
+      "materiality": {
+        "successes": 18,
+        "total": 20,
+        "rate": 0.9
+      },
+      "certainty": {
+        "successes": 20,
+        "total": 20,
+        "rate": 1.0
+      },
+      "scope": {
+        "successes": 18,
+        "total": 20,
+        "rate": 0.9
+      },
+      "governance_relevance": {
+        "successes": 16,
+        "total": 20,
+        "rate": 0.8
+      }
+    },
+    "component_quadratic_weighted_kappa": {
+      "materiality": 0.9184782608695652,
+      "certainty": 0.8502994011976048,
+      "scope": -0.29629629629629606,
+      "governance_relevance": -0.10144927536231885
+    },
+    "direction_exact": {
+      "successes": 6,
+      "total": 20,
+      "rate": 0.3
+    },
+    "direction_positive_negative_flips": 0,
+    "importance_spearman_by_class": {
+      "earnings_forecast": {
+        "n": 3,
+        "rho": null
+      },
+      "major_contract": {
+        "n": 3,
+        "rho": 1.0
+      },
+      "dividend_distribution": {
+        "n": 5,
+        "rho": 1.0
+      },
+      "ownership_change": {
+        "n": 5,
+        "rho": 0.917662935482247
+      }
+    },
+    "gate": null
+  },
+  "invalid_record_ids": [],
+  "gate_results": {
+    "schema_valid_rate_gte_0_98": true,
+    "classification_macro_f1_gte_0_85": true,
+    "key_field_precision_gte_0_90": false,
+    "key_field_recall_gte_0_80": true,
+    "numeric_accuracy_gte_0_90": false,
+    "evidence_support_gte_0_90": false,
+    "unsupported_fact_rate_lte_0_05": false
+  }
+}

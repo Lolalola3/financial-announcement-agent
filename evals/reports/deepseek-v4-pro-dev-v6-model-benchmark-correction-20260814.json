@@ -1,0 +1,17 @@
+{
+  "correction_version": "deterministic_post_repair_stabilization_v1",
+  "source_record_id": "1225468698",
+  "parent_prediction": "evals\\predictions\\deepseek-v4-pro-dev-v6-model-benchmark-20260814.jsonl",
+  "parent_prediction_sha256": "5bc6a4928b2d6f10a4377323bca4896b24f91c635a40e659a4685f0221ff77c2",
+  "corrected_prediction": "evals\\predictions\\deepseek-v4-pro-dev-v6-model-benchmark-corrected-20260814.jsonl",
+  "corrected_prediction_sha256": "b4efe1adfef523ec2b15c860b95a62b15d48c6bbac29925203dbc861957eb651",
+  "extract_artifact_sha256": "d3d9f908748fd006047248af563606c51d230dfb42e84b060777e541e17054f0",
+  "repair_artifact_sha256": "965b006dd79a01884711416b2ba8ff63e165e18c50e4c13fe06dd385d22be82c",
+  "provider_calls_added": 0,
+  "original_schema_error": "LOCAL_INPUT_OR_VALIDATION_FAILED",
+  "corrected_score_status": "manual_review",
+  "corrected_error_codes": [
+    "REPAIR_EXHAUSTED",
+    "LLM_INVALID_JSON"
+  ]
+}

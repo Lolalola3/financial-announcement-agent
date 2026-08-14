@@ -1,0 +1,13 @@
+{
+  "version": "coverage_manifest_v1",
+  "mode": "synthetic_engineering_plan",
+  "requested": 100,
+  "category_quotas": {
+    "earnings_forecast": 25,
+    "major_contract": 25,
+    "dividend_distribution": 25,
+    "ownership_change": 25
+  },
+  "records": [],
+  "warning": "No LIVE CNINFO records were fabricated; populate only after explicit source-contract smoke."
+}

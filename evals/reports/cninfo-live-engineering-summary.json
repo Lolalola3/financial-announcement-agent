@@ -1,0 +1,54 @@
+{
+  "report_version": "cninfo_live_engineering_summary_v1",
+  "status": "engineering_sample_verified",
+  "source": "cninfo",
+  "source_contract_version": "source_contract_v1",
+  "tested_at": "2026-08-12T13:00:00+08:00",
+  "purpose": "non-commercial interview engineering sample",
+  "query_window": {
+    "start_date": "2026-01-01",
+    "end_date": "2026-08-12"
+  },
+  "live_query_scope": {
+    "markets": [
+      "sz",
+      "sh",
+      "bj"
+    ],
+    "categories": [
+      "earnings_forecast",
+      "major_contract",
+      "dividend_distribution",
+      "ownership_change"
+    ],
+    "pages_per_query": 1,
+    "first_pass_queries": 12,
+    "first_pass_candidates_discovered": 360,
+    "first_pass_manifest_selected": 52,
+    "major_contract_keyword_supplement_selected": 13
+  },
+  "combined_unique_candidates": 65,
+  "independent_category_matches": {
+    "earnings_forecast": 8,
+    "major_contract": 11,
+    "dividend_distribution": 13,
+    "ownership_change": 9,
+    "total": 41
+  },
+  "pipeline_coverage": {
+    "pdf_cas": 65,
+    "announcement_versions": 65,
+    "documents": 65
+  },
+  "evidence_hashes": {
+    "first_pass_manifest_sha256": "3568eae691cd026a6606d142b2534a0c85066701c95ad5599122b8e322006fab",
+    "major_contract_supplement_manifest_sha256": "04c787c1ec43ede79d25bff6e785f6aba0d2cf45d7e436b7c4292a378e31c9ed",
+    "sorted_logical_identity_hashes_sha256": "76741b97f3bc390b3e68bfe778b29ac08a00f874ff6b57948a1dda70481bea50"
+  },
+  "live_pagination_scope": "three-market first-page smoke; multi-page stop rules are verified by frozen HTTP fixtures",
+  "gold_status": "not_gold",
+  "secrets_recorded": false,
+  "cookies_recorded": false,
+  "announcement_text_recorded": false,
+  "commercial_authorization": false
+}

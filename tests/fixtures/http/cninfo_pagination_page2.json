@@ -1,0 +1,13 @@
+{
+  "announcements": [
+    {
+      "announcementId": "p2-a",
+      "adjunctUrl": "finalpage/p2-a.pdf",
+      "announcementTitle": "第二页A",
+      "secCode": "600003",
+      "secName": "C公司",
+      "announcementTime": 1767312120000
+    }
+  ],
+  "totalAnnouncement": 3
+}

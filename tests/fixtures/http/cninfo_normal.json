@@ -1,0 +1,21 @@
+{
+  "announcements": [
+    {
+      "announcementId": 10001,
+      "adjunctUrl": "finalpage/2026-01-02/10001.PDF",
+      "announcementTitle": "2025年度业绩预告",
+      "secCode": "000001",
+      "secName": "甲公司",
+      "announcementTime": 1767312000000
+    },
+    {
+      "announcementId": "10002",
+      "adjunctUrl": "/finalpage/2026-01-02/10002.PDF",
+      "announcementTitle": "2025年度业绩预告修订",
+      "secCode": "000002",
+      "secName": "乙公司",
+      "announcementTime": "1767312060000"
+    }
+  ],
+  "totalAnnouncement": 2
+}

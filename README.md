@@ -1,0 +1,134 @@
+# Financial Announcement Agent
+
+[![CI](https://github.com/Lolalola3/financial-announcement-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Lolalola3/financial-announcement-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+一个面向 A 股公开公告的一周 MVP：保存原件与来源证据，进行可定位的类型化抽取，
+由版本化代码 rubric 计算研究队列重要性，并支持离线复演、恢复和人工复核。
+
+当前实现遵循以下边界：Core 在 Windows/Python 3.11、无 GPU、无网络、无 API key
+条件下可运行；OCR 执行、FTS/RAG、Qdrant、Streamlit 和 FastAPI 不属于 Core。
+FastAPI 仅在 optional extra 中提供薄查询接口，不进入 Core 测试依赖。
+`deepseek-v4-flash` 已通过完整混合 contract suite；离线演示仍默认使用 `ReplayLLMAdapter`，
+联网动作必须显式传 `--live`。
+
+## 安装
+
+```powershell
+uv sync --frozen --extra dev
+```
+
+## 运行与验证
+
+```powershell
+uv run alembic upgrade head
+uv run announcement-agent doctor
+uv run ruff check .
+uv run mypy app
+uv run pytest -q
+uv run announcement-agent demo --offline
+uv run announcement-agent process offline-earnings-001 --offline
+uv run announcement-agent run --offline
+uv run announcement-agent resume --offline
+uv run announcement-agent show
+uv run announcement-agent export data/exports/results.json
+uv run announcement-agent evaluate --offline
+uv run announcement-agent fetch --start-date 2026-01-01 --end-date 2026-08-12 `
+  --per-category 13 --page-limit 1 --live
+uv run announcement-agent llm-contract --live
+uv run announcement-agent llm-contract-full --live
+uv run announcement-agent process-live --live
+uv run announcement-agent evaluate-quality-live --live --split dev `
+  --output evals/predictions/deepseek-dev-live.jsonl
+uv run announcement-agent score-quality `
+  --prediction evals/predictions/deepseek-dev-live.jsonl `
+  --split dev `
+  --output evals/reports/deepseek-dev-quality-local.json
+uv run announcement-agent retrieval-build --tokenizer bigram
+uv run announcement-agent retrieval-search "OLED"
+uv run announcement-agent retrieval-evaluate
+```
+
+`llm-contract-full --live` 是唯一允许使用最小合同启动四类真实抽取的入口；普通
+`process-live --live` 只接受已经通过的完整混合合同报告。
+
+`run_demo.ps1` 等价于离线 demo。相同原件 content hash 重跑不创建新版本；相同
+`content/prompt/schema/model/generation_config` fingerprint 会命中分析缓存，不再次读取 Replay。
+
+人工复核使用不可覆盖版本：
+
+```powershell
+uv run announcement-agent review-export data/review/open.json
+# 编辑 corrected_analysis 后
+uv run announcement-agent review-import data/review/open.json
+```
+
+## 已实现范围
+
+- 巨潮三市场 LIVE、fixture 多页分页契约、append-only raw provenance、确定性 manifest；2026-08-12
+  已采集并解析 100 条真实候选，构建 40 条 AI 预标注评测集（dev/frozen_test 各 20 条、每类各 5 条）；
+- HTTPS/逐跳 allowlist/MIME/magic/大小/SHA-256/同卷原子 CAS、限流/退避/熔断；
+- PyMuPDF 原生逐页解析、低质/扫描检测和 `ocr=off` review 路由；
+- 四类 Pydantic discriminated union、正文事实页码证据、Decimal/区间门控；
+- Replay/DeepSeek LLM 边界、一次 failed-fields-only repair、确定性 rubric/quality/caps/方向；
+- SQLite/Alembic、lease 恢复、single/batch/resume/export/review、100 条真实来源漏斗及离线工程复演；
+- 盲输入、禁历史生成缓存、错误保留分母的正式 LIVE runner，以及独立 schema/分类/字段/数值/证据/评分评测器。
+- Core gate 后的薄 FastAPI optional extra：health、公告查询、run status 与 review 队列；不在 HTTP
+  请求内执行耗时工作。
+
+## 实际限制与未通过指标
+
+- 巨潮技术 contract 已通过低频面试样本验证，但 `robots.txt` 404/规则页 500 不等于商业授权；
+  长期或商业采集仍需站点授权和法务复核。
+- DeepSeek `deepseek-v4-flash` 完整混合合同和四类真实端到端链路已通过；模型不参与最终评分，
+  未通过的事实字段按一次 repair 上限降为 missing/manual review。
+- 当前标签口径是“AI预标注评测集”，不是人工 gold 或专家共识。20 条 frozen_test 的真实 LIVE 指标：
+  schema-valid `100%`、四类 Macro-F1 `1.000`、关键字段 micro P/R/F1 `85.6%/81.5%/83.5%`、
+  数值正确率 `82.5%`、语义裁决后证据支持率 `91.1%`、不受支持事实/摘要率 `11.0%`。
+  其中字段精确率、数值正确率和不受支持率未过设计门槛，主要失败集中在重大合同；尚未做人工复核、
+  隔日复标、自然日期外部 holdout 和 10 条三次无缓存稳定性评测。
+- OCR 执行、Qdrant、Streamlit 未实现；FastAPI 仅实现 optional extra 下的薄查询接口。可选 FTS5
+  已实现可重建的 latest-view 页级索引、metadata filter、hash-bound citation 和 10 条冻结查询评测；
+  它不属于 Core，当前真实索引 529 页，Recall@5/MRR/filter accuracy 均为 `1.0`，citation precision
+  为 `45.5%`，不能据此声称开放域 RAG 质量或生产能力。
+  它们不属于当前 Core，也不影响 doctor。
+- SQLite 只承诺本机单写者；不支持多 worker 或公网生产部署。
+- 缓存命中会复核本地 PDF magic 与 SHA-256；当前没有周期性远端 ETag/Last-Modified 重验证，
+  因而源站若在同一 URL 原地替换内容，需显式重新抓取策略后才能发现。
+- `resume` 的过期 lease 已做数据库集成测试，尚未对真实进程强杀做多阶段 E2E 彩排。
+- v7/v2（重大合同 schema、字段充分性门控和 RubricProposal）已完成 dev A/B，但没有晋级：对 20 条
+  dev 的离线重算显示 schema-valid 从 `100%` 降为 `70%`，关键字段 F1 从 `82.6%` 降为 `68.6%`；
+  因共享实验调用预算已耗尽且候选失败，10×3 稳定性未运行，自然日期 holdout 保持 pending。
+  详情见 `evals/reports/candidate-v7-decision-20260813.json`，主线默认仍为 v6/v1。
+- `deepseek-v4-pro` 已于 2026-08-14 通过精确模型完整合同，并在固定 v6/v1、同一 20 条 dev、
+  无缓存条件下与 `deepseek-v4-flash` 比较。Pro 的 schema/Macro-F1 同为 `100%/1.0`，但关键
+  字段 P/R/F1 为 `83.9%/78.5%/81.1%`，低于 Flash 的 `85.2%/80.2%/82.6%`；数值正确率
+  `77.2%` 高于 `73.7%`，证据支持率仅小幅提高 `0.5` 个百分点。Pro 少 8 次调用，但供应商
+  累计延迟高 `39%`，按 2026-08-14 官方 cache-miss 单价估算费用约为 Flash 的 `2.67` 倍。
+  Pro 仍只通过 7 个正式 gate 中的 schema 与分类两项，故不晋级，默认继续使用 Flash。
+  完整裁决见 `evals/reports/deepseek-v4-pro-vs-flash-dev-v1.json`。
+
+## 真实 DeepSeek 验证（2026-08-12）
+
+- exact provider/model：`deepseek/deepseek-v4-flash`；prompt v6 完整混合合同已通过，冻结时间
+  `2026-08-12T16:35:56.648473+00:00`，`doctor` 显示 `llm_live=available`。
+- 四类真实 CNINFO 公告均已完成 PDF 解析、规则分类、DeepSeek 抽取、逐字证据定位、Pydantic
+  业务验证、rubric_v1 评分及 SQLite 持久化；34 个保留正文事实的 raw/evidence 均可定位。
+- PDF 版式换行只通过确定性空白对齐找到候选位置；持久化前会替换为单页中的真实连续原字符，
+  标点或文字有差异仍拒绝。
+- 当前冻结结果：重大合同为 `eligible`；业绩预告、分红送转、股权变动因一次 repair 后仍有
+  字段无法严格通过而进入 `manual_review`。这是 fail-closed 结果，不等于模型调用失败。
+- 完整合同实际验证四类 schema、8,775-token 长输入、`finish_reason=length` 截断拒绝、401、
+  usage/latency、temperature/top_p/thinking、单失败字段 repair 和报告脱敏；403/429/5xx/timeout
+  使用 `MockTransport` 故障注入，未轰击供应商；真实 refusal 未诱导，报告明确标注未验证。
+- 相同四条再次运行 `process-live --live` 时 `provider_calls=0`，不会重复下载或调用模型。
+- 20 条 frozen_test 只运行一次，20/20 成功，29 次真实模型调用（含 9 次一次性字段修复）；
+  输入 62,203 tokens、输出 19,000 tokens、供应商累计延迟 118,752ms。报告为
+  `evals/reports/deepseek-frozen-quality-v6-adjudicated.json`；结论仅表示与 AI 预标注的一致性，
+  不能外推为真实事实准确率或生产保证。
+- 本项目仅用于面试演示与工程研究，不构成投资建议、收益预测或数据许可意见。
+
+详细边界见 `docs/assumptions-and-limits.md`、`docs/sources-compliance.md` 和
+`evals/reports/replay-engineering.json`、`evals/reports/cninfo-live-engineering-summary.json` 和
+`evals/reports/deepseek-contract-live-v6.json`、`evals/dataset-card-ai-prelabel-v1.md` 和
+`evals/reports/formal-quality-deepseek-v6.md`。

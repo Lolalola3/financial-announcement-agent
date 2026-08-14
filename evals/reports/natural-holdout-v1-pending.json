@@ -1,0 +1,11 @@
+{
+  "plan_version": "natural_holdout_v1",
+  "status": "pending",
+  "candidate_frozen_at": null,
+  "reason": "candidate v7 was not promoted; natural holdout may only start after a candidate is frozen",
+  "minimum_records": 20,
+  "selection": "complete consecutive post-freeze trading days in natural source order",
+  "coverage_window_guard": "records must be later than both the original 2026-08-12 coverage end and candidate freeze",
+  "frozen_test_overlap_forbidden": true,
+  "provider_calls": 0
+}

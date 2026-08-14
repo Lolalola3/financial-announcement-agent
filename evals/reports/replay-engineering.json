@@ -1,0 +1,835 @@
+{
+  "report_version": "evaluation_report_v1",
+  "mode": "REPLAY",
+  "corpus": "synthetic_engineering_100",
+  "warning": "Replicated synthetic fixtures validate orchestration only; they are not CNINFO coverage, human gold, natural holdout, or LIVE model quality evidence.",
+  "funnel": {
+    "discovered": 100,
+    "download_attempted": 100,
+    "downloaded": 100,
+    "eligible": 100,
+    "completed": 100,
+    "manual_review": 0,
+    "insufficient_data": 0,
+    "terminal_failed": 0
+  },
+  "offline_eligible_e2e": {
+    "successes": 100,
+    "total": 100,
+    "rate": 1.0,
+    "wilson_95": [
+      0.9630065017930143,
+      1.0
+    ]
+  },
+  "live_model_gates": {
+    "status": "blocked_no_validated_exact_model_contract",
+    "schema_valid": null,
+    "classification_macro_f1": null,
+    "field_precision": null,
+    "field_recall": null,
+    "evidence_support": null
+  },
+  "records": [
+    {
+      "engineering_id": "offline-earnings-001-replica-01",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-02",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-03",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-04",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-05",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-06",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-07",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-08",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-09",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-10",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-11",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-12",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-13",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-14",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-15",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-16",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-17",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-18",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-19",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-20",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-21",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-22",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-23",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-24",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-earnings-001-replica-25",
+      "category": "earnings_forecast",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-01",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-02",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-03",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-04",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-05",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-06",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-07",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-08",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-09",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-10",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-11",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-12",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-13",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-14",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-15",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-16",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-17",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-18",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-19",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-20",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-21",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-22",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-23",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-24",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-contract-001-replica-25",
+      "category": "major_contract",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-01",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-02",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-03",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-04",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-05",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-06",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-07",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-08",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-09",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-10",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-11",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-12",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-13",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-14",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-15",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-16",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-17",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-18",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-19",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-20",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-21",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-22",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-23",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-24",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-dividend-001-replica-25",
+      "category": "dividend_distribution",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-01",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-02",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-03",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-04",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-05",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-06",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-07",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-08",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-09",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-10",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-11",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-12",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-13",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-14",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-15",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-16",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-17",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-18",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-19",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-20",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-21",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-22",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-23",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-24",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    },
+    {
+      "engineering_id": "offline-ownership-001-replica-25",
+      "category": "ownership_change",
+      "eligible": true,
+      "completed": true,
+      "mode": "replay",
+      "synthetic": true
+    }
+  ]
+}

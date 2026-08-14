@@ -1,0 +1,10 @@
+{
+  "announcements": [
+    {
+      "announcementId": "missing-pdf-field",
+      "announcementTitle": "缺少附件字段",
+      "secCode": "000999"
+    }
+  ],
+  "totalAnnouncement": 1
+}

@@ -1,0 +1,40 @@
+{
+  "report_version": "deepseek_live_extraction_observations_v1",
+  "status": "experimental_observations_only",
+  "tested_at": "2026-08-12T12:45:00+08:00",
+  "provider": "deepseek",
+  "model": "deepseek-v4-pro",
+  "thinking": "disabled",
+  "observations": [
+    {
+      "category": "earnings_forecast",
+      "source_logical_identity_sha256": "e880c37f4c3a177d90e54d484c22b8bac2bc322b526b61116180b8b3730d77ee",
+      "content_sha256": "79623def56b562b0850721572b5cb3c881dc497b0ac32cb901bac5dc207017e5",
+      "failed_fields": [
+        "/payload/change_reason"
+      ],
+      "error_codes": [
+        "EVIDENCE_NOT_LOCATABLE_CRITICAL"
+      ],
+      "repair_attempts": 1,
+      "final_status": "manual_review"
+    },
+    {
+      "category": "major_contract",
+      "source_logical_identity_sha256": "c631b0026fb522ba6d1de4fcf3973dad2129ca7a905028949b71dac487ef62df",
+      "content_sha256": "b74f6c55132e2ca51c9dc287979de72ebafc1ae18170f6279fdb377d4f4f7305",
+      "failed_fields": [
+        "/payload/currency"
+      ],
+      "error_codes": [
+        "EVIDENCE_NOT_LOCATABLE_CRITICAL"
+      ],
+      "repair_attempts": 0,
+      "final_status": "manual_review"
+    }
+  ],
+  "reproducibility": "ad-hoc observations; raw model outputs were intentionally not retained and these are not a contract-suite result",
+  "secrets_recorded": false,
+  "prompt_or_document_recorded": false,
+  "raw_model_output_recorded": false
+}

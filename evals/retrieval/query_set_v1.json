@@ -1,0 +1,66 @@
+{
+  "version": "retrieval_query_set_v1",
+  "scope": "10 frozen dev-only Chinese disclosure fact queries; no LLM answers",
+  "cases": [
+    {
+      "query_id": "q01_earnings_growth_reason",
+      "query": "真真老老 福建立兴 业务增长",
+      "relevant_identities": ["cninfo:1225436137@94225041-07ae-4044-8d9f-96f3ea597e8f#page=2"],
+      "filters": {"category": "earnings_forecast"}
+    },
+    {
+      "query_id": "q02_earnings_correction_reason",
+      "query": "工程项目 增量变更 减值损失",
+      "relevant_identities": ["cninfo:1225085879@62bfb9fa-2011-483c-a604-58a18849561a#page=2"],
+      "filters": {"issuer_code": "920964"}
+    },
+    {
+      "query_id": "q03_contract_oled_project",
+      "query": "TCL华星 第8.6代 印刷OLED 洁净2包 项目名称",
+      "relevant_identities": ["cninfo:1225385228@de7e8cc2-afc1-4465-b9b2-3c41d840b93a#page=3"],
+      "filters": {"category": "major_contract"}
+    },
+    {
+      "query_id": "q04_contract_grid_award",
+      "query": "特高压项目 第三次材料 公开招标采购",
+      "relevant_identities": ["cninfo:1225429232@b56d2e49-61b5-4fa4-8717-9f4f5c6315e2#page=1"],
+      "filters": {"issuer_code": "300265"}
+    },
+    {
+      "query_id": "q05_dividend_cash",
+      "query": "现有总股本52,800万股 每10股派现金0.75元",
+      "relevant_identities": ["cninfo:1225460462@54331408-a422-40ab-8823-7ff58a8b0c15#page=1"],
+      "filters": {"category": "dividend_distribution"}
+    },
+    {
+      "query_id": "q06_dividend_base",
+      "query": "应分配股数199,703,468股 每10股派1.00元",
+      "relevant_identities": ["cninfo:1225413519@73ad2da2-e101-4154-8ef5-05197090abac#page=1"],
+      "filters": {"issuer_code": "920639"}
+    },
+    {
+      "query_id": "q07_ownership_disposal_plan",
+      "query": "丁振红 计划减持数量 1,750,000",
+      "relevant_identities": ["cninfo:1225463946@1f31804c-7754-4911-9686-86936ea6bb83#page=1"],
+      "filters": {"category": "ownership_change"}
+    },
+    {
+      "query_id": "q08_ownership_increase_people",
+      "query": "王文学 赵威 陈怀洲 庄永 钟坚 黎毓珊",
+      "relevant_identities": ["cninfo:1225468698@e01b2b28-82e3-4fe3-93b3-fee47caed376#page=3"],
+      "filters": {"issuer_code": "600340"}
+    },
+    {
+      "query_id": "q09_contract_shipping_term",
+      "query": "西芒杜矿石产品 长期运输协议 合约期25年",
+      "relevant_identities": ["cninfo:1225434474@49b9c09a-a2c7-49fd-9569-4c70f5785395#page=2"],
+      "filters": {"category": "major_contract"}
+    },
+    {
+      "query_id": "q10_dividend_buyback_base",
+      "query": "总股本298,401,360.00股 回购专用证券账户",
+      "relevant_identities": ["cninfo:1225463845@e6d5dd3c-93be-49f6-8a34-71c092d4fd2b#page=1"],
+      "filters": {"issuer_code": "688700"}
+    }
+  ]
+}

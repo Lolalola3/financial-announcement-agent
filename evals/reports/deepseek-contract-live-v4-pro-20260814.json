@@ -1,0 +1,187 @@
+{
+  "contract_version": "deepseek_full_extraction_contract_suite_v2",
+  "suite_scope": "full_extraction_contract_suite",
+  "suite_kind": "mixed_actual_provider_and_fault_injection",
+  "status": "passed",
+  "provider": "deepseek",
+  "base_url": "https://api.deepseek.com/",
+  "chat_path": "/chat/completions",
+  "requested_model": "deepseek-v4-pro",
+  "response_model": "deepseek-v4-pro",
+  "tested_at": "2026-08-14T03:49:33.788557+00:00",
+  "thinking": "disabled",
+  "response_format": "json_object",
+  "prompt_version": "extract.evidence.v6",
+  "schema_version": "extraction.v1",
+  "max_tokens": 8192,
+  "temperature": 0,
+  "top_p": 1,
+  "timeout_seconds": 120.0,
+  "payload_keys": [
+    "confidence",
+    "evidence_anchors",
+    "predicted_category"
+  ],
+  "request_fingerprint": "eb815efb820bc39e22b035ec1685e63be9973d58a0253278d721777713db78e8",
+  "secrets_recorded": false,
+  "prompt_or_document_recorded": false,
+  "typed_schema_results": [
+    {
+      "source_announcement_id": "1225436137",
+      "category": "earnings_forecast",
+      "analysis_id": "5c72872d-e5d8-4df2-ad36-1603116c5f79",
+      "present_evidence_facts": 11,
+      "score_status": "eligible",
+      "request_fingerprint": "cbe2cefe1bbc9b903b9ae4da676776d8d8230e2311c226b0886b0deec50308c6"
+    },
+    {
+      "source_announcement_id": "1225385228",
+      "category": "major_contract",
+      "analysis_id": "665a6324-a6cf-44b2-a5ba-7fb1b6251d5e",
+      "present_evidence_facts": 9,
+      "score_status": "eligible",
+      "request_fingerprint": "cb8e66b6662ee7abb1b1bab2db6e2029302ba04908b3bee1c576f1a9a2679291"
+    },
+    {
+      "source_announcement_id": "1225460462",
+      "category": "dividend_distribution",
+      "analysis_id": "5b28d6ea-5db9-4ee4-9119-a16354ed6bab",
+      "present_evidence_facts": 7,
+      "score_status": "eligible",
+      "request_fingerprint": "92bc549f225ee7351074fd569ec41303246db325a2b4a13ae245f6224830bafc"
+    },
+    {
+      "source_announcement_id": "1225463946",
+      "category": "ownership_change",
+      "analysis_id": "7cf8c206-e034-408f-9f25-aaa24c270430",
+      "present_evidence_facts": 10,
+      "score_status": "eligible",
+      "request_fingerprint": "9a85d2a45f26ab8651dfd508ec4b7d81d708b3fafce938c0ed75fda1086e2d59"
+    }
+  ],
+  "probe_summary": {
+    "long_input": {
+      "input_tokens": 8775,
+      "output_tokens": 48,
+      "latency_ms": 2672,
+      "complete_json_contract_verified": true,
+      "tail_category_accuracy_required": false
+    },
+    "truncation": {
+      "actual_provider_event": true,
+      "rejected": true
+    },
+    "http_errors": {
+      "actual_401": true,
+      "simulated_403_429_5xx_timeout": true,
+      "simulation_suite": "tests/unit/test_deepseek.py"
+    },
+    "generation_parameters": {
+      "temperature": 0,
+      "top_p": 1,
+      "thinking": "disabled",
+      "seed_accepted": true,
+      "seed_determinism_guaranteed": false
+    },
+    "repair": {
+      "failed_fields": [
+        "action"
+      ],
+      "verified_fields_modified": false,
+      "evidence_supported": true
+    },
+    "refusal": {
+      "actual_provider_refusal_induced": false,
+      "safe_rejection_path_tested_offline": true
+    }
+  },
+  "unverified_provider_behaviors": [
+    "refusal"
+  ],
+  "typed_schema_results_hash": "7b8f56b074abe58b8bad6fda1783aeb4ece5e68c5b96e486348cc9c3381f3dd7",
+  "probe_summary_hash": "e8c87c04818773a84a730e460a6940b818ce27564b2f5074e2df627ef7cbeaf4",
+  "gate_evidence_hash": "41a870df5cbc86b9134481d36e99131c5acbe5333fa5c5bc812217235dd2b69d",
+  "profile_hash": "e55756bcd4df7d08f861069d50487beac87fc06984c080dee2e2ff772a4e6915",
+  "suite_gates": [
+    {
+      "name": "exact_model_endpoint",
+      "status": "passed",
+      "verification_mode": "actual_provider",
+      "tested_at": "2026-08-14T03:49:33.788557+00:00",
+      "request_fingerprint": "88f62e629cc13e024ca581bf4e21d862c46230d153e242925231ba864467876d",
+      "profile_hash": "e55756bcd4df7d08f861069d50487beac87fc06984c080dee2e2ff772a4e6915"
+    },
+    {
+      "name": "failed_field_repair",
+      "status": "passed",
+      "verification_mode": "actual_provider",
+      "tested_at": "2026-08-14T03:49:33.788557+00:00",
+      "request_fingerprint": "219d9f8d8b33f2f1ab1ed396f4cc837d8116e48479b6a417f6c90f6a51c92b4d",
+      "profile_hash": "e55756bcd4df7d08f861069d50487beac87fc06984c080dee2e2ff772a4e6915"
+    },
+    {
+      "name": "fingerprint_redaction",
+      "status": "passed",
+      "verification_mode": "local_integrity",
+      "tested_at": "2026-08-14T03:49:33.788557+00:00",
+      "request_fingerprint": "eb815efb820bc39e22b035ec1685e63be9973d58a0253278d721777713db78e8",
+      "profile_hash": "e55756bcd4df7d08f861069d50487beac87fc06984c080dee2e2ff772a4e6915"
+    },
+    {
+      "name": "four_typed_schemas",
+      "status": "passed",
+      "verification_mode": "actual_provider",
+      "tested_at": "2026-08-14T03:49:33.788557+00:00",
+      "request_fingerprint": "cfe7d67661f2e1ad03f7ca38e6b4565a110be51b00c4620915bb28591e07564f",
+      "profile_hash": "e55756bcd4df7d08f861069d50487beac87fc06984c080dee2e2ff772a4e6915"
+    },
+    {
+      "name": "generation_parameters",
+      "status": "passed",
+      "verification_mode": "actual_provider",
+      "tested_at": "2026-08-14T03:49:33.788557+00:00",
+      "request_fingerprint": "8ce4022a12902150086c8292ba16b5eb0748d2e06e57c21b4e38da1b30c64334",
+      "profile_hash": "e55756bcd4df7d08f861069d50487beac87fc06984c080dee2e2ff772a4e6915"
+    },
+    {
+      "name": "http_error_matrix",
+      "status": "passed",
+      "verification_mode": "mixed_actual_and_injected",
+      "tested_at": "2026-08-14T03:49:33.788557+00:00",
+      "request_fingerprint": "90efd53ef2fb0909f0a86401dd490f5c582a846e82a7dc8ecc9a5e6a6a3513df",
+      "profile_hash": "e55756bcd4df7d08f861069d50487beac87fc06984c080dee2e2ff772a4e6915"
+    },
+    {
+      "name": "invalid_truncated_refusal",
+      "status": "passed",
+      "verification_mode": "mixed_actual_and_offline",
+      "tested_at": "2026-08-14T03:49:33.788557+00:00",
+      "request_fingerprint": "0a47d2bb30d0007e8118e1cdefcbf5c61fe93f7cf0fe66d70dd2ccecac78c62d",
+      "profile_hash": "e55756bcd4df7d08f861069d50487beac87fc06984c080dee2e2ff772a4e6915"
+    },
+    {
+      "name": "long_input_limits",
+      "status": "passed",
+      "verification_mode": "actual_provider",
+      "tested_at": "2026-08-14T03:49:33.788557+00:00",
+      "request_fingerprint": "abb8b04d84d2f2a68445ce5622207b75984d141ec37f22ed58393f91e2b7aa23",
+      "profile_hash": "e55756bcd4df7d08f861069d50487beac87fc06984c080dee2e2ff772a4e6915"
+    },
+    {
+      "name": "minimum_json",
+      "status": "passed",
+      "verification_mode": "actual_provider",
+      "tested_at": "2026-08-14T03:49:33.788557+00:00",
+      "request_fingerprint": "88f62e629cc13e024ca581bf4e21d862c46230d153e242925231ba864467876d",
+      "profile_hash": "e55756bcd4df7d08f861069d50487beac87fc06984c080dee2e2ff772a4e6915"
+    },
+    {
+      "name": "usage_tokens_latency",
+      "status": "passed",
+      "verification_mode": "actual_provider",
+      "tested_at": "2026-08-14T03:49:33.788557+00:00",
+      "request_fingerprint": "abb8b04d84d2f2a68445ce5622207b75984d141ec37f22ed58393f91e2b7aa23",
+      "profile_hash": "e55756bcd4df7d08f861069d50487beac87fc06984c080dee2e2ff772a4e6915"
+    }
+  ]
+}
