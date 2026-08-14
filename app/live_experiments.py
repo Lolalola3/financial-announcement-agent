@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Literal, cast
 
 from sqlalchemy import func, or_, select
+from sqlalchemy.engine import Engine
 
 from app.adapters.llm.base import LLMRequest, LLMResponse
 from app.adapters.llm.deepseek import DeepSeekLLMAdapter
@@ -38,13 +39,18 @@ from app.formal_evaluation import (
     _failure_prediction,
     _index_raw_records,
     _process_identity,
+    _RawRecord,
     _safe_error_code,
     _write_json,
     _write_predictions,
     load_split_identities,
 )
 from app.live_llm import load_deepseek_local_profile, load_valid_contract_report
-from app.pipeline.extract import CANDIDATE_EXTRACT_PROMPT_VERSION, EXTRACT_PROMPT_VERSION
+from app.pipeline.extract import (
+    CANDIDATE_EXTRACT_PROMPT_VERSION,
+    EXTRACT_PROMPT_VERSION,
+    MAJOR_CONTRACT_V8_PROMPT_VERSION,
+)
 from app.quality_evaluation import (
     GoldRecord,
     PredictionRecord,
@@ -370,6 +376,266 @@ def run_dev_prompt_ab(
     if not ledger.can_start():
         engine.dispose()
         raise RuntimeError("EXPERIMENT_SHARED_BUDGET_STOPPED")
+    return _execute_dev_prompt_ab(
+        output_dir=output_dir,
+        report_path=report_path,
+        contract_report=contract_report,
+        model=model,
+        experiment_id=experiment_id,
+        settings=settings,
+        plan=plan,
+        identity_by_id=identity_by_id,
+        contract=contract,
+        api_key=api_key,
+        llm_settings=llm_settings,
+        tested_at=tested_at,
+        engine=engine,
+        repository=repository,
+        rubric=rubric,
+        raw_index=raw_index,
+        ledger=ledger,
+    )
+
+
+def run_major_contract_prompt_v8_ab(
+    *,
+    split_path: Path = Path("evals/frozen_split_v1.json"),
+    output_dir: Path = Path("evals/experiments/major-contract-v8-ab"),
+    local_config: Path = Path("config/llm.local.toml"),
+    contract_report: Path = Path("evals/reports/deepseek-contract-live-v6.json"),
+    model: str = "deepseek-v4-flash",
+    experiment_id: str = "major-contract-v8-ab",
+    settings: AppSettings | None = None,
+) -> dict[str, object]:
+    """Run a cache-free, paired v7/v2 versus v8/v2 test on five contract dev rows."""
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report_path = output_dir / "report.json"
+    if report_path.exists():
+        raise FileExistsError("v8 A/B output is append-only; choose another output directory")
+    settings = settings or AppSettings.from_environment()
+    settings.ensure_local_directories()
+    upgrade_database(settings.storage.database_path)
+    all_dev = load_split_identities(split_path, split="dev")
+    frozen_ids = {item.record_id for item in load_split_identities(split_path, split="frozen_test")}
+    gold = _gold()
+    contract_gold = tuple(
+        item
+        for item in gold
+        if item.split == "dev" and item.gold_category == AnnouncementCategory.MAJOR_CONTRACT
+    )
+    contract_ids = {item.record_id for item in contract_gold}
+    identities = tuple(item for item in all_dev if item.record_id in contract_ids)
+    if len(identities) != 5 or len(contract_gold) != 5:
+        raise ValueError("v8 A/B requires exactly five major-contract dev records")
+    if contract_ids & frozen_ids:
+        raise ValueError("frozen-test records are forbidden in v8 A/B")
+    contract, api_key, llm_settings, tested_at = _load_live_context(
+        settings=settings,
+        local_config=local_config,
+        contract_report=contract_report,
+        model=model,
+    )
+    engine = build_engine(settings.storage.database_path)
+    repository = Repository(engine)
+    rubric = load_rubric(settings.rubric_path)
+    raw_index = _index_raw_records(settings.storage.data_dir, identities)
+    ledger = _BudgetLedger(ExperimentBudget())
+    hard_call_cap = 30
+    variants = {
+        "A": (CANDIDATE_EXTRACT_PROMPT_VERSION, "extraction.v2"),
+        "B": (MAJOR_CONTRACT_V8_PROMPT_VERSION, "extraction.v2"),
+    }
+    run_ids = {
+        variant: repository.start_run(
+            "live", hashlib.sha256(f"{experiment_id}|{variant}".encode()).hexdigest()
+        )
+        for variant in variants
+    }
+    runs = {
+        variant: _run_metadata(
+            run_id=run_ids[variant],
+            model=model,
+            tested_at=tested_at,
+            prompt_version=prompt_version,
+            schema_version=schema_version,
+            rubric=rubric,
+            settings=settings,
+        )
+        for variant, (prompt_version, schema_version) in variants.items()
+    }
+    delegate = DeepSeekLLMAdapter(llm_settings)
+    previous_key = os.environ.get(llm_settings.api_key_env)
+    os.environ[llm_settings.api_key_env] = api_key
+    predictions: dict[str, list[PredictionRecord]] = {"A": [], "B": []}
+    observations: list[dict[str, object]] = []
+    try:
+        sequence = 0
+        for index, identity in enumerate(identities):
+            order = ("A", "B") if index % 2 == 0 else ("B", "A")
+            for variant in order:
+                sequence += 1
+                prompt_version, schema_version = variants[variant]
+                logical_hash = _logical_hash(identity, model)
+
+                def can_start_call() -> bool:
+                    return ledger.usage.calls < hard_call_cap and ledger.can_start()
+
+                adapter = ExperimentNoCacheAuditedAdapter(
+                    delegate,
+                    repository=repository,
+                    data_dir=settings.storage.data_dir,
+                    experiment_id=experiment_id,
+                    execution_id=run_ids[variant],
+                    logical_input_hash=logical_hash,
+                    can_start_call=can_start_call,
+                    on_response=ledger.succeeded,
+                    on_failure=ledger.failed,
+                )
+                mark = adapter.mark()
+                started = time.monotonic()
+                try:
+                    prediction, _category, _outcome = _process_identity(
+                        identity,
+                        raw_index=raw_index,
+                        repository=repository,
+                        data_dir=settings.storage.data_dir,
+                        adapter=adapter,
+                        run=runs[variant],
+                        rubric=rubric,
+                        schema_version=schema_version,
+                        prompt_version=prompt_version,
+                        apply_rubric_proposal=False,
+                    )
+                except RecordProcessingError as exc:
+                    prediction = _failure_prediction(
+                        identity, runs[variant], exc.predicted_category, exc.error_code
+                    )
+                except Exception as exc:
+                    prediction = _failure_prediction(
+                        identity,
+                        runs[variant],
+                        AnnouncementCategory.AMBIGUOUS,
+                        _safe_error_code(exc),
+                    )
+                events = adapter.telemetry_since(mark)
+                repair_count = min(1, sum(item.stage == "repair" for item in events))
+                if prediction.repair_count != repair_count:
+                    prediction = prediction.model_copy(update={"repair_count": repair_count})
+                predictions[variant].append(prediction)
+                metrics = _single_record_metrics(contract_gold, prediction)
+                observations.append(
+                    {
+                        "sequence": sequence,
+                        "record_id": identity.record_id,
+                        "variant": variant,
+                        "prompt_version": prompt_version,
+                        "schema_version": schema_version,
+                        "logical_input_hash": logical_hash,
+                        "provider_call_ids": list(adapter.provider_call_ids_since(mark)),
+                        "provider_call_count": len(adapter.provider_call_ids_since(mark)),
+                        "repair_count": repair_count,
+                        "input_tokens": sum(item.input_tokens or 0 for item in events),
+                        "output_tokens": sum(item.output_tokens or 0 for item in events),
+                        "latency_ms": max(
+                            int((time.monotonic() - started) * 1000),
+                            sum(item.latency_ms for item in events),
+                        ),
+                        "metrics": metrics.model_dump(mode="json"),
+                    }
+                )
+        arm_quality = {
+            variant: evaluate_quality(
+                contract_gold,
+                rows,
+                split="dev",
+                require_formal_shape=False,
+                require_live=True,
+            )
+            for variant, rows in predictions.items()
+        }
+        for variant, rows in predictions.items():
+            _write_predictions(output_dir / f"predictions-{variant}.jsonl", rows)
+            repository.finish_run(run_ids[variant])
+        by_key = {
+            (str(item["record_id"]), str(item["variant"])): item for item in observations
+        }
+        metric_names = tuple(ABMetrics.model_fields)
+        paired_deltas: list[dict[str, object]] = []
+        for identity in identities:
+            baseline = cast(dict[str, object], by_key[(identity.record_id, "A")]["metrics"])
+            candidate = cast(dict[str, object], by_key[(identity.record_id, "B")]["metrics"])
+            paired_deltas.append(
+                {
+                    "record_id": identity.record_id,
+                    "candidate_minus_baseline": {
+                        name: float(cast(bool | int | float, candidate[name]))
+                        - float(cast(bool | int | float, baseline[name]))
+                        for name in metric_names
+                    },
+                }
+            )
+        report: dict[str, object] = {
+            "report_version": "major_contract_prompt_v8_ab_v1",
+            "experiment_id": experiment_id,
+            "dataset": "dev_only",
+            "record_count": len(identities),
+            "frozen_test_touched": False,
+            "model": model,
+            "tested_at": datetime.now(UTC).isoformat(),
+            "variants": {
+                variant: {"prompt_version": values[0], "schema_version": values[1]}
+                for variant, values in variants.items()
+            },
+            "hard_call_cap": hard_call_cap,
+            "usage": ledger.usage.model_dump(mode="json"),
+            "parent_contract_report": str(contract_report),
+            "parent_contract_hash": hashlib.sha256(contract_report.read_bytes()).hexdigest(),
+            "parent_contract_prompt_version": contract.get("prompt_version"),
+            "arm_quality": {
+                variant: quality.model_dump(mode="json")
+                for variant, quality in arm_quality.items()
+            },
+            "paired_deltas": paired_deltas,
+            "selection_rule": "all five major_contract rows from the frozen dev split",
+            "claims": "dev paired comparison only; no frozen-test or production-quality claim",
+        }
+        _write_json(output_dir / "observations.json", observations)
+        _write_json(report_path, report)
+        return report
+    except Exception:
+        for run_id in run_ids.values():
+            repository.finish_run(run_id, "terminal_failed")
+        raise
+    finally:
+        delegate.close()
+        if previous_key is None:
+            os.environ.pop(llm_settings.api_key_env, None)
+        else:
+            os.environ[llm_settings.api_key_env] = previous_key
+        engine.dispose()
+
+
+def _execute_dev_prompt_ab(
+    *,
+    output_dir: Path,
+    report_path: Path,
+    contract_report: Path,
+    model: str,
+    experiment_id: str,
+    settings: AppSettings,
+    plan: ABPlan,
+    identity_by_id: dict[str, SplitIdentity],
+    contract: dict[str, object],
+    api_key: str,
+    llm_settings: LLMSettings,
+    tested_at: datetime,
+    engine: Engine,
+    repository: Repository,
+    rubric: RubricConfig,
+    raw_index: dict[str, _RawRecord],
+    ledger: _BudgetLedger,
+) -> ABReport:
     gold = _gold()
     observations: list[ABObservation] = []
     predictions: dict[Literal["A", "B"], list[PredictionRecord]] = {"A": [], "B": []}

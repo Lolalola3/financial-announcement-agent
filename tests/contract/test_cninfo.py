@@ -271,6 +271,30 @@ def test_pagination_stops_when_source_total_is_reached() -> None:
     assert result.stopped_reason == "source_total"
 
 
+def test_source_cookie_is_not_replayed_across_pages() -> None:
+    clock = ManualClock()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert "cookie" not in request.headers
+        page = int(parse_qs(request.read().decode())["pageNum"][0])
+        fixture = "cninfo_pagination_page1.json" if page == 1 else "cninfo_pagination_page2.json"
+        return httpx.Response(
+            200,
+            content=_fixture(fixture),
+            headers={
+                "Content-Type": "application/json",
+                "Set-Cookie": "session=must-not-replay",
+            },
+        )
+
+    adapter, client = _adapter(httpx.MockTransport(handler), clock)
+    try:
+        result = adapter.discover(_query(page_size=2))
+    finally:
+        client.close()
+    assert len(result.pages) == 2
+
+
 def test_missing_required_record_field_fails_closed() -> None:
     clock = ManualClock()
     adapter, client = _adapter(

@@ -333,6 +333,31 @@ def experiment_stability(
     _print_json(result)
 
 
+@app.command("experiment-major-contract-v8")
+def experiment_major_contract_v8(
+    live: bool = typer.Option(False, "--live", help="Explicitly authorize DeepSeek calls"),
+    output_dir: Path = typer.Option(Path("evals/experiments/major-contract-v8-ab")),
+    local_config: Path = typer.Option(Path("config/llm.local.toml")),
+    contract_report: Path = typer.Option(Path("evals/reports/deepseek-contract-live-v6.json")),
+    model: str = typer.Option("deepseek-v4-flash"),
+) -> None:
+    """Compare v7 and major-contract-only v8 on five dev rows without cache reuse."""
+
+    if not live:
+        typer.echo("The major-contract v8 experiment requires explicit --live")
+        raise typer.Exit(code=2)
+    from app.live_experiments import run_major_contract_prompt_v8_ab
+
+    _print_json(
+        run_major_contract_prompt_v8_ab(
+            output_dir=output_dir,
+            local_config=local_config,
+            contract_report=contract_report,
+            model=model,
+        )
+    )
+
+
 @app.command("retrieval-build")
 def retrieval_build(
     index_database: Path = typer.Option(Path("data/retrieval/retrieval_v1.db")),
@@ -403,7 +428,7 @@ def retrieval_search(
 def retrieval_evaluate(
     query_set: Path = typer.Option(Path("evals/retrieval/query_set_v1.json")),
     index_database: Path = typer.Option(Path("data/retrieval/retrieval_v1.db")),
-    output: Path = typer.Option(Path("evals/reports/retrieval-v1.json")),
+    output: Path = typer.Option(Path("evals/reports/retrieval-v2.json")),
 ) -> None:
     """Evaluate the frozen optional retrieval query set without an LLM."""
 
@@ -426,7 +451,7 @@ def retrieval_evaluate(
     with sqlite3.connect(index_database) as connection:
         metrics = evaluate_query_set(connection, cases)
     result = {
-        "report_version": "retrieval_v1",
+        "report_version": "retrieval_v2",
         "query_set": str(query_set),
         "query_set_sha256": hashlib.sha256(query_set.read_bytes()).hexdigest(),
         "index_database": str(index_database),
@@ -472,6 +497,8 @@ def fetch(
             "ownership_change",
         )
     )
+
+
     selected_markets = tuple(market or ("sz", "sh", "bj"))
     allowed_categories = {
         "earnings_forecast",
@@ -500,6 +527,54 @@ def fetch(
             markets=selected_markets,
             requested_per_category=per_category,
             page_limit=page_limit,
+        )
+    )
+
+
+@app.command("fetch-sse")
+def fetch_sse(
+    start_date: str = typer.Option(..., "--start-date", help="Inclusive YYYY-MM-DD"),
+    end_date: str = typer.Option(..., "--end-date", help="Inclusive YYYY-MM-DD"),
+    stock_type: str = typer.Option("all", help="all, main, or star"),
+    security_code: str = typer.Option("", help="Optional six-digit Shanghai issuer code"),
+    title: str = typer.Option("", help="Optional official title keyword"),
+    bulletin_type: str = typer.Option("", help="Optional official bulletin type code"),
+    requested_records: int = typer.Option(1, min=1, max=25),
+    page_limit: int = typer.Option(1, min=1, max=10),
+    metadata_only: bool = typer.Option(
+        False,
+        "--metadata-only",
+        help="Persist official metadata without attempting the currently bot-blocked PDF host",
+    ),
+    live: bool = typer.Option(False, "--live", help="Explicitly authorize SSE network I/O"),
+) -> None:
+    """Fetch a small Shanghai-only sample from the official SSE fallback source."""
+
+    if not live:
+        typer.echo("SSE network fetch requires explicit --live")
+        raise typer.Exit(code=2)
+    if stock_type not in {"all", "main", "star"}:
+        raise typer.BadParameter("stock-type must be all, main, or star")
+    try:
+        parsed_start = date.fromisoformat(start_date)
+        parsed_end = date.fromisoformat(end_date)
+    except ValueError as exc:
+        raise typer.BadParameter("dates must use YYYY-MM-DD") from exc
+    if parsed_end < parsed_start:
+        raise typer.BadParameter("end-date must not precede start-date")
+    from app.live_source import fetch_sse_sample
+
+    _print_json(
+        fetch_sse_sample(
+            start_date=parsed_start,
+            end_date=parsed_end,
+            stock_type=stock_type,
+            security_code=security_code,
+            title=title,
+            bulletin_type=bulletin_type,
+            requested_records=requested_records,
+            page_limit=page_limit,
+            metadata_only=metadata_only,
         )
     )
 

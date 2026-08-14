@@ -1,0 +1,14 @@
+{
+  "report_version": "retrieval_v2",
+  "query_set": "evals\\retrieval\\query_set_v1.json",
+  "query_set_sha256": "c57f8ee6eb2491dfa369d19165f7f5d9d22690c53c5043ed74078433601828d7",
+  "index_database": "data\\retrieval\\retrieval_v1.db",
+  "index_database_sha256": "a63c80d59752999cd5a00f406d406c5257b0cac1fa37494032d208fcea857513",
+  "query_count": 10,
+  "recall_at_5": 1.0,
+  "mrr": 1.0,
+  "metadata_filter_accuracy": 1.0,
+  "citation_precision": 1.0,
+  "returned_hits": 22,
+  "cited_hits": 10
+}

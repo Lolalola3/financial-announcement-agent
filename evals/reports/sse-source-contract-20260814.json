@@ -1,0 +1,23 @@
+{
+  "report_version": "sse_source_contract_v1",
+  "tested_at": "2026-08-14T14:14:09+08:00",
+  "scope": "noncommercial research sample; Shanghai listed-company announcements only",
+  "official_announcement_page": "https://www.sse.com.cn/disclosure/listedinfo/announcement/",
+  "legal_statement": "https://www.sse.com.cn/home/legal/",
+  "metadata": {
+    "status": "passed",
+    "http_status": 200,
+    "transport": "GET JSONP",
+    "pagination": "one-based; page size 25",
+    "observed_result_shape": "result is a list of nested record lists",
+    "observed_page_count": 14,
+    "observed_total": 333
+  },
+  "pdf": {
+    "status": "blocked",
+    "reason": "official static host returned HTTP 200 text/html with X-Tengine-Error=denied by bot",
+    "safety_decision": "did not persist cookies, spoof identity, rotate proxies, or bypass source controls",
+    "strict_downloader_result": "PDF_MIME_MISMATCH; no HTML was stored as a PDF"
+  },
+  "secrets_or_fulltext_in_report": false
+}

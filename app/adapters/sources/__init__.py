@@ -11,11 +11,16 @@ from app.adapters.sources.cninfo import (
     DiscoveryResult,
     SourceAnnouncement,
 )
+from app.adapters.sources.sse import SSE_SOURCE_CONTRACT, SseAdapter, SseDiscoveryResult, SseQuery
 
 __all__ = [
     "CNINFO_SOURCE_CONTRACT",
+    "SSE_SOURCE_CONTRACT",
     "CninfoAdapter",
     "CninfoQuery",
     "DiscoveryResult",
     "SourceAnnouncement",
+    "SseAdapter",
+    "SseDiscoveryResult",
+    "SseQuery",
 ]

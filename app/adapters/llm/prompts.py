@@ -41,6 +41,40 @@ _FACT_SHAPE: Final[str] = (
     '"missing_reason":"source_missing","normalization_notes":[]}'
 )
 
+_MAJOR_CONTRACT_V8: Final[str] = """Prompt v8 major-contract rules (these rules apply only to
+major_contract under extraction.v2):
+- First identify the issuer's role in one disclosed transaction, then bind counterparty,
+  subject, amount, currency, term, and status to that same transaction. A project owner,
+  tendering agent, lender, investment vehicle, or budget owner is not automatically the
+  issuer's contractual counterparty.
+- amount is only the signed, awarded, or explicitly aggregated contract consideration for the
+  represented transaction scope. Reject project total investment, feasibility-study budget,
+  financing amount, credit facility, procurement ceiling, annual framework cap, estimated
+  future orders, and a bare table number. If the source gives only one of those rejected values,
+  return amount missing even when it carries a currency marker.
+- For multiple contracts, packages, lots, counterparties, or subjects, never combine values by
+  arithmetic. Use one scalar only when the announcement itself labels an exact aggregate and
+  the other scalar fields describe that same aggregate. Otherwise return counterparty, subject,
+  and amount missing so deterministic contract_scope can record multi_contract_unresolved.
+- issuer_role describes the listed issuer, not another participant. seller requires the issuer
+  to provide goods/services; buyer requires the issuer to purchase them; partner requires an
+  explicitly cooperative/equal arrangement. If the relationship is indirect or unstated, use
+  unclear rather than guessing from the title.
+- binding_status=terminated requires an explicit statement that the represented contract was
+  terminated, cancelled, rescinded, or dissolved. intention/framework/signed_pending/
+  conditionally_effective/effective/in_performance/completed must each be supported by an exact
+  clause about the represented transaction, not a generic risk warning.
+- related_party=yes or no requires an explicit source statement. Otherwise use unclear.
+- effective_conditions may contain only conditions explicitly governing effectiveness of the
+  represented contract. Do not copy payment milestones, performance duties, or generic approval
+  boilerplate. If no such condition is stated, return missing.
+- performance_uncertainty must cite an explicit execution/performance risk statement tied to
+  the represented contract. Do not infer certainty from signing or infer high risk from missing
+  information.
+Before returning a present scalar, verify that one shortest contiguous evidence span names or
+unambiguously links the issuer role, the represented transaction, and the value. If that check
+fails, return the strict missing fact instead of a plausible value."""
+
 _CATEGORY_CONTRACTS: Final[dict[str, str]] = {
     "earnings_forecast": """Payload keys are exactly: period, primary_metric, forecast_lower,
 forecast_upper, currency_unit, yoy_lower, yoy_upper, change_state, change_reason,
@@ -160,6 +194,8 @@ def _stage_instruction(request: LLMRequest) -> str:
                 "total investment, project budget, credit line, purchase ceiling, or a bare table "
                 "number as contract amount."
             )
+            if request.prompt_version == "extract.evidence.v8.major_contract":
+                instruction += "\n" + _MAJOR_CONTRACT_V8
         return instruction
     return (
         'Return exactly {"fields":{"<failed_field>":<replacement_candidate_fact>}}. '

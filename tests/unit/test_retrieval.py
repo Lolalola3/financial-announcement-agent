@@ -226,7 +226,9 @@ def test_frozen_ten_query_evaluation_reports_all_four_metrics(
     assert metrics.recall_at_5 == 1.0
     assert metrics.mrr == 1.0
     assert metrics.metadata_filter_accuracy == 1.0
-    assert metrics.citation_precision >= 0.5
+    assert metrics.citation_precision == 1.0
+    assert metrics.cited_hits == 10
+    assert metrics.returned_hits >= metrics.cited_hits
 
 
 def test_default_index_build_does_not_store_history() -> None:

@@ -139,6 +139,7 @@ class RetrievalMetrics:
     metadata_filter_accuracy: float
     citation_precision: float
     returned_hits: int
+    cited_hits: int
 
 
 def fts5_available(connection: sqlite3.Connection | None = None) -> bool:
@@ -419,8 +420,14 @@ def answer_question(
     filters: Mapping[str, str | int | bool | None] | None = None,
     benchmark: Benchmark | None = None,
     limit: int = 3,
+    citation_limit: int = 1,
 ) -> QAResult:
-    """Answer only from retrieved snippets; expectation claims require a benchmark."""
+    """Answer only from conservatively selected snippets.
+
+    ``limit`` controls retrieval recall.  ``citation_limit`` is deliberately separate so
+    low-ranked candidates are not presented as supporting citations merely because they were
+    useful to the retrieval stage.
+    """
 
     if _EXPECTATION_LANGUAGE.search(question) and (benchmark is None or not benchmark.complete):
         return QAResult(
@@ -432,8 +439,11 @@ def answer_question(
             refused=True,
             refusal_code="benchmark_required",
         )
-    hits = search(connection, question, limit=limit, filters=filters)
-    if not hits:
+    if not 1 <= citation_limit <= limit:
+        raise ValueError("citation_limit must be between 1 and retrieval limit")
+    retrieved = search(connection, question, limit=limit, filters=filters)
+    hits = select_citation_hits(retrieved, limit=citation_limit)
+    if not retrieved:
         return QAResult(
             answer="未在当前 latest-view 页级索引中找到可引用内容。",
             citations=(),
@@ -450,6 +460,37 @@ def answer_question(
     )
 
 
+def select_citation_hits(
+    hits: Sequence[SearchHit], *, limit: int = 1
+) -> tuple[SearchHit, ...]:
+    """Select a small, source-diverse citation set from ranked retrieval candidates.
+
+    The first pass keeps at most one page per immutable announcement version.  A second pass
+    fills any explicitly requested remaining slots.  The default of one citation matches the
+    current single-fact query contract and avoids citation dumping.
+    """
+
+    if not 1 <= limit <= 20:
+        raise ValueError("citation limit must be between 1 and 20")
+    selected: list[SearchHit] = []
+    seen_versions: set[tuple[str, str, str]] = set()
+    for hit in hits:
+        version = (hit.source, hit.source_id, hit.version_id)
+        if version in seen_versions:
+            continue
+        selected.append(hit)
+        seen_versions.add(version)
+        if len(selected) == limit:
+            return tuple(selected)
+    for hit in hits:
+        if hit in selected:
+            continue
+        selected.append(hit)
+        if len(selected) == limit:
+            break
+    return tuple(selected)
+
+
 def evaluate_query_set(
     connection: sqlite3.Connection,
     cases: Sequence[RetrievalQueryCase],
@@ -464,6 +505,7 @@ def evaluate_query_set(
     reciprocal_rank_sum = 0.0
     relevant_returned = 0
     returned_hits = 0
+    cited_hits = 0
     filter_case_scores: list[float] = []
     for case in cases:
         hits = search(
@@ -482,8 +524,11 @@ def evaluate_query_set(
             None,
         )
         reciprocal_rank_sum += 1 / first_rank if first_rank is not None else 0.0
-        relevant_returned += len(matched)
         returned_hits += len(hits)
+        citations = select_citation_hits(hits, limit=1) if hits else ()
+        cited_identities = {hit.identity for hit in citations}
+        relevant_returned += len(case.relevant_identities.intersection(cited_identities))
+        cited_hits += len(citations)
         if case.filters:
             if not hits:
                 filter_case_scores.append(0.0)
@@ -498,8 +543,9 @@ def evaluate_query_set(
         metadata_filter_accuracy=(
             sum(filter_case_scores) / len(filter_case_scores) if filter_case_scores else 1.0
         ),
-        citation_precision=(relevant_returned / returned_hits if returned_hits else 0.0),
+        citation_precision=(relevant_returned / cited_hits if cited_hits else 0.0),
         returned_hits=returned_hits,
+        cited_hits=cited_hits,
     )
 
 

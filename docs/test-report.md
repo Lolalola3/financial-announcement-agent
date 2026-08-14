@@ -51,7 +51,9 @@
 
 - 从 Core 最新版本构建独立、可重建的 529 页索引。
 - 冻结 10 条真实中文 query：Recall@5=1.0、MRR=1.0、metadata filter accuracy=1.0、
-  citation precision=45.5%。后者偏低，说明召回集中但 top-5 中仍有较多非金标页。
+  原 v1 citation precision=45.5%，说明候选召回集中但不应把 top-5 全部展示为引用。v2 将
+  top-5 候选用于 Recall/MRR、最终引用另做首位与版本去重选择；同一冻结集 citation precision
+  为100%，Recall@5/MRR/filter accuracy 仍均为100%。该结果仅覆盖10条单事实查询。
 - 该结果不是开放域 RAG 准确率；无来源与时点基准时拒绝“超预期/不及预期”。
 
 ## 未完成或不作声明

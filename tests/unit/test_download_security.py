@@ -193,6 +193,26 @@ def test_valid_redirect_commits_to_cas_idempotently(tmp_path) -> None:
     assert calls == 4
 
 
+def test_redirect_does_not_replay_source_cookie(tmp_path) -> None:
+    pdf = _valid_pdf_bytes()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert "cookie" not in request.headers
+        if request.url.path == "/start.pdf":
+            return httpx.Response(
+                302,
+                headers={"Location": "/final.pdf", "Set-Cookie": "session=must-not-replay"},
+            )
+        return httpx.Response(200, content=pdf, headers={"Content-Type": "application/pdf"})
+
+    downloader, client = _downloader(tmp_path, handler)
+    try:
+        result = downloader.download("https://static.cninfo.com.cn/start.pdf", run_id="run-1")
+    finally:
+        client.close()
+    assert result.path.is_file()
+
+
 def test_existing_corrupt_cas_object_is_not_accepted(tmp_path) -> None:
     pdf = _valid_pdf_bytes()
     downloader, client = _downloader(

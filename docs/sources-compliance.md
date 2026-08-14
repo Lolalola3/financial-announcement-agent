@@ -16,6 +16,18 @@
   1 req/s、无 Cookie/身份伪装、有限重试执行。它不是商业复用授权；
 - 常规 CI 仅使用明确标为 synthetic 的冻结 HTTP fixture。
 
+## 2026-08-14 上交所回退源记录
+
+- 官方上市公司公告页与当前前端脚本确认 metadata endpoint 为
+  `query.sse.com.cn/security/stock/queryCompanyBulletinNew.do`，GET/JSONP、1-based pagination；
+- 低频 smoke 返回 HTTP 200，`result` 为每条记录一个嵌套列表，`pageHelp` 提供 total/pageCount；
+  adapter 只将其作为 `shanghai_only` 回退源，不宣称覆盖深市或北市；
+- 上交所法律声明允许在遵守声明和法律前提下基于非商业目的浏览、下载；商业抓取/传播仍需书面许可；
+- 官方页面将相对 PDF 路径拼到 `static.sse.com.cn`。本测试环境访问该路径返回 HTTP 200 HTML，
+  响应头含 `X-Tengine-Error: denied by bot`。严格下载器以 `PDF_MIME_MISMATCH` 失败关闭；未保存
+  cookie、未换代理/指纹、未尝试绕过。当前仅 `fetch-sse --metadata-only --live` 可复现成功；
+- 脱敏技术记录见 `evals/reports/sse-source-contract-20260814.json`。
+
 ## 2026-08-12 LIVE 记录
 
 - 真实公告发现：12 个四类别×三市场查询，12 页，发现 360 个候选；

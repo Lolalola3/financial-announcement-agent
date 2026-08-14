@@ -110,7 +110,7 @@ class CninfoQuery(BaseModel):
 class SourceAnnouncement(BaseModel):
     model_config = ConfigDict(frozen=True)
 
-    source: Literal["cninfo"] = "cninfo"
+    source: Literal["cninfo", "sse"] = "cninfo"
     source_announcement_id: str = Field(min_length=1)
     adjunct_url: str = Field(min_length=1)
     pdf_url: str
@@ -147,8 +147,8 @@ class SourcePage(BaseModel):
     records: tuple[SourceAnnouncement, ...]
     source_total: int | None
     raw_response: RawSourceResponse
-    requested_source: Literal["cninfo"] = "cninfo"
-    actual_source: Literal["cninfo"] = "cninfo"
+    requested_source: Literal["cninfo", "sse"] = "cninfo"
+    actual_source: Literal["cninfo", "sse"] = "cninfo"
     fallback_reason: None = None
     circuit_state: str
 
@@ -176,6 +176,9 @@ class CninfoAdapter:
     ) -> None:
         if not user_agent.strip():
             raise ValueError("a stable, identifiable User-Agent is required")
+        if client.headers.get("cookie"):
+            raise ValueError("source client must not have a default Cookie header")
+        client.cookies.clear()
         self.client = client
         self.request_executor = request_executor
         self.user_agent = user_agent
@@ -225,6 +228,7 @@ class CninfoAdapter:
         fingerprint = _request_fingerprint(self.endpoint, form)
 
         def send() -> httpx.Response:
+            self.client.cookies.clear()
             return self.client.post(
                 self.endpoint,
                 data=form,
@@ -236,6 +240,7 @@ class CninfoAdapter:
             )
 
         response = self.request_executor.execute(send)
+        self.client.cookies.clear()
         body = response.content
         content_type = response.headers.get("content-type", "").split(";", 1)[0].strip().lower()
         if content_type not in JSON_CONTENT_TYPES:

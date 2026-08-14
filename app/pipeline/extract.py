@@ -48,6 +48,7 @@ _PAYLOAD_MODELS: dict[AnnouncementCategory, type[BaseModel]] = {
 }
 EXTRACT_PROMPT_VERSION = "extract.evidence.v6"
 CANDIDATE_EXTRACT_PROMPT_VERSION = "extract.evidence.v7"
+MAJOR_CONTRACT_V8_PROMPT_VERSION = "extract.evidence.v8.major_contract"
 EXTRACTION_SCHEMA_VERSION = "extraction.v1"
 _MISSING_REASON_VALUES = {item.value for item in MissingReason}
 _COMPOSITE_FIELDS: dict[str, tuple[str, ...]] = {

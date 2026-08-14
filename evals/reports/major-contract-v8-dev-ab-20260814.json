@@ -1,0 +1,36 @@
+{
+  "report_version": "major_contract_prompt_v8_decision_v1",
+  "tested_at": "2026-08-14T14:38:54+08:00",
+  "model": "deepseek-v4-flash",
+  "dataset": "five major_contract records from dev; frozen_test untouched",
+  "baseline": {"prompt_version": "extract.evidence.v7", "schema_version": "extraction.v2"},
+  "candidate": {
+    "prompt_version": "extract.evidence.v8.major_contract",
+    "schema_version": "extraction.v2"
+  },
+  "usage": {"provider_calls": 18, "input_tokens": 88321, "output_tokens": 10272},
+  "baseline_metrics": {
+    "schema_valid": 1.0,
+    "key_field_precision": 0.8666666666666667,
+    "key_field_recall": 0.65,
+    "key_field_f1": 0.7428571428571429,
+    "numeric_accuracy": 0.6,
+    "evidence_support": 0.59375,
+    "unsupported_fact_claim_rate": 0.43243243243243246
+  },
+  "candidate_metrics": {
+    "schema_valid": 1.0,
+    "key_field_precision": 0.896551724137931,
+    "key_field_recall": 0.65,
+    "key_field_f1": 0.7536231884057972,
+    "numeric_accuracy": 0.6,
+    "evidence_support": 0.6129032258064516,
+    "unsupported_fact_claim_rate": 0.3888888888888889
+  },
+  "paired_outcomes": {"improved": 1, "regressed": 1, "unchanged": 3},
+  "raw_experiment_report_sha256": "4d0fcf1d4c061d90246a00a5356b01107c4e7466ecde3b93b91e0201e9e83e6b",
+  "decision": "hold_not_promoted",
+  "reason": "small dev-only gain is mixed by record; recall and numeric accuracy did not improve",
+  "frozen_test_touched": false,
+  "contains_secrets_prompts_or_fulltext": false
+}

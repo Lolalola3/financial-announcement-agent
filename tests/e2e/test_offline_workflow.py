@@ -75,6 +75,19 @@ def test_live_path_is_blocked_by_default(tmp_path: Path, monkeypatch: object) ->
     )
     assert fetch.exit_code == 2
     assert "requires explicit --live" in fetch.output
+    sse = runner.invoke(
+        app,
+        [
+            "fetch-sse",
+            "--start-date",
+            "2026-01-01",
+            "--end-date",
+            "2026-01-02",
+            "--metadata-only",
+        ],
+    )
+    assert sse.exit_code == 2
+    assert "requires explicit --live" in sse.output
     assert "LIVE processing is blocked" in result.output
 
     live_pipeline = runner.invoke(app, ["process-live"])

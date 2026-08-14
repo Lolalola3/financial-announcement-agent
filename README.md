@@ -16,6 +16,8 @@ FastAPI 仅在 optional extra 中提供薄查询接口，不进入 Core 测试�
 
 ```powershell
 uv sync --frozen --extra dev
+# 需要运行 FastAPI 契约/演示时：
+uv sync --frozen --extra dev --extra api
 ```
 
 ## 运行与验证
@@ -47,6 +49,10 @@ uv run announcement-agent score-quality `
 uv run announcement-agent retrieval-build --tokenizer bigram
 uv run announcement-agent retrieval-search "OLED"
 uv run announcement-agent retrieval-evaluate
+uv run announcement-agent experiment-major-contract-v8 --live
+uv run announcement-agent fetch-sse --start-date 2026-08-13 --end-date 2026-08-13 `
+  --requested-records 1 --metadata-only --live
+powershell -ExecutionPolicy Bypass -File scripts/demo_api.ps1
 ```
 
 `llm-contract-full --live` 是唯一允许使用最小合同启动四类真实抽取的入口；普通
@@ -74,12 +80,17 @@ uv run announcement-agent review-import data/review/open.json
 - SQLite/Alembic、lease 恢复、single/batch/resume/export/review、100 条真实来源漏斗及离线工程复演；
 - 盲输入、禁历史生成缓存、错误保留分母的正式 LIVE runner，以及独立 schema/分类/字段/数值/证据/评分评测器。
 - Core gate 后的薄 FastAPI optional extra：health、公告查询、run status 与 review 队列；不在 HTTP
-  请求内执行耗时工作。
+  请求内执行耗时工作；响应模型、只读 OpenAPI、边界和本机一键演示均有契约测试。
+- 第二官方源上交所（SSE）沪市 metadata adapter：官方 GET/JSONP、一页 25 条参数、嵌套结果、
+  allowlisted PDF URL、限流/熔断和冻结 fixture；它是沪市回退，不冒充全 A 股。
 
 ## 实际限制与未通过指标
 
 - 巨潮技术 contract 已通过低频面试样本验证，但 `robots.txt` 404/规则页 500 不等于商业授权；
   长期或商业采集仍需站点授权和法务复核。
+- 上交所官方 metadata smoke 已通过；同环境访问官方静态 PDF 域得到带
+  `X-Tengine-Error: denied by bot` 的 HTML。严格下载器按 MIME 拒绝，未持久化 cookie、未伪装身份、
+  未绕过控制。`fetch-sse --metadata-only --live` 可运行发现链路，完整 PDF 回退尚未打通。
 - DeepSeek `deepseek-v4-flash` 完整混合合同和四类真实端到端链路已通过；模型不参与最终评分，
   未通过的事实字段按一次 repair 上限降为 missing/manual review。
 - 当前标签口径是“AI预标注评测集”，不是人工 gold 或专家共识。20 条 frozen_test 的真实 LIVE 指标：
@@ -90,7 +101,9 @@ uv run announcement-agent review-import data/review/open.json
 - OCR 执行、Qdrant、Streamlit 未实现；FastAPI 仅实现 optional extra 下的薄查询接口。可选 FTS5
   已实现可重建的 latest-view 页级索引、metadata filter、hash-bound citation 和 10 条冻结查询评测；
   它不属于 Core，当前真实索引 529 页，Recall@5/MRR/filter accuracy 均为 `1.0`，citation precision
-  为 `45.5%`，不能据此声称开放域 RAG 质量或生产能力。
+  通过“top-5 召回与最终引用分离、默认单事实只引用首个跨版本去重结果”从 `45.5%` 提升为
+  `100%`，且召回指标不变。该数值只适用于冻结的 10 条单事实查询，不能据此声称开放域 RAG
+  质量或生产能力。
   它们不属于当前 Core，也不影响 doctor。
 - SQLite 只承诺本机单写者；不支持多 worker 或公网生产部署。
 - 缓存命中会复核本地 PDF magic 与 SHA-256；当前没有周期性远端 ETag/Last-Modified 重验证，
@@ -100,6 +113,11 @@ uv run announcement-agent review-import data/review/open.json
   dev 的离线重算显示 schema-valid 从 `100%` 降为 `70%`，关键字段 F1 从 `82.6%` 降为 `68.6%`；
   因共享实验调用预算已耗尽且候选失败，10×3 稳定性未运行，自然日期 holdout 保持 pending。
   详情见 `evals/reports/candidate-v7-decision-20260813.json`，主线默认仍为 v6/v1。
+- major-contract-only Prompt v8 已在同一 v2 schema、同一 5 条 dev、Flash、交错禁缓存条件下与
+  v7 比较：关键字段 micro P/F1 `86.7%/74.3%→89.7%/75.4%`，recall 保持 `65.0%`，证据支持率
+  `59.4%→61.3%`，unsupported rate `43.2%→38.9%`。但逐条仅 1 改善、1 退化、3 持平，样本小且
+  正式门仍未过，因此 v8 保持实验候选，不替换默认 v6。见
+  `evals/reports/major-contract-v8-dev-ab-20260814.json`。
 - `deepseek-v4-pro` 已于 2026-08-14 通过精确模型完整合同，并在固定 v6/v1、同一 20 条 dev、
   无缓存条件下与 `deepseek-v4-flash` 比较。Pro 的 schema/Macro-F1 同为 `100%/1.0`，但关键
   字段 P/R/F1 为 `83.9%/78.5%/81.1%`，低于 Flash 的 `85.2%/80.2%/82.6%`；数值正确率

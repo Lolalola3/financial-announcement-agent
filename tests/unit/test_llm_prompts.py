@@ -93,6 +93,50 @@ def test_category_contracts_freeze_list_stage_and_term_shapes() -> None:
     assert "stage.value_raw must quote" in instruction
 
 
+def test_prompt_v8_is_scoped_only_to_major_contract_v2() -> None:
+    _, v8 = _prompt_parts(
+        _request(
+            "extract",
+            target_category="major_contract",
+            schema_version="extraction.v2",
+            prompt_version="extract.evidence.v8.major_contract",
+        )
+    )
+    instruction = _single_spaced(v8["stage_instruction"])
+    assert "Prompt v8 major-contract rules" in instruction
+    assert "Reject project total investment" in instruction
+    assert "never combine values by arithmetic" in instruction
+    assert "deterministic contract_scope" in instruction
+    assert "related_party=yes or no requires an explicit source statement" in instruction
+
+    for category in (
+        "earnings_forecast",
+        "dividend_distribution",
+        "ownership_change",
+    ):
+        _, other = _prompt_parts(
+            _request(
+                "extract",
+                target_category=category,
+                schema_version="extraction.v1",
+                prompt_version="extract.evidence.v6",
+            )
+        )
+        assert "Prompt v8 major-contract rules" not in other["stage_instruction"]
+
+
+def test_prompt_v8_requires_v2_major_contract_to_activate() -> None:
+    _, data = _prompt_parts(
+        _request(
+            "extract",
+            target_category="major_contract",
+            schema_version="extraction.v1",
+            prompt_version="extract.evidence.v8.major_contract",
+        )
+    )
+    assert "Prompt v8 major-contract rules" not in data["stage_instruction"]
+
+
 def test_repair_is_limited_to_failed_fields_and_may_return_missing_fact() -> None:
     _, data = _prompt_parts(
         _request(

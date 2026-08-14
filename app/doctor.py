@@ -59,7 +59,7 @@ def _check_sqlite() -> tuple[DoctorCheck, DoctorCheck]:
         )
         try:
             connection.execute("create virtual table probe_fts using fts5(text)")
-            retrieval_report = PROJECT_ROOT / "evals" / "reports" / "retrieval-v1.json"
+            retrieval_report = PROJECT_ROOT / "evals" / "reports" / "retrieval-v2.json"
             if retrieval_report.is_file():
                 fts_detail = (
                     "FTS5 available; optional Chinese page retrieval has a frozen "

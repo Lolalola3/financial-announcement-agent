@@ -50,6 +50,9 @@ class SafePdfDownloader:
     ) -> None:
         if max_pdf_bytes < 1:
             raise ValueError("max_pdf_bytes must be positive")
+        if client.headers.get("cookie"):
+            raise ValueError("PDF client must not have a default Cookie header")
+        client.cookies.clear()
         self.client = client
         self.request_executor = request_executor
         self.allowed_hosts = frozenset(host.lower().rstrip(".") for host in allowed_hosts)
@@ -76,10 +79,12 @@ class SafePdfDownloader:
                 request_url = current_url
 
                 def send(url: str = request_url) -> httpx.Response:
+                    self.client.cookies.clear()
                     request = self.client.build_request("GET", url)
                     return self.client.send(request, stream=True, follow_redirects=False)
 
                 response = self.request_executor.execute(send)
+                self.client.cookies.clear()
                 if response.status_code in {301, 302, 303, 307, 308}:
                     location = response.headers.get("location")
                     if not location or len(redirects) >= self.max_redirects:
